@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="注文データから宛名・住所・品名・個数を抜き出す作業をまとめます。同じ注文番号の行をひとつにし、発送ごとに内容を確認できます。">
+<title>CSV整形の自動化サンプル | KAIKIT</title>
+<style>
+  :root {
+    --bg: #ffffff; --soft: #f5f7fa; --ink: #1d2433; --sub: #5b6577; --line: #e3e7ee;
+    --accent: #2f6fde; --accent-soft: #e8f0fd; --code: #0f1522;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    line-height: 1.8; overflow-wrap: break-word; line-break: strict; }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; min-width: 0; }
+  .sample-banner { background: var(--soft); border-bottom: 1px solid var(--line); font-size: 13px; }
+  .sample-banner .wrap { padding-top: 10px; padding-bottom: 10px; }
+  .back { display: inline-block; padding: 12px 0; font-size: 14px; }
+  .hero { padding: 16px 0 36px; border-bottom: 1px solid var(--line); }
+  .eyebrow { color: var(--accent); font-weight: bold; font-size: 14px; margin: 0 0 8px; }
+  h1, h2, h3 { line-height: 1.4; margin: 0; }
+  h1 { font-size: clamp(26px, 5.5vw, 36px); letter-spacing: -.02em; }
+  h2 { font-size: 23px; margin-bottom: 20px; }
+  h2::before { content: ""; display: inline-block; width: 6px; height: 22px; background: var(--accent);
+    border-radius: 3px; margin-right: 10px; vertical-align: -3px; }
+  h3 { font-size: 17px; margin-bottom: 12px; }
+  p { margin: 12px 0; }
+  .hero .lead { color: var(--sub); max-width: 680px; margin-bottom: 16px; }
+  .jump { display: inline-block; font-weight: bold; padding: 4px 0; }
+  section { padding: 36px 0; }
+  section:nth-of-type(even) { background: var(--soft); }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .compare > div { min-width: 0; padding-left: 16px; border-left: 3px solid var(--line); }
+  .compare > .after { border-color: var(--accent); }
+  .compare ul { padding-left: 20px; margin: 0; color: var(--sub); font-size: 15px; }
+  .demo-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 24px; min-width: 0; }
+  .note { color: var(--sub); font-size: 13px; }
+  .sheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .sheet { min-width: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .sheet h3 { padding: 10px 12px; background: var(--soft); margin: 0; font-size: 14px; }
+  .sheet table { font-size: 14px; }
+  .sheet th, .sheet td { padding: 7px 8px; }
+  .sheet th:first-child, .sheet td:first-child { width: 55%; }
+  .table-wrap { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .sheet .table-wrap { border: 0; border-radius: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+  caption { text-align: left; padding: 10px 12px; color: var(--sub); font-size: 13px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-weight: bold; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  .wide table { min-width: 590px; }
+  .invoice-input table { min-width: 1050px; table-layout: fixed; }
+  .invoice-input th:nth-child(3) { width: 240px; }
+  .invoice-input th:nth-child(5), .invoice-input th:nth-child(6) { width: 105px; }
+  .sum-result table { min-width: 480px; }
+  .sum-result td { text-align: right; font-variant-numeric: tabular-nums; }
+  .sum-result tbody tr:last-child { background: var(--accent-soft); font-weight: bold; }
+  .shipping-result table { min-width: 700px; table-layout: fixed; }
+  .shipping-result th:nth-child(1) { width: 110px; }
+  .shipping-result th:nth-child(2) { width: 115px; }
+  .shipping-result th:nth-child(3) { width: 220px; }
+  .shipping-result td { overflow-wrap: anywhere; white-space: pre-line; }
+  .item-pair { display: grid; grid-template-columns: minmax(0, 1fr) 46px; gap: 8px; }
+  .item-pair + .item-pair { margin-top: 8px; }
+  .item-pair .count { text-align: right; }
+  label { font-size: 14px; font-weight: bold; }
+  input, select, textarea, button { font: inherit; }
+  input[type=text], select, textarea { border: 1px solid var(--sub); border-radius: 6px; padding: 8px 10px;
+    width: 100%; min-width: 0; max-width: 100%; background: var(--bg); color: var(--ink); font-size: 16px; }
+  input[type=text] { min-height: 44px; }
+  .sheet input { padding: 6px; }
+  input[inputmode=numeric] { text-align: right; font-variant-numeric: tabular-nums; }
+  input[type=file] { display: block; width: 100%; min-width: 0; max-width: 100%; padding: 8px 0; font-size: 14px; }
+  input[type=file]::file-selector-button { min-height: 44px; font: inherit; margin-right: 8px; }
+  textarea { display: block; min-height: 220px; margin-top: 8px; resize: vertical; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+  select { display: block; margin-top: 6px; }
+  .file-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin: 16px 0; }
+  .file-controls > div { min-width: 0; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 12px; }
+  button { min-height: 46px; padding: 9px 18px; border: 1px solid var(--accent); border-radius: 7px;
+    background: var(--accent); color: var(--bg); font-weight: bold; cursor: pointer; font-size: 15px; }
+  button:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  button.secondary { background: var(--bg); color: var(--accent); }
+  button:disabled { cursor: default; color: var(--sub); background: var(--soft); border-color: var(--line); }
+  .status { padding: 10px 12px; margin: 0; background: var(--soft); border-left: 3px solid var(--line); font-size: 14px; }
+  .status.error { border-color: var(--ink); font-weight: bold; }
+  .status.success { border-color: var(--accent); }
+  .result { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); min-width: 0; }
+  .result-total { color: var(--accent); font-size: 26px; font-weight: bold; font-variant-numeric: tabular-nums; margin: 12px 0 18px; }
+  .result-total small { display: block; color: var(--sub); font-size: 13px; font-weight: normal; }
+  .invoice-paper { margin-top: 20px; padding: 24px; border: 1px solid var(--line); border-top: 4px solid var(--accent); }
+  .invoice-paper .paper-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .invoice-paper .paper-heading h3 { font-size: 24px; }
+  .invoice-paper .recipient { margin: 16px 0 0; font-size: 19px; font-weight: bold; }
+  .invoice-paper .address { margin-top: 4px; color: var(--sub); font-size: 14px; }
+  .invoice-totals { margin: 20px 0 0 auto; max-width: 300px; }
+  .invoice-totals div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+  .invoice-totals dt { min-width: 0; }
+  .invoice-totals dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .invoice-totals div:last-child { border-top: 2px solid var(--ink); font-weight: bold; font-size: 18px; }
+  .setup { padding-left: 22px; color: var(--sub); font-size: 14px; }
+  .setup li + li { margin-top: 6px; }
+  details { margin-top: 20px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  summary { cursor: pointer; padding: 14px 16px; color: var(--accent); font-weight: bold; background: var(--soft); }
+  pre { background: var(--code); color: var(--soft); padding: 18px; margin: 0; font-size: 13px; line-height: 1.7;
+    max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+  pre code { font-family: Consolas, monospace; }
+  .custom-note { border-left: 3px solid var(--accent); padding-left: 16px; }
+  .custom-note p { color: var(--sub); }
+  footer { padding: 32px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--sub); }
+  footer nav { display: flex; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 16px; }
+  footer [aria-current=page] { color: var(--ink); font-weight: bold; }
+  [hidden] { display: none !important; }
+  @media (max-width: 600px) {
+    .compare, .sheet-grid, .file-controls { grid-template-columns: minmax(0, 1fr); }
+    .compare { gap: 20px; }
+    .demo-panel { padding: 16px; }
+    .invoice-paper { padding: 16px; }
+    .actions > button { flex: 1 1 135px; }
+    section { padding: 28px 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="sample-banner"><div class="wrap">サンプル（データはすべて架空）</div></div>
+  <nav class="wrap" aria-label="戻る"><a class="back" href="index.html">← ポートフォリオのトップへ戻る</a></nav>
+  <header class="hero"><div class="wrap">
+    <p class="eyebrow">KAIKIT / 業務の自動化 / CSV整形</p>
+    <h1>注文CSVを、<br>発送しやすい一覧に。</h1>
+    <p class="lead">注文データから宛名・住所・品名・個数を抜き出す作業をまとめます。同じ注文番号の行をひとつにし、発送ごとに内容を確認できます。</p>
+    <a class="jump" href="#demo">デモを試す ↓</a>
+  </div></header>
+  <main>
+    <section aria-label="手作業と自動化の比較"><div class="wrap compare">
+      <div><h3>手作業だと</h3><ul><li>必要な列を探して並べ替えます。</li><li>同じ注文の行を探し、品名と個数をまとめます。</li></ul></div>
+      <div class="after"><h3>自動化すると</h3><ul><li>見出しをもとに必要な項目を取り出します。</li><li>注文番号ごとに発送の一覧を作ります。</li></ul></div>
+    </div></section>
+    <section id="demo" aria-labelledby="demo-title"><div class="wrap">
+      <h2 id="demo-title">ブラウザで動くデモ</h2>
+      <p>ダミーのCSVで試せます。書き換えたり、自分のCSVを選んだりしてから「実行」を押してください。</p>
+      <noscript><p>このデモを動かすには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+      <div class="demo-panel">
+        <p class="note">ファイルはブラウザの中だけで処理し、どこにも送りません。</p><div class="file-controls"><div><label for="csv-file">自分のCSVを選ぶ（1MBまで）</label><input type="file" id="csv-file" accept=".csv,text/csv" aria-describedby="csv-help"></div><div><label for="encoding">ファイルの文字コード</label><select id="encoding"><option value="utf-8">UTF-8</option><option value="shift_jis">Shift_JIS</option></select></div></div><label for="csv-input">注文CSV（ここで編集できます）</label><textarea id="csv-input" spellcheck="false" aria-describedby="csv-help" wrap="soft"></textarea><p class="note" id="csv-help">見出しは「注文番号,宛名,住所,品名,個数」です。列順は変えられます。個数は1以上の整数です。空行は読み飛ばし、同じ注文の宛名・住所が違うときはお知らせします。</p>
+        <div class="actions"><button type="button" id="run">実行</button><button type="button" id="reset" class="secondary">ダミーデータに戻す</button><button type="button" id="download" class="secondary" disabled>結果をCSVで保存</button></div>
+        <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">デモを準備しています。</p>
+        <div id="result" class="result" hidden><h3>発送の一覧</h3><p class="result-total" id="csv-count"></p><div id="result-table"></div><p class="note">表は横に動かせます。CSVでは「品名」と「個数」を別の列にし、複数の品名はセル内の改行で並べます。注文番号の先頭の0を残すには、表計算ソフトで文字列として読み込んでください。</p></div>
+      </div>
+    </div></section>
+    <section aria-labelledby="gas-title"><div class="wrap">
+      <h2 id="gas-title">実際の納品で使うコード</h2>
+      <p>Google Apps Scriptで、スプレッドシートに組み込む例です。下の準備をしてから、コードを貼り付けて使います。</p>
+      <ol class="setup"><li>注文CSVをスプレッドシートの「注文CSV」シートへ読み込みます。1行目にはデモと同じ見出しを置きます。</li><li>注文番号や住所は文字列として取り込みます。表計算ソフトで数値に変換された先頭の0は、この処理では復元できません。</li><li>「拡張機能 → Apps Script」にコードを貼り、<code>makeShippingList</code>を実行します。「発送一覧」を出力専用として更新します。同じ注文番号・品名の個数を合算し、宛先が違う場合は止めます。</li></ol>
+      
+      <p class="note">初回実行では、ご自身のGoogleアカウントで使用するサービスの権限を承認します。コードの構文を確認済みです。Google環境での動作確認は、納品時にご利用のシートに合わせて行います。</p>
+      <details><summary>Google Apps Scriptのコードを見る</summary><pre><code id="gas-code">/** @OnlyCurrentDoc */
+// 注文CSVを「注文CSV」シートへ読み込んでから実行します。
+// 見出し：注文番号、宛名、住所、品名、個数。列順は変更できます。
+function makeShippingList() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const source = ss.getSheetByName('注文CSV');
+  if (!source) throw new Error('注文CSVシートを用意してください。');
+  // 注文番号の先頭の0を保つため、元シートへの取り込み時も文字列にします。
+  const values = source.getDataRange().getDisplayValues();
+  const headers = values[0].map(value =&gt; value.trim());
+  const names = ['注文番号', '宛名', '住所', '品名', '個数'];
+  const columns = names.map(name =&gt; {
+    if (headers.indexOf(name) &lt; 0 || headers.indexOf(name) !== headers.lastIndexOf(name)) {
+      throw new Error('見出し「' + name + '」を1つ用意してください。');
+    }
+    return headers.indexOf(name);
+  });
+  const orders = new Map();
+  values.slice(1).forEach((row, index) =&gt; {
+    if (row.every(value =&gt; !value.trim())) return;
+    const label = (index + 2) + '行目：';
+    const [id, name, address, item, rawQuantity] = columns.map(column =&gt; row[column].trim());
+    [id, name, address, item].forEach((value, i) =&gt; {
+      if (!value) throw new Error(label + names[i] + 'を入力してください。');
+    });
+    const quantity = csvInteger(rawQuantity, label);
+    if (!orders.has(id)) orders.set(id, { name, address, items: new Map(), quantity: 0 });
+    const order = orders.get(id);
+    if (order.name !== name || order.address !== address) {
+      throw new Error(label + '同じ注文番号で宛名・住所が異なります。');
+    }
+    const itemQuantity = (order.items.get(item) || 0) + quantity;
+    const totalQuantity = order.quantity + quantity;
+    if (!Number.isSafeInteger(itemQuantity) || !Number.isSafeInteger(totalQuantity)) {
+      throw new Error(label + '個数の合計が計算できる範囲を超えています。');
+    }
+    order.items.set(item, itemQuantity);
+    order.quantity = totalQuantity;
+  });
+  const output = [names];
+  orders.forEach((order, id) =&gt; {
+    // 品名と個数を同じ順の改行で並べ、1注文を1行にします。
+    output.push([id, order.name, order.address,
+      [...order.items.keys()].join('\n'), [...order.items.values()].join('\n')].map(csvText));
+  });
+  // 入力エラーがあるときは、前回の発送一覧を書き換えません。
+  const target = ss.getSheetByName('発送一覧') || ss.insertSheet('発送一覧');
+  target.clearContents();
+  target.getRange(1, 1, output.length, names.length).setNumberFormat('@').setValues(output).setWrap(true);
+  target.setFrozenRows(1);
+}
+
+function csvInteger(value, label) {
+  const number = Number(value.replace(/,/g, ''));
+  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(value) || !Number.isSafeInteger(number) || number &lt; 1) {
+    throw new Error(label + '個数は1以上の整数で入力してください。');
+  }
+  return number;
+}
+function csvText(value) {
+  return /^(?:\s*[=+@-]|[\t\r\n])/.test(value) ? &quot;'&quot; + value : value;
+}
+</code></pre></details>
+      
+    </div></section>
+    <section><div class="wrap"><div class="custom-note"><h3>実際の案件では</h3><p>ショップごとの項目名、住所の分け方、発送ソフトが受け取る書式に合わせます。複数商品を同梱するルールや、注文番号・文字コードの扱いも事前に確認します。</p></div></div></section>
+  </main>
+  <footer><div class="wrap"><nav aria-label="ほかの自動化サンプル"><a href="auto-sum.html">集計</a><a href="auto-invoice.html">書類作成</a><a href="auto-csv.html" aria-current="page">CSV整形</a></nav><a href="index.html">ポートフォリオのトップへ戻る</a><p>© KAIKIT</p></div></footer>
+  <script id="sample-data" type="application/json">"注文番号,宛名,住所,品名,個数\n0001,山田 太郎,〇〇県〇〇市1-2-3,サンプル品A,2\n0001,山田 太郎,〇〇県〇〇市1-2-3,サンプル品B,1\n0001,山田 太郎,〇〇県〇〇市1-2-3,サンプル品A,1\n0002,佐藤 花子,〇〇県〇〇市4-5-6,サンプル品C,2\n0003,鈴木 一郎,〇〇県〇〇市7-8-9,サンプル品A,1"</script>
+  <script src="auto-samples.js"></script>
+  <script>(function browserCommon() {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const element = (tag, content, className) => {
+    const node = document.createElement(tag);
+    if (content != null) node.textContent = content;
+    if (className) node.className = className;
+    return node;
+  };
+  function table(headers, rows, caption, className = '') {
+    const wrap = element('div', null, 'table-wrap ' + className);
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', caption + '。横に動かして全体を確認できます。');
+    const grid = element('table');
+    grid.append(element('caption', caption));
+    const head = element('thead');
+    const heading = element('tr');
+    headers.forEach(value => {
+      const cell = element('th', value);
+      cell.scope = 'col';
+      heading.append(cell);
+    });
+    head.append(heading);
+    const body = element('tbody');
+    rows.forEach(row => {
+      const tr = element('tr');
+      row.forEach(value => {
+        const td = element('td');
+        if (value instanceof Node) td.append(value);
+        else td.textContent = value;
+        tr.append(td);
+      });
+      body.append(tr);
+    });
+    grid.append(head, body);
+    wrap.append(grid);
+    return wrap;
+  }
+  function field(value, label, numeric) {
+    const input = element('input');
+    input.type = 'text';
+    input.value = value;
+    input.setAttribute('aria-label', label);
+    if (numeric) input.inputMode = 'numeric';
+    input.autocomplete = 'off';
+    return input;
+  }
+  function status(message, type = '') {
+    $('status').textContent = message;
+    $('status').className = 'status ' + type;
+  }
+  function invalidate(message = '入力を変更しました。「実行」で結果を更新できます。') {
+    $('result').hidden = true;
+    $('download').disabled = true;
+    status(message);
+  }
+  function download(filename, rows) {
+    const blob = new Blob([window.AutoSamples.toCSV(rows)], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = element('a');
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const yen = value => value.toLocaleString('ja-JP') + '円';
+  const initial = JSON.parse($('sample-data').textContent);
+  window.SampleUI = { $, element, table, field, status, invalidate, download, yen, initial };
+})();
+(function csvBrowser() {
+  'use strict';
+  const { $, element, table, status, invalidate, download, initial } = window.SampleUI;
+  let csv = [], readVersion = 0;
+  function reset() {
+    readVersion += 1;
+    $('csv-input').value = initial;
+    $('csv-file').value = '';
+    $('encoding').value = 'utf-8';
+    $('run').disabled = false;
+    invalidate('ダミーデータが入っています。「実行」で発送一覧を作れます。');
+  }
+  $('csv-input').addEventListener('input', () => {
+    readVersion += 1;
+    $('csv-file').value = '';
+    $('run').disabled = false;
+    invalidate();
+  });
+  async function readFile() {
+    const version = ++readVersion;
+    const file = $('csv-file').files[0];
+    if (!file) { $('run').disabled = false; return; }
+    invalidate('CSVファイルを読み込んでいます。');
+    $('run').disabled = true;
+    try {
+      if (file.size > 1024 * 1024) throw new Error('このデモでは1MBまでのCSVを選んでください。');
+      const buffer = await file.arrayBuffer();
+      if (version !== readVersion) return;
+      let contents;
+      try { contents = new TextDecoder($('encoding').value, { fatal: true }).decode(buffer); }
+      catch { throw new Error('文字を読み取れませんでした。文字コードを切り替えてお試しください。'); }
+      $('csv-input').value = contents;
+      status('「' + file.name + '」を読み込みました。「実行」で整形できます。');
+    } catch (error) {
+      if (version === readVersion) {
+        $('csv-input').value = '';
+        status(error.message, 'error');
+      }
+    } finally { if (version === readVersion) $('run').disabled = false; }
+  }
+  $('csv-file').addEventListener('change', readFile);
+  $('encoding').addEventListener('change', () => { if ($('csv-file').files.length) readFile(); });
+  $('run').addEventListener('click', () => {
+    invalidate();
+    try {
+      const result = window.AutoSamples.prepareShipments($('csv-input').value);
+      if (!result.rows.length) { status('整形する注文がありません。CSVのデータを入力してください。'); return; }
+      const headers = ['注文番号', '宛名', '住所', '品名', '個数'];
+      csv = [headers, ...result.rows.map(row => [row.orderId, row.name, row.address,
+        row.items.map(item => item.name).join('\n'), row.items.map(item => item.quantity).join('\n')])];
+      // 品名が長く折り返しても、対応する個数の位置がずれないようにします。
+      const rows = result.rows.map(row => {
+        const items = element('div');
+        row.items.forEach(item => {
+          const pair = element('div', null, 'item-pair');
+          pair.append(element('span', item.name), element('span', item.quantity + '個', 'count'));
+          items.append(pair);
+        });
+        return [row.orderId, row.name, row.address, items];
+      });
+      $('result-table').replaceChildren(table(['注文番号', '宛名', '住所', '品名・個数'], rows, '注文番号ごとの発送一覧', 'shipping-result'));
+      $('csv-count').textContent = result.inputRows + '行 → ' + result.rows.length + '件の発送先';
+      $('result').hidden = false;
+      $('download').disabled = false;
+      status('発送一覧を作成しました。同じ注文の品名と個数をまとめています。' + (result.ignoredRows ? '空行は読み飛ばしました。' : ''), 'success');
+    } catch (error) { status(error.message, 'error'); }
+  });
+  $('reset').addEventListener('click', reset);
+  $('download').addEventListener('click', () => download('kaikit-shipping-list.csv', csv));
+  reset();
+})();</script>
+</body>
+</html>

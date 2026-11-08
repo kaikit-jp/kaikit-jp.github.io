@@ -38,7 +38,7 @@
   .card ul { margin: 0; padding-left: 20px; color: var(--sub); font-size: 15px; }
 
   .works { display: grid; gap: 16px; }
-  .work { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+  .work { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
   .work .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
   .work .kind { font-size: 12px; font-weight: bold; color: #fff; background: var(--ink); border-radius: 4px; padding: 1px 8px; }
   .work .status { font-size: 12px; color: var(--sub); border: 1px solid var(--line); border-radius: 4px; padding: 0 8px; }
@@ -124,6 +124,17 @@
         </article>
 
         <article class="work">
+          <div class="meta"><span class="kind">自動化</span><span class="status">動くサンプル（データはすべて架空）</span></div>
+          <h3>業務の自動化サンプル</h3>
+          <p>ダミーデータで、その場で動かして結果を確かめられます。実際の納品は、Google Apps Script でスプレッドシートに組み込みます。</p>
+          <ul class="samples">
+            <li><a href="auto-sum.html">集計</a><span>店舗ごと・月ごとに分かれた売上を、1つの集計表に</span></li>
+            <li><a href="auto-invoice.html">請求書の作成</a><span>取引先の一覧から、請求書を1件ずつ自動で作成</span></li>
+            <li><a href="auto-csv.html">CSVの整形</a><span>ネットショップの注文データを、発送の一覧の形に</span></li>
+          </ul>
+          <div class="tech">Google Apps Script ・ JavaScript ・ 外部ライブラリなし</div>
+        </article>
+        <article class="work">
           <div class="meta"><span class="kind">自動化</span><span class="status">サンプルコード</span></div>
           <h3>問い合わせフォームの自動返信と担当者への通知</h3>
           <p>Googleフォームに回答が届いたら、お客様に受付メールを送り、担当者にも内容を知らせます。回答はスプレッドシートに自動でたまります。</p>
@@ -152,11 +163,6 @@ function onFormSubmit(e) {
           <div class="tech">Eleventy ・ GitHub ・ 公開前の自動チェック</div>
         </article>
 
-        <article class="work">
-          <div class="meta"><span class="kind">自動化</span><span class="status">自社で運用中</span></div>
-          <h3>AIに役割を分けた、コンテンツの制作体制</h3>
-          <p>企画・調査・執筆・審査・規約チェックをAIに役割分担させ、人は「作るか」「出すか」の判断だけをする流れを作りました。</p>
-        </article>
 
         <article class="work">
           <div class="meta"><span class="kind">アプリ</span><span class="status">公開前テスト中</span></div>

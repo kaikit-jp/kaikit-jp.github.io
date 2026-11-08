@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="店舗ごと・月ごとの売上シートを開き、数字を写して足し合わせる作業をまとめます。集計結果をその場で確認し、CSVで保存できます。">
+<title>集計の自動化サンプル | KAIKIT</title>
+<style>
+  :root {
+    --bg: #ffffff; --soft: #f5f7fa; --ink: #1d2433; --sub: #5b6577; --line: #e3e7ee;
+    --accent: #2f6fde; --accent-soft: #e8f0fd; --code: #0f1522;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    line-height: 1.8; overflow-wrap: break-word; line-break: strict; }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; min-width: 0; }
+  .sample-banner { background: var(--soft); border-bottom: 1px solid var(--line); font-size: 13px; }
+  .sample-banner .wrap { padding-top: 10px; padding-bottom: 10px; }
+  .back { display: inline-block; padding: 12px 0; font-size: 14px; }
+  .hero { padding: 16px 0 36px; border-bottom: 1px solid var(--line); }
+  .eyebrow { color: var(--accent); font-weight: bold; font-size: 14px; margin: 0 0 8px; }
+  h1, h2, h3 { line-height: 1.4; margin: 0; }
+  h1 { font-size: clamp(26px, 5.5vw, 36px); letter-spacing: -.02em; }
+  h2 { font-size: 23px; margin-bottom: 20px; }
+  h2::before { content: ""; display: inline-block; width: 6px; height: 22px; background: var(--accent);
+    border-radius: 3px; margin-right: 10px; vertical-align: -3px; }
+  h3 { font-size: 17px; margin-bottom: 12px; }
+  p { margin: 12px 0; }
+  .hero .lead { color: var(--sub); max-width: 680px; margin-bottom: 16px; }
+  .jump { display: inline-block; font-weight: bold; padding: 4px 0; }
+  section { padding: 36px 0; }
+  section:nth-of-type(even) { background: var(--soft); }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .compare > div { min-width: 0; padding-left: 16px; border-left: 3px solid var(--line); }
+  .compare > .after { border-color: var(--accent); }
+  .compare ul { padding-left: 20px; margin: 0; color: var(--sub); font-size: 15px; }
+  .demo-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 24px; min-width: 0; }
+  .note { color: var(--sub); font-size: 13px; }
+  .sheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .sheet { min-width: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .sheet h3 { padding: 10px 12px; background: var(--soft); margin: 0; font-size: 14px; }
+  .sheet table { font-size: 14px; }
+  .sheet th, .sheet td { padding: 7px 8px; }
+  .sheet th:first-child, .sheet td:first-child { width: 55%; }
+  .table-wrap { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .sheet .table-wrap { border: 0; border-radius: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+  caption { text-align: left; padding: 10px 12px; color: var(--sub); font-size: 13px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-weight: bold; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  .wide table { min-width: 590px; }
+  .invoice-input table { min-width: 1050px; table-layout: fixed; }
+  .invoice-input th:nth-child(3) { width: 240px; }
+  .invoice-input th:nth-child(5), .invoice-input th:nth-child(6) { width: 105px; }
+  .sum-result table { min-width: 480px; }
+  .sum-result td { text-align: right; font-variant-numeric: tabular-nums; }
+  .sum-result tbody tr:last-child { background: var(--accent-soft); font-weight: bold; }
+  .shipping-result table { min-width: 700px; table-layout: fixed; }
+  .shipping-result th:nth-child(1) { width: 110px; }
+  .shipping-result th:nth-child(2) { width: 115px; }
+  .shipping-result th:nth-child(3) { width: 220px; }
+  .shipping-result td { overflow-wrap: anywhere; white-space: pre-line; }
+  .item-pair { display: grid; grid-template-columns: minmax(0, 1fr) 46px; gap: 8px; }
+  .item-pair + .item-pair { margin-top: 8px; }
+  .item-pair .count { text-align: right; }
+  label { font-size: 14px; font-weight: bold; }
+  input, select, textarea, button { font: inherit; }
+  input[type=text], select, textarea { border: 1px solid var(--sub); border-radius: 6px; padding: 8px 10px;
+    width: 100%; min-width: 0; max-width: 100%; background: var(--bg); color: var(--ink); font-size: 16px; }
+  input[type=text] { min-height: 44px; }
+  .sheet input { padding: 6px; }
+  input[inputmode=numeric] { text-align: right; font-variant-numeric: tabular-nums; }
+  input[type=file] { display: block; width: 100%; min-width: 0; max-width: 100%; padding: 8px 0; font-size: 14px; }
+  input[type=file]::file-selector-button { min-height: 44px; font: inherit; margin-right: 8px; }
+  textarea { display: block; min-height: 220px; margin-top: 8px; resize: vertical; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+  select { display: block; margin-top: 6px; }
+  .file-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin: 16px 0; }
+  .file-controls > div { min-width: 0; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 12px; }
+  button { min-height: 46px; padding: 9px 18px; border: 1px solid var(--accent); border-radius: 7px;
+    background: var(--accent); color: var(--bg); font-weight: bold; cursor: pointer; font-size: 15px; }
+  button:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  button.secondary { background: var(--bg); color: var(--accent); }
+  button:disabled { cursor: default; color: var(--sub); background: var(--soft); border-color: var(--line); }
+  .status { padding: 10px 12px; margin: 0; background: var(--soft); border-left: 3px solid var(--line); font-size: 14px; }
+  .status.error { border-color: var(--ink); font-weight: bold; }
+  .status.success { border-color: var(--accent); }
+  .result { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); min-width: 0; }
+  .result-total { color: var(--accent); font-size: 26px; font-weight: bold; font-variant-numeric: tabular-nums; margin: 12px 0 18px; }
+  .result-total small { display: block; color: var(--sub); font-size: 13px; font-weight: normal; }
+  .invoice-paper { margin-top: 20px; padding: 24px; border: 1px solid var(--line); border-top: 4px solid var(--accent); }
+  .invoice-paper .paper-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .invoice-paper .paper-heading h3 { font-size: 24px; }
+  .invoice-paper .recipient { margin: 16px 0 0; font-size: 19px; font-weight: bold; }
+  .invoice-paper .address { margin-top: 4px; color: var(--sub); font-size: 14px; }
+  .invoice-totals { margin: 20px 0 0 auto; max-width: 300px; }
+  .invoice-totals div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+  .invoice-totals dt { min-width: 0; }
+  .invoice-totals dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .invoice-totals div:last-child { border-top: 2px solid var(--ink); font-weight: bold; font-size: 18px; }
+  .setup { padding-left: 22px; color: var(--sub); font-size: 14px; }
+  .setup li + li { margin-top: 6px; }
+  details { margin-top: 20px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  summary { cursor: pointer; padding: 14px 16px; color: var(--accent); font-weight: bold; background: var(--soft); }
+  pre { background: var(--code); color: var(--soft); padding: 18px; margin: 0; font-size: 13px; line-height: 1.7;
+    max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+  pre code { font-family: Consolas, monospace; }
+  .custom-note { border-left: 3px solid var(--accent); padding-left: 16px; }
+  .custom-note p { color: var(--sub); }
+  footer { padding: 32px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--sub); }
+  footer nav { display: flex; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 16px; }
+  footer [aria-current=page] { color: var(--ink); font-weight: bold; }
+  [hidden] { display: none !important; }
+  @media (max-width: 600px) {
+    .compare, .sheet-grid, .file-controls { grid-template-columns: minmax(0, 1fr); }
+    .compare { gap: 20px; }
+    .demo-panel { padding: 16px; }
+    .invoice-paper { padding: 16px; }
+    .actions > button { flex: 1 1 135px; }
+    section { padding: 28px 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="sample-banner"><div class="wrap">サンプル（データはすべて架空）</div></div>
+  <nav class="wrap" aria-label="戻る"><a class="back" href="index.html">← ポートフォリオのトップへ戻る</a></nav>
+  <header class="hero"><div class="wrap">
+    <p class="eyebrow">KAIKIT / 業務の自動化 / 集計</p>
+    <h1>分かれた売上を、<br>ひとつの集計表に。</h1>
+    <p class="lead">店舗ごと・月ごとの売上シートを開き、数字を写して足し合わせる作業をまとめます。集計結果をその場で確認し、CSVで保存できます。</p>
+    <a class="jump" href="#demo">デモを試す ↓</a>
+  </div></header>
+  <main>
+    <section aria-label="手作業と自動化の比較"><div class="wrap compare">
+      <div><h3>手作業だと</h3><ul><li>店舗ごとのシートを順に開きます。</li><li>月ごとに数字を写し、合計を計算します。</li></ul></div>
+      <div class="after"><h3>自動化すると</h3><ul><li>元のシートをまとめて読み込みます。</li><li>店舗別・月別の表と合計を作ります。</li></ul></div>
+    </div></section>
+    <section id="demo" aria-labelledby="demo-title"><div class="wrap">
+      <h2 id="demo-title">ブラウザで動くデモ</h2>
+      <p>下の売上を変えて、「実行」を押してみてください。</p>
+      <noscript><p>このデモを動かすには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+      <div class="demo-panel">
+        <div id="source-sheets" class="sheet-grid"></div><p class="note">売上は税込・税抜をそろえた整数（円）で入力し、そのまま合算します。品名と売上が両方空の行は読み飛ばします。</p>
+        <div class="actions"><button type="button" id="run">実行</button><button type="button" id="reset" class="secondary">ダミーデータに戻す</button><button type="button" id="download" class="secondary" disabled>結果をCSVで保存</button></div>
+        <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">デモを準備しています。</p>
+        <div id="result" class="result" hidden><h3>集計結果</h3><p class="result-total"><small>売上の合計</small><span id="sum-total"></span></p><div id="result-table"></div></div>
+      </div>
+    </div></section>
+    <section aria-labelledby="gas-title"><div class="wrap">
+      <h2 id="gas-title">実際の納品で使うコード</h2>
+      <p>Google Apps Scriptで、スプレッドシートに組み込む例です。下の準備をしてから、コードを貼り付けて使います。</p>
+      <ol class="setup"><li>同じスプレッドシートに「売上_架空店A_2026-09」のような名前で元シートを用意します。</li><li>各シートの1行目に「品名」「売上」を置きます。売上は0以上の整数（円）です。</li><li>「拡張機能 → Apps Script」にコードを貼り、<code>summarizeSalesSheets</code>を実行します。「売上集計」シートを出力専用として更新します。</li></ol>
+      
+      <p class="note">初回実行では、ご自身のGoogleアカウントで使用するサービスの権限を承認します。コードの構文を確認済みです。Google環境での動作確認は、納品時にご利用のシートに合わせて行います。</p>
+      <details><summary>Google Apps Scriptのコードを見る</summary><pre><code id="gas-code">/** @OnlyCurrentDoc */
+// スプレッドシートに紐づけて使います。金額は入力済みの売上をそのまま合算します。
+// 元シート名：売上_架空店A_2026-09。1行目：品名、売上（列順は変更できます）。
+function summarizeSalesSheets() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const groups = new Map();
+  const sources = ss.getSheets().filter(sheet =&gt; sheet.getName().startsWith('売上_'));
+  if (!sources.length) throw new Error('売上_で始まる元シートがありません。');
+  sources.forEach(sheet =&gt; {
+    const match = /^売上_(.+)_(\d{4}-(?:0[1-9]|1[0-2]))$/.exec(sheet.getName());
+    if (!match) throw new Error(sheet.getName() + '：シート名の店舗・月を確認してください。');
+    const [, store, month] = match;
+    const values = sheet.getDataRange().getValues();
+    const headers = values[0].map(value =&gt; String(value).trim());
+    const columns = ['品名', '売上'].map(name =&gt; {
+      if (headers.indexOf(name) &lt; 0 || headers.indexOf(name) !== headers.lastIndexOf(name)) {
+        throw new Error(sheet.getName() + '：見出し「' + name + '」を1つ用意してください。');
+      }
+      return headers.indexOf(name);
+    });
+    const key = JSON.stringify([store, month]);
+    if (!groups.has(key)) groups.set(key, { store, month, amount: 0 });
+    values.slice(1).forEach((row, index) =&gt; {
+      const item = String(row[columns[0]] == null ? '' : row[columns[0]]).trim();
+      const rawAmount = row[columns[1]];
+      if (!item &amp;&amp; String(rawAmount == null ? '' : rawAmount).trim() === '') return;
+      const label = sheet.getName() + 'の' + (index + 2) + '行目';
+      if (!item) throw new Error(label + '：品名を入力してください。');
+      const amount = sumInteger(rawAmount, label);
+      const group = groups.get(key);
+      group.amount = sumSafe(group.amount + amount);
+    });
+  });
+  const records = Array.from(groups.values());
+  const months = [...new Set(records.map(row =&gt; row.month))].sort();
+  const stores = [...new Set(records.map(row =&gt; row.store))];
+  const monthTotals = months.map(() =&gt; 0);
+  let grandTotal = 0;
+  const output = [['店舗', ...months, '合計（円）']];
+  stores.forEach(store =&gt; {
+    const amounts = months.map((month, index) =&gt; {
+      const row = groups.get(JSON.stringify([store, month]));
+      const amount = row ? row.amount : 0;
+      monthTotals[index] = sumSafe(monthTotals[index] + amount);
+      return amount;
+    });
+    const subtotal = amounts.reduce((total, value) =&gt; sumSafe(total + value), 0);
+    grandTotal = sumSafe(grandTotal + subtotal);
+    output.push([sumText(store), ...amounts, subtotal]);
+  });
+  output.push(['合計', ...monthTotals, grandTotal]);
+  // すべての入力を確認してから、出力専用のシートを更新します。
+  const target = ss.getSheetByName('売上集計') || ss.insertSheet('売上集計');
+  target.clearContents();
+  target.getRange(1, 1, output.length, output[0].length).setValues(output);
+  target.getRange(2, 2, output.length - 1, output[0].length - 1).setNumberFormat('#,##0');
+  target.setFrozenRows(1);
+}
+
+function sumInteger(value, label) {
+  const raw = String(value == null ? '' : value).trim();
+  const number = Number(raw.replace(/,/g, ''));
+  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw) || !Number.isSafeInteger(number) || number &lt; 0) {
+    throw new Error(label + '：売上を0以上の整数で入力してください。');
+  }
+  return number;
+}
+function sumSafe(value) {
+  if (!Number.isSafeInteger(value)) throw new Error('売上の合計が計算できる範囲を超えています。');
+  return value;
+}
+function sumText(value) {
+  return /^(?:\s*[=+@-]|[\t\r\n])/.test(value) ? &quot;'&quot; + value : value;
+}
+</code></pre></details>
+      
+    </div></section>
+    <section><div class="wrap"><div class="custom-note"><h3>実際の案件では</h3><p>項目名、集計の単位、売上の税込・税抜、出力先をご要望に合わせます。通知が必要な場合は、通知先と実行のタイミングも相談して決めます。</p></div></div></section>
+  </main>
+  <footer><div class="wrap"><nav aria-label="ほかの自動化サンプル"><a href="auto-sum.html" aria-current="page">集計</a><a href="auto-invoice.html">書類作成</a><a href="auto-csv.html">CSV整形</a></nav><a href="index.html">ポートフォリオのトップへ戻る</a><p>© KAIKIT</p></div></footer>
+  <script id="sample-data" type="application/json">[{"store":"架空店A","month":"2026-09","rows":[{"item":"サンプル品A","amount":12000},{"item":"サンプル品B","amount":8000}]},{"store":"架空店A","month":"2026-10","rows":[{"item":"サンプル品A","amount":15000},{"item":"サンプル品B","amount":9000}]},{"store":"架空店B","month":"2026-09","rows":[{"item":"サンプル品A","amount":11000},{"item":"サンプル品B","amount":7000}]},{"store":"架空店B","month":"2026-10","rows":[{"item":"サンプル品A","amount":17000},{"item":"サンプル品B","amount":10000}]}]</script>
+  <script src="auto-samples.js"></script>
+  <script>(function browserCommon() {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const element = (tag, content, className) => {
+    const node = document.createElement(tag);
+    if (content != null) node.textContent = content;
+    if (className) node.className = className;
+    return node;
+  };
+  function table(headers, rows, caption, className = '') {
+    const wrap = element('div', null, 'table-wrap ' + className);
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', caption + '。横に動かして全体を確認できます。');
+    const grid = element('table');
+    grid.append(element('caption', caption));
+    const head = element('thead');
+    const heading = element('tr');
+    headers.forEach(value => {
+      const cell = element('th', value);
+      cell.scope = 'col';
+      heading.append(cell);
+    });
+    head.append(heading);
+    const body = element('tbody');
+    rows.forEach(row => {
+      const tr = element('tr');
+      row.forEach(value => {
+        const td = element('td');
+        if (value instanceof Node) td.append(value);
+        else td.textContent = value;
+        tr.append(td);
+      });
+      body.append(tr);
+    });
+    grid.append(head, body);
+    wrap.append(grid);
+    return wrap;
+  }
+  function field(value, label, numeric) {
+    const input = element('input');
+    input.type = 'text';
+    input.value = value;
+    input.setAttribute('aria-label', label);
+    if (numeric) input.inputMode = 'numeric';
+    input.autocomplete = 'off';
+    return input;
+  }
+  function status(message, type = '') {
+    $('status').textContent = message;
+    $('status').className = 'status ' + type;
+  }
+  function invalidate(message = '入力を変更しました。「実行」で結果を更新できます。') {
+    $('result').hidden = true;
+    $('download').disabled = true;
+    status(message);
+  }
+  function download(filename, rows) {
+    const blob = new Blob([window.AutoSamples.toCSV(rows)], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = element('a');
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const yen = value => value.toLocaleString('ja-JP') + '円';
+  const initial = JSON.parse($('sample-data').textContent);
+  window.SampleUI = { $, element, table, field, status, invalidate, download, yen, initial };
+})();
+(function sumBrowser() {
+  'use strict';
+  const { $, element, table, field, status, invalidate, download, yen, initial } = window.SampleUI;
+  let controls = [], csv = [];
+  function reset() {
+    controls = [];
+    $('source-sheets').replaceChildren();
+    initial.forEach(sheet => {
+      const card = element('article', null, 'sheet');
+      card.append(element('h3', sheet.store + ' / ' + sheet.month));
+      const fields = sheet.rows.map((row, index) => [
+        field(row.item, sheet.store + '・' + sheet.month + 'の' + (index + 1) + '行目の品名'),
+        field(row.amount, sheet.store + '・' + sheet.month + 'の' + (index + 1) + '行目の売上', true)
+      ]);
+      controls.push({ sheet, fields });
+      card.append(table(['品名', '売上（円）'], fields, '元の売上シート'));
+      $('source-sheets').append(card);
+    });
+    invalidate('ダミーデータが入っています。「実行」で集計できます。');
+  }
+  $('source-sheets').addEventListener('input', () => invalidate());
+  $('run').addEventListener('click', () => {
+    invalidate();
+    try {
+      const data = controls.map(({ sheet, fields }) => ({ store: sheet.store, month: sheet.month,
+        rows: fields.map(([item, amount]) => ({ item: item.value, amount: amount.value })) }));
+      const result = window.AutoSamples.summarizeSales(data);
+      const months = [...new Set(result.rows.map(row => row.month))].sort();
+      const stores = [...new Set(result.rows.map(row => row.store))];
+      const totals = months.map(() => 0);
+      const rows = stores.map(store => {
+        const amounts = months.map((month, index) => {
+          const row = result.rows.find(value => value.store === store && value.month === month);
+          const amount = row ? row.amount : 0;
+          totals[index] += amount;
+          return amount;
+        });
+        return [store, ...amounts, amounts.reduce((a, b) => a + b, 0)];
+      });
+      rows.push(['合計', ...totals, result.total]);
+      csv = [['店舗', ...months, '合計（円）'], ...rows];
+      const output = table(csv[0], rows.map(row => row.map((value, i) => i ? yen(value) : value)), '店舗別・月別の集計表', 'sum-result');
+      $('result-table').replaceChildren(output);
+      $('sum-total').textContent = yen(result.total);
+      $('result').hidden = false;
+      $('download').disabled = false;
+      status('集計しました。店舗ごと・月ごとの金額を確認できます。' + (result.ignoredRows ? '空行は読み飛ばしました。' : ''), 'success');
+    } catch (error) { status(error.message, 'error'); }
+  });
+  $('reset').addEventListener('click', reset);
+  $('download').addEventListener('click', () => download('kaikit-sales-summary.csv', csv));
+  reset();
+})();</script>
+</body>
+</html>

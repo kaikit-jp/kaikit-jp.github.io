@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="宛名や金額を請求書へ繰り返し写す作業をまとめます。一覧の1行ずつをテンプレートに差し込み、小計・消費税・合計を計算します。">
+<title>書類作成の自動化サンプル | KAIKIT</title>
+<style>
+  :root {
+    --bg: #ffffff; --soft: #f5f7fa; --ink: #1d2433; --sub: #5b6577; --line: #e3e7ee;
+    --accent: #2f6fde; --accent-soft: #e8f0fd; --code: #0f1522;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    line-height: 1.8; overflow-wrap: break-word; line-break: strict; }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; min-width: 0; }
+  .sample-banner { background: var(--soft); border-bottom: 1px solid var(--line); font-size: 13px; }
+  .sample-banner .wrap { padding-top: 10px; padding-bottom: 10px; }
+  .back { display: inline-block; padding: 12px 0; font-size: 14px; }
+  .hero { padding: 16px 0 36px; border-bottom: 1px solid var(--line); }
+  .eyebrow { color: var(--accent); font-weight: bold; font-size: 14px; margin: 0 0 8px; }
+  h1, h2, h3 { line-height: 1.4; margin: 0; }
+  h1 { font-size: clamp(26px, 5.5vw, 36px); letter-spacing: -.02em; }
+  h2 { font-size: 23px; margin-bottom: 20px; }
+  h2::before { content: ""; display: inline-block; width: 6px; height: 22px; background: var(--accent);
+    border-radius: 3px; margin-right: 10px; vertical-align: -3px; }
+  h3 { font-size: 17px; margin-bottom: 12px; }
+  p { margin: 12px 0; }
+  .hero .lead { color: var(--sub); max-width: 680px; margin-bottom: 16px; }
+  .jump { display: inline-block; font-weight: bold; padding: 4px 0; }
+  section { padding: 36px 0; }
+  section:nth-of-type(even) { background: var(--soft); }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .compare > div { min-width: 0; padding-left: 16px; border-left: 3px solid var(--line); }
+  .compare > .after { border-color: var(--accent); }
+  .compare ul { padding-left: 20px; margin: 0; color: var(--sub); font-size: 15px; }
+  .demo-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 24px; min-width: 0; }
+  .note { color: var(--sub); font-size: 13px; }
+  .sheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .sheet { min-width: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .sheet h3 { padding: 10px 12px; background: var(--soft); margin: 0; font-size: 14px; }
+  .sheet table { font-size: 14px; }
+  .sheet th, .sheet td { padding: 7px 8px; }
+  .sheet th:first-child, .sheet td:first-child { width: 55%; }
+  .table-wrap { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .sheet .table-wrap { border: 0; border-radius: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+  caption { text-align: left; padding: 10px 12px; color: var(--sub); font-size: 13px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-weight: bold; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  .wide table { min-width: 590px; }
+  .invoice-input table { min-width: 1050px; table-layout: fixed; }
+  .invoice-input th:nth-child(3) { width: 240px; }
+  .invoice-input th:nth-child(5), .invoice-input th:nth-child(6) { width: 105px; }
+  .sum-result table { min-width: 480px; }
+  .sum-result td { text-align: right; font-variant-numeric: tabular-nums; }
+  .sum-result tbody tr:last-child { background: var(--accent-soft); font-weight: bold; }
+  .shipping-result table { min-width: 700px; table-layout: fixed; }
+  .shipping-result th:nth-child(1) { width: 110px; }
+  .shipping-result th:nth-child(2) { width: 115px; }
+  .shipping-result th:nth-child(3) { width: 220px; }
+  .shipping-result td { overflow-wrap: anywhere; white-space: pre-line; }
+  .item-pair { display: grid; grid-template-columns: minmax(0, 1fr) 46px; gap: 8px; }
+  .item-pair + .item-pair { margin-top: 8px; }
+  .item-pair .count { text-align: right; }
+  label { font-size: 14px; font-weight: bold; }
+  input, select, textarea, button { font: inherit; }
+  input[type=text], select, textarea { border: 1px solid var(--sub); border-radius: 6px; padding: 8px 10px;
+    width: 100%; min-width: 0; max-width: 100%; background: var(--bg); color: var(--ink); font-size: 16px; }
+  input[type=text] { min-height: 44px; }
+  .sheet input { padding: 6px; }
+  input[inputmode=numeric] { text-align: right; font-variant-numeric: tabular-nums; }
+  input[type=file] { display: block; width: 100%; min-width: 0; max-width: 100%; padding: 8px 0; font-size: 14px; }
+  input[type=file]::file-selector-button { min-height: 44px; font: inherit; margin-right: 8px; }
+  textarea { display: block; min-height: 220px; margin-top: 8px; resize: vertical; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+  select { display: block; margin-top: 6px; }
+  .file-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin: 16px 0; }
+  .file-controls > div { min-width: 0; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 12px; }
+  button { min-height: 46px; padding: 9px 18px; border: 1px solid var(--accent); border-radius: 7px;
+    background: var(--accent); color: var(--bg); font-weight: bold; cursor: pointer; font-size: 15px; }
+  button:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  button.secondary { background: var(--bg); color: var(--accent); }
+  button:disabled { cursor: default; color: var(--sub); background: var(--soft); border-color: var(--line); }
+  .status { padding: 10px 12px; margin: 0; background: var(--soft); border-left: 3px solid var(--line); font-size: 14px; }
+  .status.error { border-color: var(--ink); font-weight: bold; }
+  .status.success { border-color: var(--accent); }
+  .result { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); min-width: 0; }
+  .result-total { color: var(--accent); font-size: 26px; font-weight: bold; font-variant-numeric: tabular-nums; margin: 12px 0 18px; }
+  .result-total small { display: block; color: var(--sub); font-size: 13px; font-weight: normal; }
+  .invoice-paper { margin-top: 20px; padding: 24px; border: 1px solid var(--line); border-top: 4px solid var(--accent); }
+  .invoice-paper .paper-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .invoice-paper .paper-heading h3 { font-size: 24px; }
+  .invoice-paper .recipient { margin: 16px 0 0; font-size: 19px; font-weight: bold; }
+  .invoice-paper .address { margin-top: 4px; color: var(--sub); font-size: 14px; }
+  .invoice-totals { margin: 20px 0 0 auto; max-width: 300px; }
+  .invoice-totals div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+  .invoice-totals dt { min-width: 0; }
+  .invoice-totals dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .invoice-totals div:last-child { border-top: 2px solid var(--ink); font-weight: bold; font-size: 18px; }
+  .setup { padding-left: 22px; color: var(--sub); font-size: 14px; }
+  .setup li + li { margin-top: 6px; }
+  details { margin-top: 20px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  summary { cursor: pointer; padding: 14px 16px; color: var(--accent); font-weight: bold; background: var(--soft); }
+  pre { background: var(--code); color: var(--soft); padding: 18px; margin: 0; font-size: 13px; line-height: 1.7;
+    max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+  pre code { font-family: Consolas, monospace; }
+  .custom-note { border-left: 3px solid var(--accent); padding-left: 16px; }
+  .custom-note p { color: var(--sub); }
+  footer { padding: 32px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--sub); }
+  footer nav { display: flex; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 16px; }
+  footer [aria-current=page] { color: var(--ink); font-weight: bold; }
+  [hidden] { display: none !important; }
+  @media (max-width: 600px) {
+    .compare, .sheet-grid, .file-controls { grid-template-columns: minmax(0, 1fr); }
+    .compare { gap: 20px; }
+    .demo-panel { padding: 16px; }
+    .invoice-paper { padding: 16px; }
+    .actions > button { flex: 1 1 135px; }
+    section { padding: 28px 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="sample-banner"><div class="wrap">サンプル（データはすべて架空）</div></div>
+  <nav class="wrap" aria-label="戻る"><a class="back" href="index.html">← ポートフォリオのトップへ戻る</a></nav>
+  <header class="hero"><div class="wrap">
+    <p class="eyebrow">KAIKIT / 業務の自動化 / 書類作成</p>
+    <h1>取引先の一覧から、<br>請求書を作る。</h1>
+    <p class="lead">宛名や金額を請求書へ繰り返し写す作業をまとめます。一覧の1行ずつをテンプレートに差し込み、小計・消費税・合計を計算します。</p>
+    <a class="jump" href="#demo">デモを試す ↓</a>
+  </div></header>
+  <main>
+    <section aria-label="手作業と自動化の比較"><div class="wrap compare">
+      <div><h3>手作業だと</h3><ul><li>宛名・住所・明細を1枚ずつ写します。</li><li>金額を計算し、書類を保存します。</li></ul></div>
+      <div class="after"><h3>自動化すると</h3><ul><li>取引先の一覧から書類を作ります。</li><li>計算した金額を入れ、同じ書式でそろえます。</li></ul></div>
+    </div></section>
+    <section id="demo" aria-labelledby="demo-title"><div class="wrap">
+      <h2 id="demo-title">ブラウザで動くデモ</h2>
+      <p>一覧の内容を変えて、「実行」を押してください。作成後は宛名ごとにプレビューを確認できます。</p>
+      <noscript><p>このデモを動かすには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+      <div class="demo-panel">
+        <div id="source-list"></div><p class="note">表は横に動かせます。金額は整数（円）です。消費税は10%、1円未満は切り捨てます。1行につき明細1件のサンプルです。すべて空の行は読み飛ばします。</p>
+        <div class="actions"><button type="button" id="run">実行</button><button type="button" id="reset" class="secondary">ダミーデータに戻す</button><button type="button" id="download" class="secondary" disabled>結果をCSVで保存</button></div>
+        <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">デモを準備しています。</p>
+        <div id="result" class="result" hidden><h3>請求書のプレビュー</h3><label for="invoice-select">確認する請求書</label><select id="invoice-select"></select><div id="invoice-preview"></div><p class="note">ブラウザではプレビューと請求一覧CSVを作成します。PDFのDrive保存は、下のGoogle Apps Scriptで行います。</p></div>
+      </div>
+    </div></section>
+    <section aria-labelledby="gas-title"><div class="wrap">
+      <h2 id="gas-title">実際の納品で使うコード</h2>
+      <p>Google Apps Scriptで、スプレッドシートに組み込む例です。下の準備をしてから、コードを貼り付けて使います。</p>
+      <ol class="setup"><li>「取引先一覧」シートの1行目に「請求番号」「宛名」「住所」「品名」「個数」「単価」を置きます。請求番号は重複させず、単価は税抜の整数（円）で入力します。</li><li>「請求書テンプレート」シートをA1:F18の範囲で整えます。タイトルや項目のラベルを置き、次の差し込み先は空けておきます。</li><li>保存先のDriveフォルダーを用意し、Apps Scriptの「プロジェクトの設定 → スクリプト プロパティ」に<code>INVOICE_FOLDER_ID</code>とフォルダーIDを設定します。</li><li><code>createInvoicePdfs</code>を実行すると、シートをコピーして値を入れ、PDFを保存します。「取引先一覧」に「PDFのURL」列を追加して記録し、保存済みの行は次の実行で読み飛ばします。</li></ol>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="テンプレートの差し込み先"><table><caption>テンプレートの差し込み先（結合する場合は左上のセルです）</caption><thead><tr><th scope="col">セル</th><th scope="col">差し込む内容</th></tr></thead><tbody><tr><td>B4 / F4</td><td>請求番号 / 発行日</td></tr><tr><td>B6 / B7</td><td>宛名 / 住所</td></tr><tr><td>B10 / D10 / E10 / F10</td><td>品名 / 個数 / 単価 / 金額</td></tr><tr><td>F13 / F14 / F15</td><td>小計 / 消費税 / 合計</td></tr></tbody></table></div><p class="note">コピーしたシートは確認用に残します。PDFのURLがある行の内容を変更しても、自動では再発行しません。再発行の運用は案件ごとに決めます。</p>
+      <p class="note">初回実行では、ご自身のGoogleアカウントで使用するサービスの権限を承認します。コードの構文を確認済みです。Google環境での動作確認は、納品時にご利用のシートに合わせて行います。</p>
+      <details><summary>Google Apps Scriptのコードを見る</summary><pre><code id="gas-code">// スプレッドシートに紐づけます。Drive保存・PDF取得の権限も使用します。
+// スクリプトプロパティ INVOICE_FOLDER_ID に保存先フォルダーのIDを設定します。
+// 「取引先一覧」の見出し：請求番号、宛名、住所、品名、個数、単価
+// 「請求書テンプレート」の配置はページ内の対応表を参照してください。
+function createInvoicePdfs() {
+  const lock = LockService.getDocumentLock();
+  if (!lock.tryLock(5000)) throw new Error('ほかの処理が終わってから実行してください。');
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const source = ss.getSheetByName('取引先一覧');
+    const template = ss.getSheetByName('請求書テンプレート');
+    if (!source || !template) throw new Error('取引先一覧と請求書テンプレートを用意してください。');
+    const folderId = PropertiesService.getScriptProperties().getProperty('INVOICE_FOLDER_ID');
+    if (!folderId) throw new Error('INVOICE_FOLDER_IDに保存先フォルダーのIDを設定してください。');
+    const folder = DriveApp.getFolderById(folderId);
+    const values = source.getDataRange().getDisplayValues();
+    const headers = values[0].map(value =&gt; value.trim());
+    const names = ['請求番号', '宛名', '住所', '品名', '個数', '単価'];
+    const columns = names.map(name =&gt; {
+      if (headers.indexOf(name) &lt; 0 || headers.indexOf(name) !== headers.lastIndexOf(name)) {
+        throw new Error('見出し「' + name + '」を1つ用意してください。');
+      }
+      return headers.indexOf(name);
+    });
+    let urlColumn = headers.indexOf('PDFのURL');
+    if (urlColumn !== headers.lastIndexOf('PDFのURL')) throw new Error('PDFのURL列が重複しています。');
+    const ids = new Set();
+    const filenames = new Set();
+    const invoices = [];
+    // PDFを作り始める前に、全行の入力と金額を確認します。
+    values.slice(1).forEach((row, index) =&gt; {
+      const cells = columns.map(column =&gt; row[column].trim());
+      if (cells.every(value =&gt; !value)) return;
+      const label = (index + 2) + '行目：';
+      cells.forEach((value, i) =&gt; { if (!value) throw new Error(label + names[i] + 'を入力してください。'); });
+      const [id, name, address, item, rawQuantity, rawPrice] = cells;
+      if (ids.has(id)) throw new Error(label + '請求番号が重複しています。');
+      ids.add(id);
+      const quantity = invoiceInteger(rawQuantity, label + '個数', 1);
+      const price = invoiceInteger(rawPrice, label + '単価', 0);
+      const subtotal = quantity * price;
+      if (!Number.isSafeInteger(subtotal)) throw new Error(label + '小計が計算できる範囲を超えています。');
+      const tax = (subtotal - subtotal % 10) / 10; // 10%・1円未満切り捨て
+      const total = subtotal + tax;
+      if (!Number.isSafeInteger(total)) throw new Error(label + '合計が計算できる範囲を超えています。');
+      // 保存済みの行を再実行で重ねて作りません。
+      if (urlColumn &gt;= 0 &amp;&amp; row[urlColumn].trim()) return;
+      const filename = '請求書_' + id.replace(/[\\/:*?&quot;&lt;&gt;|]/g, '_') + '.pdf';
+      if (filenames.has(filename)) throw new Error(label + 'PDFの保存名が重複します。請求番号を確認してください。');
+      filenames.add(filename);
+      if (folder.getFilesByName(filename).hasNext()) {
+        throw new Error(label + '同名PDFがあります。保存先とPDFのURL列を確認してください。');
+      }
+      invoices.push({ row: index + 2, id, name, address, item, quantity, price, subtotal, tax, total, filename });
+    });
+    if (!invoices.length) return;
+    if (urlColumn &lt; 0) {
+      urlColumn = headers.length;
+      if (urlColumn + 1 &gt; source.getMaxColumns()) source.insertColumnAfter(source.getMaxColumns());
+      source.getRange(1, urlColumn + 1).setValue('PDFのURL');
+    }
+    for (const invoice of invoices) {
+      const sheet = template.copyTo(ss);
+      sheet.setName('請求書_' + sheet.getSheetId());
+      sheet.showSheet();
+      [['B4', invoice.id], ['B6', invoice.name + ' 様'], ['B7', invoice.address], ['B10', invoice.item]]
+        .forEach(([cell, value]) =&gt; sheet.getRange(cell).setNumberFormat('@').setValue(invoiceText(value)));
+      sheet.getRange('F4').setValue(new Date()).setNumberFormat('yyyy/mm/dd');
+      sheet.getRange('D10:F10').setValues([[invoice.quantity, invoice.price, invoice.subtotal]]).setNumberFormat('#,##0');
+      sheet.getRange('F13:F15').setValues([[invoice.subtotal], [invoice.tax], [invoice.total]]).setNumberFormat('#,##0');
+      SpreadsheetApp.flush();
+      Utilities.sleep(500); // シートへの反映を待ってからPDFを取得します。
+      const url = 'https://docs.google.com/spreadsheets/d/' + ss.getId() + '/export' +
+        '?format=pdf&amp;size=A4&amp;portrait=true&amp;fitw=true&amp;gridlines=false' +
+        '&amp;sheetnames=false&amp;printtitle=false&amp;pagenum=UNDEFINED' +
+        '&amp;gid=' + sheet.getSheetId() + '&amp;r1=0&amp;c1=0&amp;r2=18&amp;c2=6';
+      const response = UrlFetchApp.fetch(url, {
+        headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+        muteHttpExceptions: true
+      });
+      const blob = response.getBlob();
+      if (response.getResponseCode() !== 200 || !/^application\/pdf\b/.test(blob.getContentType())) {
+        throw new Error(invoice.row + '行目：PDFを取得できませんでした。入力済みのコピーシートを確認してください。');
+      }
+      const file = folder.createFile(blob.setName(invoice.filename));
+      source.getRange(invoice.row, urlColumn + 1).setValue(file.getUrl());
+      SpreadsheetApp.flush();
+      // コピーシートは確認用として残します。メールは送信しません。
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function invoiceInteger(value, label, minimum) {
+  const number = Number(value.replace(/,/g, ''));
+  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(value) || !Number.isSafeInteger(number) || number &lt; minimum) {
+    throw new Error(label + 'は' + minimum + '以上の整数で入力してください。');
+  }
+  return number;
+}
+function invoiceText(value) {
+  return /^(?:\s*[=+@-]|[\t\r\n])/.test(value) ? &quot;'&quot; + value : value;
+}
+</code></pre></details>
+      <p class="note">PDF出力の方法：<a href="https://developers.google.com/apps-script/samples/automations/generate-pdfs" target="_blank" rel="noopener noreferrer">Googleの公式サンプル</a>を参考にしています。</p>
+    </div></section>
+    <section><div class="wrap"><div class="custom-note"><h3>実際の案件では</h3><p>請求書の書式、明細数、発行日、支払期限、保存先をご要望に合わせます。税率や端数の扱い、再発行の手順は、実際の運用を確認して決めます。</p></div></div></section>
+  </main>
+  <footer><div class="wrap"><nav aria-label="ほかの自動化サンプル"><a href="auto-sum.html">集計</a><a href="auto-invoice.html" aria-current="page">書類作成</a><a href="auto-csv.html">CSV整形</a></nav><a href="index.html">ポートフォリオのトップへ戻る</a><p>© KAIKIT</p></div></footer>
+  <script id="sample-data" type="application/json">[{"invoiceId":"SAMPLE-001","client":"山田 太郎","address":"〇〇県〇〇市1-2-3","item":"サンプル制作費","quantity":2,"unitPrice":15001},{"invoiceId":"SAMPLE-002","client":"佐藤 花子","address":"〇〇県〇〇市4-5-6","item":"サンプル作業費","quantity":3,"unitPrice":4800},{"invoiceId":"SAMPLE-003","client":"鈴木 一郎","address":"〇〇県〇〇市7-8-9","item":"サンプル設定費","quantity":1,"unitPrice":9999}]</script>
+  <script src="auto-samples.js"></script>
+  <script>(function browserCommon() {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const element = (tag, content, className) => {
+    const node = document.createElement(tag);
+    if (content != null) node.textContent = content;
+    if (className) node.className = className;
+    return node;
+  };
+  function table(headers, rows, caption, className = '') {
+    const wrap = element('div', null, 'table-wrap ' + className);
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', caption + '。横に動かして全体を確認できます。');
+    const grid = element('table');
+    grid.append(element('caption', caption));
+    const head = element('thead');
+    const heading = element('tr');
+    headers.forEach(value => {
+      const cell = element('th', value);
+      cell.scope = 'col';
+      heading.append(cell);
+    });
+    head.append(heading);
+    const body = element('tbody');
+    rows.forEach(row => {
+      const tr = element('tr');
+      row.forEach(value => {
+        const td = element('td');
+        if (value instanceof Node) td.append(value);
+        else td.textContent = value;
+        tr.append(td);
+      });
+      body.append(tr);
+    });
+    grid.append(head, body);
+    wrap.append(grid);
+    return wrap;
+  }
+  function field(value, label, numeric) {
+    const input = element('input');
+    input.type = 'text';
+    input.value = value;
+    input.setAttribute('aria-label', label);
+    if (numeric) input.inputMode = 'numeric';
+    input.autocomplete = 'off';
+    return input;
+  }
+  function status(message, type = '') {
+    $('status').textContent = message;
+    $('status').className = 'status ' + type;
+  }
+  function invalidate(message = '入力を変更しました。「実行」で結果を更新できます。') {
+    $('result').hidden = true;
+    $('download').disabled = true;
+    status(message);
+  }
+  function download(filename, rows) {
+    const blob = new Blob([window.AutoSamples.toCSV(rows)], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = element('a');
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const yen = value => value.toLocaleString('ja-JP') + '円';
+  const initial = JSON.parse($('sample-data').textContent);
+  window.SampleUI = { $, element, table, field, status, invalidate, download, yen, initial };
+})();
+(function invoiceBrowser() {
+  'use strict';
+  const { $, element, table, field, status, invalidate, download, yen, initial } = window.SampleUI;
+  const keys = ['invoiceId', 'client', 'address', 'item', 'quantity', 'unitPrice'];
+  const headers = ['請求番号', '宛名', '住所', '品名', '個数', '単価（税抜・円）'];
+  let controls = [], invoices = [];
+  function reset() {
+    controls = initial.map((row, index) => keys.map((key, column) => field(row[key], (index + 1) + '行目の' + headers[column], column > 3)));
+    $('source-list').replaceChildren(table(headers, controls, '取引先の一覧（1行につき明細1件）', 'invoice-input'));
+    invalidate('ダミーデータが入っています。「実行」で請求書を作れます。');
+  }
+  function preview() {
+    const invoice = invoices[Number($('invoice-select').value)];
+    if (!invoice) return;
+    const paper = element('article', null, 'invoice-paper');
+    const heading = element('div', null, 'paper-heading');
+    heading.append(element('h3', '請求書'), element('span', invoice.invoiceId, 'note'));
+    paper.append(heading, element('p', invoice.client + ' 様', 'recipient'), element('p', invoice.address, 'address'));
+    const total = element('p', null, 'result-total');
+    total.append(element('small', 'ご請求金額（税込）'), document.createTextNode(yen(invoice.total)));
+    paper.append(total, table(['品名', '個数', '単価（税抜）', '金額'], [[invoice.item, invoice.quantity, yen(invoice.unitPrice), yen(invoice.subtotal)]], '請求明細', 'wide'));
+    const totals = element('dl', null, 'invoice-totals');
+    [['小計', invoice.subtotal], ['消費税（10%）', invoice.tax], ['合計', invoice.total]].forEach(([label, value]) => {
+      const pair = element('div');
+      pair.append(element('dt', label), element('dd', yen(value)));
+      totals.append(pair);
+    });
+    paper.append(totals, element('p', '発行元：架空事業者サンプル / billing@example.com', 'note'));
+    $('invoice-preview').replaceChildren(paper);
+  }
+  $('source-list').addEventListener('input', () => invalidate());
+  $('run').addEventListener('click', () => {
+    invalidate();
+    try {
+      invoices = window.AutoSamples.createInvoices(controls.map(fields => Object.fromEntries(keys.map((key, index) => [key, fields[index].value]))));
+      $('invoice-select').replaceChildren();
+      invoices.forEach((invoice, index) => {
+        const option = element('option', invoice.invoiceId + ' / ' + invoice.client);
+        option.value = index;
+        $('invoice-select').append(option);
+      });
+      if (!invoices.length) { status('作成する行がありません。取引先の情報を入力してください。'); return; }
+      preview();
+      $('result').hidden = false;
+      $('download').disabled = false;
+      status(invoices.length + '件の請求書を作成しました。宛名を選ぶとプレビューが切り替わります。', 'success');
+    } catch (error) { status(error.message, 'error'); }
+  });
+  $('invoice-select').addEventListener('change', preview);
+  $('reset').addEventListener('click', reset);
+  $('download').addEventListener('click', () => download('kaikit-invoices.csv', [
+    ['請求番号', '宛名', '住所', '品名', '個数', '単価（税抜・円）', '小計（円）', '消費税10%（円）', '合計（円）'],
+    ...invoices.map(invoice => [...keys, 'subtotal', 'tax', 'total'].map(key => invoice[key]))
+  ]));
+  reset();
+})();</script>
+</body>
+</html>
