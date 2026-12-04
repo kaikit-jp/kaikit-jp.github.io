@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>スピーカーEQ | KAIKIT</title>
+<meta name="description" content="AとBを聴き比べて選ぶだけで、スピーカーに合うイコライザーの値が分かります。">
+<meta property="og:title" content="スピーカーEQ">
+<meta property="og:description" content="AとBを聴き比べて選ぶだけで、スピーカーに合うイコライザーの値が分かります。">
+<meta property="og:type" content="website">
+<style>
+/* スマホ1画面の道具。上に再生バー、タブで「聴き比べ／手動／結果」を切り替える */
+:root{
+  --bg:#fafaf9; --fg:#151515; --sub:#717170; --line:#e4e4e2; --fill:#eeeeec; --accent:#ff4f00; --on-accent:#fff;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  --num:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111111; --fg:#f1f1f0; --sub:#9c9c9a; --line:#2b2b2a; --fill:#1d1d1c; --accent:#ff6a26; --on-accent:#140700; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111111; --fg:#f1f1f0; --sub:#9c9c9a; --line:#2b2b2a; --fill:#1d1d1c; --accent:#ff6a26; --on-accent:#140700; color-scheme:dark}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--fg)}
+body{margin:0}
+body{font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.app{max-width:460px;margin:0 auto;padding-block:12px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:20px}
+button,.file{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,.file:focus-within,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+
+/* 再生バー */
+.player{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.playbtn{width:48px;height:48px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;flex:none}
+.playbtn svg{width:18px;height:18px;fill:currentColor}
+.track{flex:1;min-width:0}
+.track b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track span{font-size:13px;color:var(--sub)}
+.file{position:relative;font-size:14px;color:var(--sub);padding:8px 4px;border-bottom:1px solid var(--line)}
+
+/* タブ */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--fill);border-radius:10px;padding:3px}
+.tabs button{padding:8px 0;border-radius:8px;font-size:14px;color:var(--sub)}
+.tabs button[aria-selected="true"]{background:var(--bg);color:var(--fg);font-weight:600}
+
+/* 聴き比べ */
+.band{display:flex;align-items:baseline;justify-content:space-between}
+.band h2{font-size:28px;margin:0;font-weight:700;letter-spacing:.02em}
+.band .num{color:var(--sub);font-size:14px}
+.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.prog i{height:4px;border-radius:2px;background:var(--fill);overflow:hidden;position:relative}
+.prog i b{position:absolute;inset:0 auto 0 0;background:var(--accent);transition:width .25s}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ab button{aspect-ratio:1/1;max-width:100%;border-radius:18px;background:var(--fill);font-family:var(--num);font-size:64px;font-weight:600;
+  transition:background .15s,color .15s,transform .1s}
+.ab button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.ab button:active{transform:scale(.97)}
+.ab.flash button[aria-pressed="true"]{animation:flash .35s}
+@keyframes flash{50%{transform:scale(.94);opacity:.6}}
+.choose{width:100%;padding:16px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:700;font-size:17px}
+.links{display:flex;justify-content:space-between}
+.links button{font-size:14px;color:var(--sub);padding:6px 0}
+.done{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.done h2{font-size:28px;margin:0}
+
+/* 手動 */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:8px 14px;border-radius:999px;background:var(--fill);font-size:14px}
+.chips button:active{background:var(--accent);color:var(--on-accent)}
+.sl{display:grid;grid-template-columns:4.5em 1fr 3.6em;gap:12px;align-items:center;padding-block:6px}
+.sl label{font-size:14px;line-height:1.2}.sl label small{display:block;color:var(--sub);font-family:var(--num);font-size:11px}
+.sl output{text-align:right;font-size:14px}
+input[type=range]{width:100%;min-width:0;accent-color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:10px 16px;border-radius:10px;background:var(--fill);font-size:14px;font-weight:600}
+.pill[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+
+/* 結果 */
+canvas{width:100%;height:150px;display:block}
+.vals{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 4px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-weight:500;text-align:left}
+.out{display:flex;flex-direction:column;gap:8px}
+.out h3{font-size:13px;color:var(--sub);font-weight:500;margin:8px 0 0}
+textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;background:var(--fill);color:var(--fg);border:0;border-radius:10px;padding:10px;resize:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);
+  padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:16px;border-top:1px solid var(--line);font-size:13px}
+.foot a{color:var(--sub);text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="player">
+    <button class="playbtn" id="play" aria-label="再生"><svg id="icon" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
+    <div class="track"><b id="trackName">テスト曲</b><span id="trackSub">ループ再生</span></div>
+    <label class="file">曲を選ぶ<input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg"></label>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="ab">聴き比べ</button>
+    <button role="tab" aria-selected="false" data-tab="manual">手動</button>
+    <button role="tab" aria-selected="false" data-tab="result">結果</button>
+  </div>
+
+  <section id="tab-ab" style="display:flex;flex-direction:column;gap:16px">
+    <div id="wiz" style="display:flex;flex-direction:column;gap:16px">
+      <div class="band"><h2 id="bandName">中音</h2><span class="num" id="bandHz">1kHz</span></div>
+      <div class="prog" id="prog"></div>
+      <div class="ab" id="ab">
+        <button id="bA" aria-pressed="false">A</button>
+        <button id="bB" aria-pressed="false">B</button>
+      </div>
+      <button class="choose" id="choose" disabled>選ぶ</button>
+      <div class="links"><button id="same">差がない</button><button id="restart">やり直す</button></div>
+    </div>
+    <div class="done" id="done" hidden>
+      <h2>完了</h2>
+      <button class="choose" id="toResult">結果を見る</button>
+      <div class="links" style="width:100%"><button id="restart2">やり直す</button></div>
+    </div>
+  </section>
+
+  <section id="tab-manual" hidden style="display:flex;flex-direction:column;gap:16px">
+    <div class="chips" id="chips"></div>
+    <div id="sliders"></div>
+    <div class="row"><button class="pill" id="bypass" aria-pressed="false">EQオフ</button><button class="pill" id="reset">リセット</button></div>
+  </section>
+
+  <section id="tab-result" hidden style="display:flex;flex-direction:column;gap:12px">
+    <canvas id="curve" width="920" height="300" aria-label="EQカーブ"></canvas>
+    <div class="vals"><table><tbody id="tbl"></tbody></table></div>
+    <div class="out">
+      <h3>コピー</h3>
+      <div class="row">
+        <button class="pill" data-copy="list">一覧</button>
+        <button class="pill" data-copy="spotify">Spotify</button>
+        <button class="pill" data-copy="apo">Equalizer APO</button>
+      </div>
+      <textarea id="out" rows="5" readonly aria-label="設定値"></textarea>
+    </div>
+  </section>
+</div>
+<footer class="foot"><a href="/">KAIKIT</a><a href="/privacy.html">プライバシーポリシー</a></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// LOGIC-START
+const BANDS = [
+  { key: 'low',  name: '低音',   hz: 100,   type: 'lowshelf' },
+  { key: 'lmid', name: '中低音', hz: 250,   type: 'peaking' },
+  { key: 'mid',  name: '中音',   hz: 1000,  type: 'peaking' },
+  { key: 'hmid', name: '中高音', hz: 3500,  type: 'peaking' },
+  { key: 'high', name: '高音',   hz: 10000, type: 'highshelf' },
+];
+const WIZ = ['mid', 'hmid', 'high', 'lmid', 'low']; // 小さいスピーカーでも差が分かる帯域から
+const ROUNDS = 3, START_STEP = 6, MIN_DB = -12, MAX_DB = 9;
+// 中心c±dを比べ、選んだ側へd/2寄せてdを半分に（3回で0.75dB刻み）
+function newSearch(c = 0) { return { c, d: START_STEP, round: 0, done: false }; }
+function choose(s, pick) { // 'hi' | 'lo' | 'same'
+  if (pick === 'same') return { ...s, done: true };
+  const c = s.c + (pick === 'hi' ? s.d / 2 : -s.d / 2);
+  const round = s.round + 1;
+  return { c, d: s.d / 2, round, done: round >= ROUNDS };
+}
+const CHIPS = [
+  { label: 'こもる',         add: { lmid: -2, hmid: 1 } },
+  { label: '声が遠い',       add: { mid: 1.5, hmid: 1 } },
+  { label: '耳に刺さる',     add: { hmid: -2, high: -1 } },
+  { label: '高音がきつい',   add: { high: -2 } },
+  { label: '低音が足りない', add: { low: 2 } },
+  { label: '低音が多い',     add: { low: -1.5, lmid: -1.5 } },
+];
+const clampDb = v => Math.max(MIN_DB, Math.min(MAX_DB, Math.round(v * 4) / 4));
+// LOGIC-END
+
+const $ = id => document.getElementById(id);
+const hzLabel = f => f >= 1000 ? f / 1000 + 'k' : String(f);
+const fmt = v => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(1);
+const gains = Object.fromEntries(BANDS.map(b => [b.key, 0]));
+const VOL = 0.7;
+let ctx, filters, pre, master, src, demoBuf, fileBuf, useFile = false, playing = false, bypassed = false;
+
+// iPhone：マナーモードでも鳴らす（Safari 16.4以降）
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+
+function initAudio() {
+  if (ctx) return;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  filters = BANDS.map(b => {
+    const f = ctx.createBiquadFilter();
+    f.type = b.type; f.frequency.value = b.hz; f.Q.value = b.type === 'peaking' ? 1.0 : 0.7;
+    return f;
+  });
+  pre = ctx.createGain(); master = ctx.createGain(); master.gain.value = VOL;
+  filters.reduce((a, f) => (a.connect(f), f)).connect(pre);
+  pre.connect(master); master.connect(ctx.destination);
+}
+// ボタンを押した瞬間に呼ぶ（iPhone・Androidは操作の中でしか音を出せない）
+function wake() { initAudio(); if (ctx.state !== 'running') ctx.resume(); }
+
+function bandGain(b, ov) { if (bypassed) return 0; return ov && ov.key === b.key ? ov.g : gains[b.key]; }
+function apply(ov) {
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  BANDS.forEach((b, i) => filters[i].gain.setTargetAtTime(bandGain(b, ov), t, 0.015));
+  pre.gain.setTargetAtTime(Math.pow(10, -meanPowerDb(ov) / 20), t, 0.015); // 音量をそろえる
+}
+const LOGF = Array.from({ length: 96 }, (_, i) => 20 * Math.pow(1000, i / 95));
+function responseDb(freqs, ov) {
+  const n = freqs.length, f32 = new Float32Array(freqs), mag = new Float32Array(n), ph = new Float32Array(n), total = new Float64Array(n);
+  BANDS.forEach((b, i) => {
+    const f = ctx.createBiquadFilter();
+    f.type = b.type; f.frequency.value = b.hz; f.Q.value = filters[i].Q.value; f.gain.value = bandGain(b, ov);
+    f.getFrequencyResponse(f32, mag, ph);
+    for (let k = 0; k < n; k++) total[k] += 20 * Math.log10(mag[k]);
+  });
+  return Array.from(total);
+}
+function meanPowerDb(ov) {
+  const r = responseDb(LOGF.filter(f => f >= 50 && f <= 16000), ov);
+  return 10 * Math.log10(r.reduce((s, d) => s + Math.pow(10, d / 10), 0) / r.length);
+}
+
+// テスト曲（4小節・100BPM）をその場で合成
+function makeDemo() {
+  const sr = ctx.sampleRate, beat = 0.6, len = Math.round(sr * beat * 16), x = new Float32Array(len);
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+  const add = (t0, dur, fn) => { const a = Math.round(t0 * sr), m = Math.min(len - a, Math.round(dur * sr)); for (let i = 0; i < m; i++) x[a + i] += fn(i / sr); };
+  const chords = [[220, 261.6, 329.6], [174.6, 220, 261.6], [261.6, 329.6, 392], [196, 246.9, 293.7]];
+  const roots = [55, 43.65, 65.41, 49];
+  const melody = [659.3, 587.3, 523.3, 587.3, 659.3, 784, 659.3, 587.3, 523.3, 440, 523.3, 587.3, 659.3, 587.3, 523.3, 493.9];
+  for (let bar = 0; bar < 4; bar++) {
+    const b0 = bar * 4 * beat;
+    for (let k = 0; k < 4; k++) {
+      const t = b0 + k * beat;
+      if (k % 2 === 0) add(t, 0.45, s => { const ph = 2 * Math.PI * (45 * s + 75 * 0.06 * (1 - Math.exp(-s / 0.06))); return 0.9 * Math.sin(ph) * Math.exp(-s / 0.16); });
+      else { let p = 0; add(t, 0.25, s => { const n = rnd(), v = n - p; p = n; return (0.35 * v + 0.25 * Math.sin(2 * Math.PI * 185 * s)) * Math.exp(-s / 0.07); }); }
+      for (let h = 0; h < 2; h++) { let p1 = 0, p2 = 0; add(t + h * beat / 2, 0.06, s => { const n = rnd(), d1 = n - p1, d2 = d1 - p2; p1 = n; p2 = d1; return 0.12 * d2 * Math.exp(-s / 0.018); }); }
+      for (let h = 0; h < 2; h++) add(t + h * beat / 2, beat / 2, s => { const f = roots[bar]; let v = 0; for (let n = 1; n <= 6; n++) v += Math.sin(2 * Math.PI * f * n * s) / n; return 0.28 * v * Math.exp(-s / 0.22); });
+      const mf = melody[bar * 4 + k];
+      add(t, beat * 0.95, s => { const vib = 1 + 0.006 * Math.sin(2 * Math.PI * 5.5 * s); let v = 0; for (let n = 1; n <= 8; n += 2) v += (n % 4 === 1 ? 1 : -1) * Math.sin(2 * Math.PI * mf * vib * n * s) / (n * n); const env = Math.min(1, s / 0.03) * Math.exp(-s / 0.9); return 0.22 * v * env; });
+    }
+    add(b0, 4 * beat, s => { let v = 0; for (const f of chords[bar]) for (let n = 1; n <= 6; n++) v += Math.sin(2 * Math.PI * f * n * s) / (n * 1.4); const env = Math.min(1, s / 0.15) * Math.min(1, (4 * beat - s) / 0.2); return 0.05 * v * env; });
+  }
+  let peak = 0; for (const v of x) peak = Math.max(peak, Math.abs(v));
+  for (let i = 0; i < len; i++) x[i] *= 0.5 / peak;
+  const buf = ctx.createBuffer(1, len, sr); buf.getChannelData(0).set(x); return buf;
+}
+
+// ---- 再生 ----
+function startSource() {
+  if (src) { try { src.stop(); } catch (e) {} src.disconnect(); }
+  if (!demoBuf) demoBuf = makeDemo();
+  src = ctx.createBufferSource(); src.buffer = useFile && fileBuf ? fileBuf : demoBuf; src.loop = true;
+  src.connect(filters[0]); src.start(0);
+  playing = true; render();
+}
+function stopAll() {
+  if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; }
+  playing = false; listening = null; render();
+}
+$('play').addEventListener('click', () => {
+  wake();
+  if (playing) return stopAll();
+  startSource(); apply(currentOverride());
+});
+$('file').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  wake();
+  const fr = new FileReader();
+  fr.onload = () => ctx.decodeAudioData(fr.result, buf => {
+    fileBuf = buf; useFile = true;
+    $('trackName').textContent = f.name.replace(/\.[^.]+$/, ''); $('trackSub').textContent = 'ループ再生';
+    if (playing) { startSource(); apply(currentOverride()); }
+  }, () => toast('この形式は再生できません'));
+  fr.readAsArrayBuffer(f);
+});
+
+// ---- 聴き比べ ----
+let step = 0, search = newSearch(), aIsHi = true, listening = null;
+const wizBand = () => BANDS.find(b => b.key === WIZ[step]);
+const offerVals = () => ({ hi: clampDb(search.c + search.d), lo: clampDb(search.c - search.d) });
+function currentOverride() {
+  if (!listening || step >= WIZ.length) return null;
+  const v = offerVals();
+  return { key: wizBand().key, g: (listening === 'A') === aIsHi ? v.hi : v.lo };
+}
+// A/B：止まっていれば再生、聴いている方をもう一度押すと停止、反対側なら音を一瞬切って切り替え
+function listen(which) {
+  wake();
+  if (playing && listening === which) return stopAll();
+  const switching = playing && listening && listening !== which;
+  listening = which;
+  if (!playing) { startSource(); apply(currentOverride()); return; }
+  if (switching) {
+    const t = ctx.currentTime, g = master.gain;
+    g.cancelScheduledValues(t); g.setValueAtTime(g.value, t);
+    g.linearRampToValueAtTime(0, t + 0.05); g.setValueAtTime(0, t + 0.14); g.linearRampToValueAtTime(VOL, t + 0.2);
+    setTimeout(() => apply(currentOverride()), 60);
+  } else apply(currentOverride());
+  render();
+}
+// 選ぶ：今聴いている方（A/B）に決めて次へ
+function pick(kind) {
+  if (step >= WIZ.length) return;
+  if (kind !== 'same' && !listening) return;
+  search = choose(search, kind === 'same' ? 'same' : ((listening === 'A') === aIsHi ? 'hi' : 'lo'));
+  if (search.done) {
+    gains[WIZ[step]] = clampDb(search.c); syncSliders();
+    step++; search = newSearch(step < WIZ.length ? gains[WIZ[step]] : 0);
+  }
+  aIsHi = Math.random() < 0.5;
+  listening = playing ? 'A' : null;
+  apply(currentOverride()); render(); drawAll();
+  $('ab').classList.remove('flash'); void $('ab').offsetWidth; $('ab').classList.add('flash');
+  navigator.vibrate?.(12);
+}
+$('bA').addEventListener('click', () => listen('A'));
+$('bB').addEventListener('click', () => listen('B'));
+$('choose').addEventListener('click', () => pick('pick'));
+$('same').addEventListener('click', () => pick('same'));
+function restart() {
+  BANDS.forEach(b => gains[b.key] = 0); step = 0; search = newSearch(); listening = playing ? 'A' : null;
+  syncSliders(); apply(currentOverride()); render(); drawAll();
+}
+$('restart').addEventListener('click', restart);
+$('restart2').addEventListener('click', restart);
+$('toResult').addEventListener('click', () => showTab('result'));
+
+// ---- タブ ----
+function showTab(name) {
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
+  for (const t of ['ab', 'manual', 'result']) $('tab-' + t).hidden = t !== name;
+  if (name !== 'ab') { listening = null; apply(null); render(); }
+  if (name === 'result') drawAll();
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); });
+
+// ---- 手動 ----
+$('sliders').innerHTML = BANDS.map(b => `<div class="sl"><label for="g-${b.key}">${b.name}<small>${hzLabel(b.hz)}Hz</small></label><input id="g-${b.key}" type="range" min="${MIN_DB}" max="${MAX_DB}" step="0.25" value="0"><output class="num" id="o-${b.key}">±0.0</output></div>`).join('');
+BANDS.forEach(b => $('g-' + b.key).addEventListener('input', e => { gains[b.key] = +e.target.value; syncSliders(); apply(null); drawAll(); }));
+function syncSliders() { BANDS.forEach(b => { $('g-' + b.key).value = gains[b.key]; $('o-' + b.key).textContent = fmt(gains[b.key]); }); }
+$('chips').innerHTML = CHIPS.map((c, i) => `<button data-i="${i}">${c.label}</button>`).join('');
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const [k, v] of Object.entries(CHIPS[b.dataset.i].add)) gains[k] = clampDb(gains[k] + v);
+  wake(); if (!playing) startSource();
+  syncSliders(); apply(null); drawAll();
+});
+$('bypass').addEventListener('click', () => {
+  wake(); if (!playing) startSource();
+  bypassed = !bypassed; $('bypass').setAttribute('aria-pressed', bypassed); apply(currentOverride());
+});
+$('reset').addEventListener('click', () => { BANDS.forEach(b => gains[b.key] = 0); syncSliders(); apply(currentOverride()); drawAll(); });
+
+function render() {
+  $('play').setAttribute('aria-label', playing ? '停止' : '再生');
+  $('icon').innerHTML = playing ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M7 4l14 8-14 8z"/>';
+  const done = step >= WIZ.length;
+  $('wiz').hidden = done; $('done').hidden = !done;
+  if (done) return;
+  const b = wizBand();
+  $('bandName').textContent = b.name; $('bandHz').textContent = hzLabel(b.hz) + 'Hz';
+  $('prog').innerHTML = WIZ.map((_, i) => `<i><b style="width:${i < step ? 100 : i === step ? search.round / ROUNDS * 100 : 0}%"></b></i>`).join('');
+  for (const w of ['A', 'B']) $('b' + w).setAttribute('aria-pressed', playing && listening === w);
+  $('choose').disabled = !(playing && listening);
+  $('choose').textContent = playing && listening ? listening + 'にする' : '選ぶ';
+}
+
+// ---- 結果 ----
+const OUT_F = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
+const SPOTIFY_F = [60, 150, 400, 1000, 2400, 15000];
+let out = {};
+function drawAll() {
+  initAudio();
+  const keep = bypassed; bypassed = false;
+  const r = responseDb(LOGF), g10 = responseDb(OUT_F).map(v => Math.round(v * 2) / 2), g6 = responseDb(SPOTIFY_F).map(v => Math.round(v * 2) / 2);
+  bypassed = keep;
+  const preamp = Math.min(0, -Math.max(...r));
+  const cv = $('curve'), c = cv.getContext('2d'), W = cv.width, H = cv.height, cs = getComputedStyle(document.documentElement);
+  const col = n => cs.getPropertyValue(n).trim();
+  c.clearRect(0, 0, W, H);
+  const x = f => 44 + (W - 52) * Math.log(f / 20) / Math.log(1000), y = d => H / 2 - d * (H / 2 - 28) / 12;
+  c.font = '20px ' + col('--num'); c.fillStyle = col('--sub'); c.strokeStyle = col('--line'); c.lineWidth = 2;
+  for (const d of [-12, 0, 12]) { c.beginPath(); c.moveTo(44, y(d)); c.lineTo(W, y(d)); c.stroke(); c.fillText((d > 0 ? '+' : '') + d, 0, y(d) + 7); }
+  for (const f of [100, 1000, 10000]) c.fillText(hzLabel(f), x(f) - 16, H - 4);
+  c.strokeStyle = col('--accent'); c.lineWidth = 5; c.lineJoin = 'round'; c.beginPath();
+  LOGF.forEach((f, i) => i ? c.lineTo(x(f), y(r[i])) : c.moveTo(x(f), y(r[i]))); c.stroke();
+  $('tbl').innerHTML = OUT_F.map((f, i) => `<tr><th class="num">${hzLabel(f)}Hz</th><td class="num">${fmt(g10[i])} dB</td></tr>`).join('')
+    + `<tr><th>プリアンプ</th><td class="num">${fmt(preamp)} dB</td></tr>`;
+  out = {
+    list: `プリアンプ ${preamp.toFixed(1)} dB\n` + OUT_F.map((f, i) => `${hzLabel(f)}Hz ${g10[i] > 0 ? '+' : ''}${g10[i].toFixed(1)} dB`).join('\n'),
+    spotify: SPOTIFY_F.map((f, i) => `${hzLabel(f)}Hz ${g6[i] > 0 ? '+' : ''}${g6[i].toFixed(1)} dB`).join('\n'),
+    apo: `Preamp: ${preamp.toFixed(1)} dB\nGraphicEQ: ` + OUT_F.map((f, i) => `${f} ${g10[i].toFixed(1)}`).join('; '),
+  };
+  if (!$('out').dataset.kind) $('out').dataset.kind = 'list';
+  $('out').value = out[$('out').dataset.kind];
+}
+document.querySelector('.out').addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const t = out[b.dataset.copy]; $('out').dataset.kind = b.dataset.copy; $('out').value = t;
+  try { await navigator.clipboard.writeText(t); toast('コピーしました'); }
+  catch (err) { $('out').focus(); $('out').select(); toast('長押しでコピーしてください'); }
+});
+let toastTimer;
+function toast(msg) { $('toast').textContent = msg; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 1600); }
+
+syncSliders(); render(); drawAll();
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', drawAll);
+</script>
+</body>
+</html>
