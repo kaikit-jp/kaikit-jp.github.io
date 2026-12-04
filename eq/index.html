@@ -40,6 +40,7 @@ button:disabled{opacity:.35;cursor:default}
 .track b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .track span{font-size:13px;color:var(--sub)}
 .file{position:relative;font-size:14px;color:var(--sub);padding:8px 4px;border-bottom:1px solid var(--line)}
+.srcs{display:flex;gap:12px;flex:none}
 
 /* タブ */
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--fill);border-radius:10px;padding:3px}
@@ -101,7 +102,10 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;
   <div class="player">
     <button class="playbtn" id="play" aria-label="再生"><svg id="icon" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
     <div class="track"><b id="trackName">テスト曲</b><span id="trackSub">ループ再生</span></div>
-    <label class="file">曲を選ぶ<input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg"></label>
+    <div class="srcs">
+      <button class="file" id="tabSrc" hidden>タブの音</button>
+      <label class="file">曲を選ぶ<input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg"></label>
+    </div>
   </div>
 
   <div class="tabs" role="tablist">
@@ -256,17 +260,43 @@ function makeDemo() {
 }
 
 // ---- 再生 ----
+let tabStream = null, fileName = '';
+function disconnectSrc() { if (src) { try { src.stop?.(); } catch (e) {} src.disconnect(); src = null; } }
 function startSource() {
-  if (src) { try { src.stop(); } catch (e) {} src.disconnect(); }
-  if (!demoBuf) demoBuf = makeDemo();
-  src = ctx.createBufferSource(); src.buffer = useFile && fileBuf ? fileBuf : demoBuf; src.loop = true;
-  src.connect(filters[0]); src.start(0);
+  disconnectSrc();
+  if (tabStream) src = ctx.createMediaStreamSource(tabStream);
+  else {
+    if (!demoBuf) demoBuf = makeDemo();
+    src = ctx.createBufferSource(); src.buffer = useFile && fileBuf ? fileBuf : demoBuf; src.loop = true; src.start(0);
+  }
+  src.connect(filters[0]);
   playing = true; render();
 }
-function stopAll() {
-  if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; }
-  playing = false; listening = null; render();
+function stopAll() { disconnectSrc(); playing = false; listening = null; render(); }
+function setTrackLabel() {
+  $('trackName').textContent = tabStream ? 'タブの音' : useFile ? fileName : 'テスト曲';
+  $('trackSub').textContent = tabStream ? '共有中' : 'ループ再生';
 }
+function endTab() { if (tabStream) { tabStream.getTracks().forEach(t => t.stop()); tabStream = null; } }
+
+// PCのChrome・Edge：別のタブ（YouTube Musicなど）の音を取り込み、元のタブの音は消してEQをかけた音だけ鳴らす
+const canTab = !!navigator.mediaDevices?.getDisplayMedia && navigator.userAgentData?.mobile === false;
+$('tabSrc').hidden = !canTab;
+$('tabSrc').addEventListener('click', async () => {
+  wake();
+  let s;
+  try {
+    s = await navigator.mediaDevices.getDisplayMedia({
+      video: { displaySurface: 'browser' },
+      audio: { suppressLocalAudioPlayback: true, echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      selfBrowserSurface: 'exclude', preferCurrentTab: false,
+    });
+  } catch (e) { return; } // 選ぶ画面を閉じた
+  if (!s.getAudioTracks().length) { s.getTracks().forEach(t => t.stop()); return toast('「タブの音声も共有する」をオンにしてください'); }
+  endTab(); tabStream = s;
+  s.getAudioTracks()[0].addEventListener('ended', () => { if (tabStream === s) { tabStream = null; stopAll(); setTrackLabel(); } });
+  setTrackLabel(); startSource(); apply(currentOverride());
+});
 $('play').addEventListener('click', () => {
   wake();
   if (playing) return stopAll();
@@ -277,8 +307,8 @@ $('file').addEventListener('change', e => {
   wake();
   const fr = new FileReader();
   fr.onload = () => ctx.decodeAudioData(fr.result, buf => {
-    fileBuf = buf; useFile = true;
-    $('trackName').textContent = f.name.replace(/\.[^.]+$/, ''); $('trackSub').textContent = 'ループ再生';
+    fileBuf = buf; useFile = true; endTab();
+    fileName = f.name.replace(/\.[^.]+$/, ''); setTrackLabel();
     if (playing) { startSource(); apply(currentOverride()); }
   }, () => toast('この形式は再生できません'));
   fr.readAsArrayBuffer(f);
