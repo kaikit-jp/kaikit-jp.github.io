@@ -3,32 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KAIKIT</title>
+<title>KAIKIT | ブラウザで使える小さなツール</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="KAIKITのツールと制作実績。LP制作と業務の自動化。">
+<meta name="description" content="ブラウザで使える小さなツールと、その使い方の記事を置いています。今はスピーカーEQがあります。">
 <meta property="og:title" content="KAIKIT">
-<meta property="og:description" content="KAIKITのツールと制作実績。LP制作と業務の自動化。">
+<meta property="og:description" content="ブラウザで使える小さなツールと、その使い方の記事を置いています。今はスピーカーEQがあります。">
 <meta property="og:type" content="website">
 <style>
-:root{--bg:#fafaf9;--fg:#151515;--sub:#717170;--line:#e4e4e2;--fill:#efefed;--accent:#ff4f00}
-@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#f1f1f0;--sub:#9c9c9a;--line:#2b2b2a;--fill:#1b1b1a;--accent:#ff6a26;color-scheme:dark}}
+:root{--bg:#fafaf9;--fg:#151515;--sub:#717170;--line:#e4e4e2;--fill:#efefed;--accent:#ff4f00;--ink:#c23c00}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#f1f1f0;--sub:#9c9c9a;--line:#2b2b2a;--fill:#1b1b1a;--accent:#ff6a26;--ink:#ff6a26;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
 a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-
 header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
 .logo{font-weight:800;letter-spacing:.14em;font-size:15px}
 .logo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:3px;vertical-align:1px}
 nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
+nav a{padding-block:10px}
 nav a:hover{color:var(--fg)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--sub)}
+footer a:hover{color:var(--fg)}
+footer .tip{color:var(--ink);font-weight:600}
+footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-.hero{padding-block:clamp(48px,10vw,120px) clamp(40px,7vw,80px);border-bottom:1px solid var(--line)}
-.hero h1{font-size:clamp(44px,11vw,112px);line-height:1;letter-spacing:.04em;margin:0 0 20px;font-weight:800}
+.hero{padding-block:clamp(32px,7vw,88px) clamp(28px,5vw,56px);border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(40px,8vw,80px);line-height:1;letter-spacing:.04em;margin:0 0 14px;font-weight:800}
 .hero p{margin:0;color:var(--sub);font-size:clamp(15px,2vw,18px)}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,4vw,48px) 32px;padding-block:clamp(40px,6vw,72px)}
+.sec{padding-block:clamp(32px,5vw,56px)}
+.sec+.sec{border-top:1px solid var(--line)}
+.sec h2{margin:0 0 20px;font-size:13px;letter-spacing:.14em;color:var(--sub);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:32px}
 .card{display:flex;flex-direction:column;gap:14px}
 .shot{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--fill);border:1px solid var(--line)}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
@@ -37,48 +46,58 @@ nav a:hover{color:var(--fg)}
 .meta b{font-size:20px}
 .meta small{font-size:12px;color:var(--sub);letter-spacing:.08em}
 .card p{margin:-8px 0 0;color:var(--sub);font-size:14px}
-.card:hover b{color:var(--accent)}
-
-footer{border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--sub)}
-footer .tip{color:var(--accent);font-weight:600}
-footer .c{margin-left:auto}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.card:hover b,.list a:hover b{color:var(--ink)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.list b{font-size:17px}
+.list time{font-size:13px;color:var(--sub)}
+@media (max-width:600px){.list a{flex-direction:column}}
 </style>
 </head>
 <body>
 <header class="wrap">
   <a class="logo" href="/">KAIKIT<i></i></a>
-  <nav><a href="eq/">ツール</a><a href="portfolio/">制作</a></nav>
+  <nav><a href="/#tools">ツール</a><a href="/#guide">記事</a></nav>
 </header>
 
 <main>
   <section class="hero">
     <div class="wrap">
       <h1>KAIKIT</h1>
-      <p>LP制作・業務の自動化・ツール</p>
+      <p>ブラウザで使える小さなツール</p>
     </div>
   </section>
 
-  <div class="wrap grid">
-    <a class="card" href="eq/">
-      <div class="shot"><img src="img/eq.jpg" alt="スピーカーEQの画面" width="960" height="600"></div>
-      <div class="meta"><b>スピーカーEQ</b><small>ツール</small></div>
-      <p>聴き比べでEQを決める</p>
-    </a>
-    <a class="card" href="portfolio/">
-      <div class="shot"><img src="img/works.jpg" alt="制作サンプルのLP" width="960" height="600" loading="lazy"></div>
-      <div class="meta"><b>制作実績</b><small>制作</small></div>
-      <p>LP制作・業務の自動化</p>
-    </a>
-  </div>
+  <section class="sec" id="tools">
+    <div class="wrap">
+      <h2>ツール</h2>
+      <div class="grid">
+        <a class="card" href="/eq/">
+          <div class="shot"><img src="/img/eq.jpg" alt="スピーカーEQの画面" width="960" height="600"></div>
+          <div class="meta"><b>スピーカーEQ</b><small>ツール</small></div>
+          <p>聴き比べでEQを決める</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="guide">
+    <div class="wrap">
+      <h2>記事</h2>
+      <ul class="list">
+        <li><a href="/guide/eq-settings/"><b>イコライザー（EQ）の決め方</b><time datetime="2026-12-05">2026年12月5日</time></a></li>
+        <li><a href="/guide/speaker-muffled/"><b>スピーカーの音がこもるときの直し方</b><time datetime="2026-12-05">2026年12月5日</time></a></li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
+    <a href="/about.html">運営者情報</a>
+    <a href="/privacy.html">プライバシーポリシー</a>
     <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
-    <a href="privacy.html">プライバシーポリシー</a>
-    <span class="c">© 2026 KAIKIT</span>
+    <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
   </div>
 </footer>
 </body>

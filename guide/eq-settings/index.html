@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>イコライザー（EQ）の決め方｜聴き比べで自分のスピーカーに合わせる | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="イコライザーの周波数とdBの意味と、AとBを聴き比べて値を決める手順。決めた値をSpotifyやEqualizer APOに入れる方法まで。">
+<meta property="og:title" content="イコライザー（EQ）の決め方">
+<meta property="og:description" content="イコライザーの周波数とdBの意味と、AとBを聴き比べて値を決める手順。決めた値をSpotifyやEqualizer APOに入れる方法まで。">
+<meta property="og:type" content="article">
+<style>
+:root{--bg:#fafaf9;--fg:#151515;--sub:#717170;--line:#e4e4e2;--fill:#efefed;--accent:#ff4f00;--ink:#c23c00}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#f1f1f0;--sub:#9c9c9a;--line:#2b2b2a;--fill:#1b1b1a;--accent:#ff6a26;--ink:#ff6a26;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:3px;vertical-align:1px}
+nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
+nav a{padding-block:10px}
+nav a:hover{color:var(--fg)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--sub)}
+footer a:hover{color:var(--fg)}
+footer .tip{color:var(--ink);font-weight:600}
+footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.post{max-width:680px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 72px;font-size:16px;line-height:1.9}
+.post h1{font-size:clamp(26px,5vw,36px);line-height:1.35;margin:0 0 12px;font-weight:800}
+.by{margin:0 0 32px;color:var(--sub);font-size:13px}
+.lead{font-size:17px}
+.post h2{font-size:clamp(19px,3vw,22px);line-height:1.45;margin:56px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
+.post p{margin:0 0 1.1em}
+.post p a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:28px 0;padding:18px 22px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:700;font-size:17px;line-height:1.4}
+.cta::after{content:"→";color:var(--accent);font-size:20px}
+.cta:hover{opacity:.9}
+.more{font-weight:700}
+.more a::after{content:" →";color:var(--accent)}
+
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;margin:0 0 1.4em}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:0;white-space:nowrap}
+thead th{font-size:13px;color:var(--sub);font-weight:600}
+td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps{list-style:none;counter-reset:s;margin:0 0 1.4em;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:0 0 1.4em}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.3em;width:26px;height:26px;border-radius:50%;background:var(--fill);font-size:13px;font-weight:700;line-height:26px;text-align:center}
+figure{margin:16px 0 0}
+figure img{display:block;width:100%;max-width:360px;height:auto;border-radius:14px;border:1px solid var(--line)}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--fill);padding:.1em .4em;border-radius:4px;word-break:break-all}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="/">KAIKIT<i></i></a>
+  <nav><a href="/#tools">ツール</a><a href="/#guide">記事</a></nav>
+</header>
+
+<main class="wrap">
+<article class="post">
+  <h1>イコライザー（EQ）の決め方</h1>
+  <p class="by"><time datetime="2026-12-05">公開日 2026年12月5日</time>　KAIKIT</p>
+
+  <p class="lead">イコライザー（EQ）は、数字の意味が分かれば難しくありません。このページでは、周波数とdBの意味、スピーカーEQでAとBを聴き比べて値を決める手順、決めた値をほかのアプリに入れる方法を書きます。</p>
+
+  <h2>EQで変えられるもの</h2>
+  <p>EQは、音を高さごとに分けて、それぞれの大きさを上げ下げする機能です。</p>
+  <p>音の高さは周波数で表し、単位はHz（ヘルツ）です。数字が小さいほど低い音、大きいほど高い音で、1kHzは1000Hzです。上げ下げの量はdB（デシベル）で表し、＋なら大きく、−なら小さくなります。</p>
+  <p>スピーカーEQで扱うのは次の5つです。聞こえ方は目安で、曲や機器によって変わります。</p>
+  <table>
+    <thead><tr><th>帯域</th><th>周波数</th><th>主に関わる音（目安）</th></tr></thead>
+    <tbody>
+      <tr><td>低音</td><td>100Hz</td><td>バスドラムやベースの重さ</td></tr>
+      <tr><td>中低音</td><td>250Hz</td><td>音の厚み。多すぎるとこもる</td></tr>
+      <tr><td>中音</td><td>1kHz</td><td>声や楽器の芯</td></tr>
+      <tr><td>中高音</td><td>3.5kHz</td><td>声のはっきり感。多すぎると耳に刺さる</td></tr>
+      <tr><td>高音</td><td>10kHz</td><td>シンバルの響き、音の明るさ</td></tr>
+    </tbody>
+  </table>
+  <p>低音はその周波数より下を、高音はその周波数より上をまとめて動かします。残りの3つは、その周波数のまわりだけを山や谷の形で動かします。</p>
+
+  <h2>決める前の準備</h2>
+  <p>音量を先に決めて、途中で変えないでください。人は大きい音の方をよいと感じやすいので、音量が変わると比べられなくなります。スピーカーEQは、AとBの音量の差が小さくなるように自動で調整しています。最初は小さめの音量から始め、上げすぎないようにします。</p>
+  <p>曲は、ページの中で鳴るテスト曲（ギター、ベース、ドラム、エレピの短い曲をくり返し再生）か、「曲を選ぶ」で選んだ手元の曲を使えます。よく聴く曲の方が違いに気づきやすいです。選んだ曲は端末の中だけで処理し、どこにも送りません。PCのChromeとEdgeでは「タブの音」ボタンが出て、YouTube Musicなど別のタブの音にEQをかけて聴けます。共有する画面で「タブの音声も共有する」をオンにしてください。</p>
+  <p>1回は短い時間で終えてください。長く聴き続けると耳が慣れて、差が分かりにくくなることがあります。聴く位置はいつもの位置にします。</p>
+
+  <h2>聴き比べで決める手順</h2>
+  <ol class="steps">
+    <li>「聴き比べ」タブで、AかBを押します。音が鳴り、押した方の色が変わります。同じボタンをもう一度押すと止まります。
+      <figure><img src="/img/eq-ab.jpg" alt="スピーカーEQの聴き比べ画面。Aを押して音が鳴っている" width="780" height="1194" loading="lazy"></figure></li>
+    <li>AとBを交互に押して聴き比べます。どちらがその帯域を上げた音で、どちらが下げた音かは出ません。並びも毎回入れ替わります。</li>
+    <li>よいと思った方を鳴らしている間に、下の大きなボタンを押します。ボタンの文字は、鳴らしている方に合わせて「Aにする」「Bにする」に変わります。
+      <figure><img src="/img/eq-choose-b.jpg" alt="ボタンが「Bにする」に変わった画面" width="780" height="1194" loading="lazy"></figure></li>
+    <li>1つの帯域で3回選びます。1回目は差が大きく、回を追うごとに小さくなります。どちらでもよいと感じたら「差がない」を押します。その帯域はその時点の値で決まり、次へ進みます。</li>
+    <li>帯域は、中音、中高音、高音、中低音、低音の順に進みます。小さなスピーカーでも差が分かりやすい帯域からにしています。上の細い線が進み具合です。最初からやり直すときは「やり直す」を押します。</li>
+    <li>5つ終わると「完了」と出ます。「結果を見る」を押すと、決まった値が出ます。PCで横幅の広い画面なら、結果は右側にずっと出ています。
+      <figure><img src="/img/eq-result.jpg" alt="結果の画面。EQのカーブと周波数ごとの値" width="780" height="1148" loading="lazy"></figure></li>
+  </ol>
+  <a class="cta" href="/eq/">スピーカーEQを開く</a>
+
+  <h2>上げるより下げる</h2>
+  <p>EQで大きく上げると、音がいちばん大きいところで限界を超え、音割れしやすくなります。足りない帯域を上げる代わりに、多すぎる帯域を下げても、似たバランスになります。迷ったら下げる方を選ぶ、くらいで十分です。</p>
+  <p>「結果」の表のいちばん下にあるプリアンプは、全体の音量をどれだけ下げるかの値です。EQでいちばん上がったところの分だけ全体を下げるので、音割れを防ぎやすくなります。その分、全体の音は小さくなるので、音量で戻してください。どこも上げていなければ0のままです。</p>
+
+  <h2>決めた値を入れる</h2>
+  <p>スピーカーEQで決めた値は、このページの中で鳴る音にだけかかります。ふだんの音楽に使うには、値をほかのアプリに入れます。</p>
+  <p>「結果」には、EQのカーブと、31Hzから16kHzまで10の周波数の値、プリアンプが出ます。「コピー」の下のボタンを押すと、その形の文字が下の欄に出て、同時にコピーされます。コピーできなかったときは、欄の文字を長押ししてコピーしてください。周波数ごとの値は0.5dB刻みに丸めています。</p>
+  <p><b>Spotify</b>：「Spotify」を押すと、Spotifyのイコライザーと同じ6つの周波数（60Hz、150Hz、400Hz、1kHz、2.4kHz、15kHz）の値が出ます。Spotifyのアプリの設定にあるイコライザーを開き、同じ周波数のつまみを同じ値に合わせます。Spotifyにはプリアンプがないので、プリアンプの値は入っていません。</p>
+  <p><b>Equalizer APO</b>：Windowsで使える無料のイコライザーです。「Equalizer APO」を押すと、「Preamp:」と「GraphicEQ:」の2行が出ます。Equalizer APOの設定ファイル（標準の場所は <code>C:\Program Files\EqualizerAPO\config\config.txt</code>）に貼って保存すると反映されます。前からある行は、控えを取ってから消すか、行の先頭に「#」を付けて止めてください。保存には管理者の権限が要ることがあります。</p>
+  <p><b>そのほかのアプリ</b>：「一覧」を押すと、10の周波数の値とプリアンプが出ます。10バンドのイコライザーなら、同じ周波数に同じ値を入れます。周波数が違うアプリでは、いちばん近い周波数の値を入れてください。</p>
+
+  <h2>よくある迷い</h2>
+  <p><b>差が分からない。</b>よくあることです。小さなスピーカーは、特に低音の差が出にくいです。分からない帯域は「差がない」で進めてかまいません。</p>
+  <p><b>曲によって違って聞こえる。</b>曲ごとに音の作り方が違うので、起きて当然のことです。いちばんよく聴く曲で決めるか、何曲かで試して「手動」タブで間を取ってください。手動タブでは帯域ごとにスライダーで値を動かせ、「EQオフ」で元の音と比べられます。</p>
+  <p><b>ヘッドホンでも使えるか。</b>使えます。端末から出る音にEQをかけているので、ヘッドホンやイヤホンでも同じ手順で決められます。決めた値はその機器に合わせたものなので、スピーカーとヘッドホンは別々に決めてください。</p>
+  <p><b>値は保存されるか。</b>保存されません。ページを閉じると消えるので、「結果」からコピーして残してください。</p>
+
+  <p class="more"><a href="/eq/">スピーカーEQで試す</a></p>
+  <p>音がこもるときは、置き場所や端末の設定から見直す方法もあります。</p>
+  <p class="more"><a href="/guide/speaker-muffled/">スピーカーの音がこもるときの直し方</a></p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/about.html">運営者情報</a>
+    <a href="/privacy.html">プライバシーポリシー</a>
+    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
+    <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+  </div>
+</footer>
+</body>
+</html>

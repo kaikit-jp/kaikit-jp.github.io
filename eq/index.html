@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>スピーカーEQ | KAIKIT</title>
+<title>スピーカーEQ｜聴き比べでイコライザーの設定を決める | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="AとBを聴き比べて選ぶだけで、スピーカーに合うイコライザーの値が分かります。">
+<meta name="description" content="AとBを聴き比べて選ぶだけで、スピーカーやヘッドホンに合うイコライザーの値を決められます。結果はSpotifyやEqualizer APOの形でコピーできます。">
 <meta property="og:title" content="スピーカーEQ">
-<meta property="og:description" content="AとBを聴き比べて選ぶだけで、スピーカーに合うイコライザーの値が分かります。">
+<meta property="og:description" content="AとBを聴き比べて選ぶだけで、スピーカーやヘッドホンに合うイコライザーの値を決められます。結果はSpotifyやEqualizer APOの形でコピーできます。">
 <meta property="og:type" content="website">
 <style>
 /* スマホ1画面の道具。上に再生バー、タブで「聴き比べ／手動／結果」を切り替える */
 :root{
-  --bg:#fafaf9; --fg:#151515; --sub:#717170; --line:#e4e4e2; --fill:#eeeeec; --accent:#ff4f00; --on-accent:#fff;
+  --bg:#fafaf9; --fg:#151515; --sub:#717170; --line:#e4e4e2; --fill:#eeeeec; --accent:#ff4f00; --ink:#c23c00; --on-accent:#fff;
   --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
   --num:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#111111; --fg:#f1f1f0; --sub:#9c9c9a; --line:#2b2b2a; --fill:#1d1d1c; --accent:#ff6a26; --on-accent:#140700; color-scheme:dark}}
+  --bg:#111111; --fg:#f1f1f0; --sub:#9c9c9a; --line:#2b2b2a; --fill:#1d1d1c; --accent:#ff6a26; --ink:#ff6a26; --on-accent:#140700; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#111111; --fg:#f1f1f0; --sub:#9c9c9a; --line:#2b2b2a; --fill:#1d1d1c; --accent:#ff6a26; --on-accent:#140700; color-scheme:dark}
+  --bg:#111111; --fg:#f1f1f0; --sub:#9c9c9a; --line:#2b2b2a; --fill:#1d1d1c; --accent:#ff6a26; --ink:#ff6a26; --on-accent:#140700; color-scheme:dark}
 [hidden]{display:none!important}
 html,body{background:var(--bg);color:var(--fg)}
 body{margin:0}
@@ -96,9 +96,9 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);
   padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
-.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:16px;border-top:1px solid var(--line);font-size:13px}
-.foot a{color:var(--sub);text-decoration:none}
-.foot .tip{margin-left:auto;color:var(--accent)}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:12px 16px;border-top:1px solid var(--line);font-size:13px}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot .tip{margin-left:auto;color:var(--ink)}
 
 /* PC：左で操作、右に結果を出しっぱなし */
 @media (min-width:900px){
@@ -176,7 +176,7 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;
     </div>
   </section>
 </div>
-<footer class="foot"><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a></footer>
+<footer class="foot"><a href="/guide/eq-settings/">使い方</a><a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
