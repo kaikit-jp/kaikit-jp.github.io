@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>スピーカーチェック｜左右と逆相を音で確かめる | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="左だけ・右だけの音と、正相・逆相の音を鳴らし分けて、スピーカーの左右のつなぎ間違いと＋−の逆配線を確かめられます。ブラウザだけで動きます。">
+<meta property="og:title" content="スピーカーチェック">
+<meta property="og:description" content="左だけ・右だけの音と、正相・逆相の音を鳴らし分けて、スピーカーの左右のつなぎ間違いと＋−の逆配線を確かめられます。ブラウザだけで動きます。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://kaikit-jp.github.io/check/">
+<meta property="og:url" content="https://kaikit-jp.github.io/check/">
+<meta property="og:image" content="https://kaikit-jp.github.io/img/check.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#fafaf9; --fg:#151515; --sub:#717170; --line:#e4e4e2; --fill:#eeeeec; --accent:#ff4f00; --ink:#c23c00; --on-accent:#fff;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111111; --fg:#f1f1f0; --sub:#9c9c9a; --line:#2b2b2a; --fill:#1d1d1c; --accent:#ff6a26; --ink:#ff6a26; --on-accent:#140700; color-scheme:dark}}
+html,body{background:var(--bg);color:var(--fg)}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.app,.main,section{display:flex;flex-direction:column;gap:20px}
+section{gap:12px}
+.app{max-width:460px;margin:0 auto;padding-block:12px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:baseline;justify-content:space-between}
+.top h1{font-size:15px;margin:0;font-weight:700}
+.top a{font-size:13px;color:var(--sub);text-decoration:none;letter-spacing:.06em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 音の種類と音量 */
+.bar{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:10px;padding:3px;flex:none}
+.seg button{padding:8px 16px;border-radius:8px;font-size:14px;color:var(--sub)}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--fg);font-weight:600}
+.vol{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
+input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--accent)}
+
+/* 鳴らすボタン */
+h2{font-size:13px;color:var(--sub);font-weight:500;margin:0}
+.pads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pads.two{grid-template-columns:1fr 1fr}
+.pads button{height:108px;border-radius:18px;background:var(--fill);font-size:22px;font-weight:700;transition:background .15s,color .15s,transform .1s}
+.pads button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.pads button:active{transform:scale(.97)}
+.hint{margin:0;font-size:14px;color:var(--sub)}
+
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+
+@media (min-width:900px){
+  .app{max-width:1000px;padding-top:28px;gap:28px}
+  .top{padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .top h1{font-size:20px}
+  .main{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;row-gap:28px}
+  .bar{grid-column:1/-1}
+  .vol{max-width:360px;margin-left:auto}
+  .pads button{height:150px}
+  .foot{max-width:1000px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="top"><h1>スピーカーチェック</h1><a href="/">KAIKIT</a></header>
+  <div class="main">
+    <div class="bar">
+      <div class="seg" id="tone">
+        <button aria-pressed="true" data-low="0">ノイズ</button>
+        <button aria-pressed="false" data-low="1">低音</button>
+      </div>
+      <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="35"></label>
+    </div>
+    <section>
+      <h2>左右</h2>
+      <div class="pads">
+        <button data-m="L" aria-pressed="false">左</button>
+        <button data-m="both" aria-pressed="false">両方</button>
+        <button data-m="R" aria-pressed="false">右</button>
+      </div>
+    </section>
+    <section>
+      <h2>逆相チェック</h2>
+      <div class="pads two">
+        <button data-m="in" aria-pressed="false">正相</button>
+        <button data-m="inv" aria-pressed="false">逆相</button>
+      </div>
+      <p class="hint">正相の方が低音が太く、真ん中から聞こえれば正常</p>
+    </section>
+  </div>
+</div>
+<footer class="foot">
+  <a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+</footer>
+
+<script>
+// 左右それぞれの音量（逆相は右の極性を反転）
+const MODES = { L: [1, 0], both: [1, 1], R: [0, 1], in: [1, 1], inv: [1, -1] };
+const $ = id => document.getElementById(id);
+let ctx, noise, lp, gL, gR, master, src = null, mode = null, low = false;
+
+// iPhone：マナーモードでも鳴らす（Safari 16.4以降）
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+
+function init() {
+  if (ctx) return;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  // ピンクノイズ（Paul Kelletの近似）。最後の0.5秒を頭につなげて、ループの継ぎ目を消す
+  const sr = ctx.sampleRate, n = sr * 6, f = sr / 2, d = new Float32Array(n + f);
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, sum = 0;
+  for (let i = 0; i < d.length; i++) {
+    const w = Math.random() * 2 - 1;
+    b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852;
+    b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898;
+    d[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362; b6 = w * 0.115926;
+  }
+  for (let i = 0; i < f; i++) d[i] = d[i] * Math.sqrt(i / f) + d[n + i] * Math.sqrt(1 - i / f);
+  for (let i = 0; i < n; i++) sum += d[i] * d[i];
+  const k = 0.2 / Math.sqrt(sum / n); // RMS -14dBFS
+  noise = ctx.createBuffer(1, n, sr);
+  noise.getChannelData(0).set(d.subarray(0, n).map(v => v * k));
+
+  lp = ctx.createBiquadFilter(); lp.type = 'lowpass';
+  gL = ctx.createGain(); gR = ctx.createGain(); master = ctx.createGain(); master.gain.value = 0;
+  const m = ctx.createChannelMerger(2);
+  lp.connect(gL); lp.connect(gR); gL.connect(m, 0, 0); gR.connect(m, 0, 1);
+  m.connect(master); master.connect(ctx.destination);
+}
+// 低音は200Hz以下だけ。音量が下がる分を少し足す
+const level = () => ($('vol').value / 100) ** 2 * (low ? 1.7 : 1);
+
+// 鳴らす・切り替える・止める（m=null）。いつも一度音量を下げてから変え、ゆっくり上げる
+function go(m) {
+  init(); if (ctx.state !== 'running') ctx.resume();
+  const t = ctx.currentTime, g = master.gain, at = t + 0.07;
+  g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 0.06);
+  if (!m) { if (src) src.stop(at); src = null; }
+  else {
+    if (!src) { src = ctx.createBufferSource(); src.buffer = noise; src.loop = true; src.connect(lp); src.start(t); }
+    gL.gain.setValueAtTime(MODES[m][0], at); gR.gain.setValueAtTime(MODES[m][1], at);
+    lp.frequency.setValueAtTime(low ? 200 : Math.min(20000, ctx.sampleRate / 2), at);
+    g.setValueAtTime(0, at); g.linearRampToValueAtTime(level(), at + 0.3);
+  }
+  mode = m;
+  document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode));
+}
+
+document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => go(mode === b.dataset.m ? null : b.dataset.m)));
+$('tone').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  low = b.dataset.low === '1';
+  $('tone').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (mode) go(mode);
+});
+$('vol').addEventListener('input', () => {
+  if (!src) return;
+  const t = ctx.currentTime, g = master.gain;
+  g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.setTargetAtTime(level(), t, 0.05);
+});
+// 画面を離れたら止める
+document.addEventListener('visibilitychange', () => { if (document.hidden && mode) go(null); });
+</script>
+</body>
+</html>

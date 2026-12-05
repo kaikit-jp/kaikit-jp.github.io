@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Equalizer APOの使い方｜入れ方とconfig.txtへの値の入れ方 | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="Windowsで使える無料のイコライザー、Equalizer APOの入れ方と出力先の選び方。config.txtに値を入れる方法、元に戻す方法、効かないときの確認まで。">
+<meta property="og:title" content="Equalizer APOの使い方">
+<meta property="og:description" content="Windowsで使える無料のイコライザー、Equalizer APOの入れ方と出力先の選び方。config.txtに値を入れる方法、元に戻す方法、効かないときの確認まで。">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://kaikit-jp.github.io/guide/equalizer-apo/">
+<meta property="og:url" content="https://kaikit-jp.github.io/guide/equalizer-apo/">
+<meta property="og:image" content="https://kaikit-jp.github.io/img/eq.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Equalizer APOの使い方","image":["https://kaikit-jp.github.io/img/eq.jpg"],"datePublished":"2026-12-06T00:00:00+09:00","dateModified":"2026-12-06T00:00:00+09:00","author":{"@type":"Organization","name":"KAIKIT","url":"https://kaikit-jp.github.io/about.html"}}</script>
+<style>
+:root{--bg:#fafaf9;--fg:#151515;--sub:#717170;--line:#e4e4e2;--fill:#efefed;--accent:#ff4f00;--ink:#c23c00}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#f1f1f0;--sub:#9c9c9a;--line:#2b2b2a;--fill:#1b1b1a;--accent:#ff6a26;--ink:#ff6a26;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:3px;vertical-align:1px}
+nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
+nav a{padding-block:10px}
+nav a:hover{color:var(--fg)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--sub)}
+footer a:hover{color:var(--fg)}
+footer .tip{color:var(--ink);font-weight:600}
+footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.post{max-width:680px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 72px;font-size:16px;line-height:1.9}
+.post h1{font-size:clamp(26px,5vw,36px);line-height:1.35;margin:0 0 12px;font-weight:800}
+.by{margin:0 0 32px;color:var(--sub);font-size:13px}
+.lead{font-size:17px}
+.post h2{font-size:clamp(19px,3vw,22px);line-height:1.45;margin:56px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
+.post p{margin:0 0 1.1em}
+.post p a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:28px 0;padding:18px 22px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:700;font-size:17px;line-height:1.4}
+.cta::after{content:"→";color:var(--accent);font-size:20px}
+.cta:hover{opacity:.9}
+.more{font-weight:700}
+.more a::after{content:" →";color:var(--accent)}
+
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;margin:0 0 1.4em}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:0;white-space:nowrap}
+thead th{font-size:13px;color:var(--sub);font-weight:600}
+td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps{list-style:none;counter-reset:s;margin:0 0 1.4em;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:0 0 1.4em}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.3em;width:26px;height:26px;border-radius:50%;background:var(--fill);font-size:13px;font-weight:700;line-height:26px;text-align:center}
+figure{margin:16px 0 0}
+figure img{display:block;width:100%;max-width:360px;height:auto;border-radius:14px;border:1px solid var(--line)}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--fill);padding:.1em .4em;border-radius:4px;word-break:break-all}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="/">KAIKIT<i></i></a>
+  <nav><a href="/#tools">ツール</a><a href="/#guide">記事</a></nav>
+</header>
+
+<main class="wrap">
+<article class="post">
+  <h1>Equalizer APOの使い方</h1>
+  <p class="by"><time datetime="2026-12-06">公開日 2026年12月6日</time>　KAIKIT</p>
+
+  <p class="lead">Equalizer APOは、Windowsで使える無料のイコライザーです。選んだ機器から出る音全体にかかるので、ブラウザや音楽アプリの音にまとめて効きます。このページでは、入れ方、出力先の選び方、設定の入れ方、元に戻す方法を書きます。</p>
+  <p>手順は公式の説明と、2026年12月時点の最新版1.4.2までの更新履歴をもとにしています。画面や名前はバージョンで違うことがあります。</p>
+
+  <h2>入れ方</h2>
+  <ol class="steps">
+    <li>公式の配布ページ（<a href="https://sourceforge.net/projects/equalizerapo/" target="_blank" rel="noopener">SourceForgeのEqualizer APO</a>）からインストーラーを落とします。多くのPCは、名前に「x64」が入ったものです。Windowsの「設定」→「システム」→「バージョン情報」の「システムの種類」で確かめられます。</li>
+    <li>インストーラーを開いて進めます。インストール先は変えなくてかまいません。このページは標準の <code>C:\Program Files\EqualizerAPO</code> で説明します。</li>
+    <li>途中で、どの機器に入れるかを選ぶ画面が出ます。1.4からは「Device Selector」、それより前は「Configurator」という名前です。選び方は次の章に書きます。</li>
+    <li>再起動をうながされたら、再起動します。Windowsの音のサービスが起動し直すまで効きません。</li>
+    <li>音を鳴らして確かめます。入れた直後は見本の設定が入っていて、音量が少し下がり、低音が少し上がります。</li>
+  </ol>
+
+  <h2>出力先の選び方</h2>
+  <p>Equalizer APOは、選んだ機器にだけかかります。ふだん音を出している機器を選んでください。どれか分からなければ、Windowsの「設定」→「システム」→「サウンド」の「出力」で選ばれている機器です。</p>
+  <p>PCのスピーカー、HDMIでつないだモニター、USBやBluetoothの機器は、それぞれ別の機器として並びます。スピーカーとヘッドホンを使い分けるなら、両方を選んでもかまいません。あとから足すときは、インストール先のフォルダにあるDevice Selector（古い版はConfigurator.exe）を開き直します。</p>
+
+  <h2>Configuration Editorで設定する</h2>
+  <p>Equalizer APOの設定は、<code>C:\Program Files\EqualizerAPO\config\config.txt</code> という文字のファイルに書かれています。保存した時点で音に反映されるので、設定を変えるたびの再起動は要りません。</p>
+  <p>このファイルを画面で編集するのが、付属の「Configuration Editor」です。スタートメニューで「Configuration Editor」と探すと出てきます。行ごとの設定をつまみや欄で動かせるほか、行を文字のまま書き換えることもできます。「Instant mode」がオンなら、変えたそばから保存されます。</p>
+  <p>入れた直後の config.txt には、全体の音量を下げる「Preamp:」の行と、見本の設定を読み込む「Include: example.txt」の行があります。自分の値を入れるときは、これを止めてから入れます。</p>
+
+  <h2>スピーカーEQの値を貼る</h2>
+  <p>スピーカーEQの「結果」で「Equalizer APO」を押すと、次のような2行がコピーされます。数字は例です。</p>
+  <p><code>Preamp: -2.0 dB</code><br><code>GraphicEQ: 31 0.0; 62 1.0; 125 1.5; 250 -1.0; 500 0.0; 1000 0.0; 2000 1.0; 4000 2.0; 8000 0.5; 16000 0.0</code></p>
+  <p>1行目は全体の音量です。いちばん上げたところの分だけ下げて、音割れを防ぎます。2行目は、周波数（Hz）と上げ下げの量（dB）の組を「;」で区切って並べたものです。並べた周波数の間は、なめらかにつながります。</p>
+  <ol class="steps">
+    <li>スタートメニューで「メモ帳」を探し、右クリックで「管理者として実行」を選びます。Program Filesの中のファイルは、管理者でないと保存できないことがあります。</li>
+    <li>「ファイル」→「開く」で config.txt を開きます。</li>
+    <li>中身をすべて別のファイルに貼って、控えを取ります。</li>
+    <li>前からある行の先頭に「#」を付けます。#で始まる行は読まれません。</li>
+    <li>いちばん下にコピーした2行を貼り、上書き保存します。保存したときから音が変わります。</li>
+  </ol>
+  <p>Configuration Editorでも、行を文字のまま書き換えて同じように貼れます。出力先を2つ以上選んでいると、同じ設定がすべての機器にかかります。機器ごとに分けたいときは、公式の<a href="https://sourceforge.net/p/equalizerapo/wiki/Configuration%20reference/" target="_blank" rel="noopener">設定の説明（Configuration reference）</a>の「Device」の項を見てください。</p>
+  <a class="cta" href="/eq/">スピーカーEQで値を決める</a>
+
+  <h2>元に戻す・止める</h2>
+  <p><b>一時的に止める。</b>貼った2行の先頭に「#」を付けて保存します。見本の設定に戻すなら、控えの中身を貼り戻します。</p>
+  <p><b>機器から外す。</b>Device Selector（古い版はConfigurator）で、その機器の選択を外して再起動します。</p>
+  <p><b>削除する。</b>Windowsの「設定」→「アプリ」→「インストールされているアプリ」（Windows 10は「アプリと機能」）から、Equalizer APOをアンインストールします。</p>
+
+  <h2>うまく効かないとき</h2>
+  <p><b>音を出している機器が違う。</b>Bluetoothやモニターに切り替えると、別の機器になります。その機器を選んでいなければ効きません。</p>
+  <p><b>保存できていない。</b>config.txt を開き直して、貼った行が残っているか確かめます。残っていなければ、管理者として開いたメモ帳で保存し直します。</p>
+  <p><b>入れ方が合っていない。</b>1.4以降のDevice Selectorには、正しく動いているかを試す画面があり、必要なら入れ方を切り替えてくれます。</p>
+  <p><b>アプリが音を直接出している。</b>ASIOや、WASAPIの排他モードで鳴らすアプリには効きません。音楽アプリの設定で排他モードをオフにします。</p>
+  <p><b>Windowsの音の効果がオフになっている。</b>公式の説明では、その機器の「オーディオの強化（拡張機能）」をオフにしていると効かないことがあります。Windowsのサウンドの設定で確かめてください。名前はWindowsの版で違います。</p>
+  <p><b>Windows 11のBluetooth機器で効かない。</b>1.4.2で、Bluetooth機器でGraphicEQがうまく効かないことがある不具合が直されています。古い版なら、最新版を入れ直します。</p>
+
+  <p class="more"><a href="/eq/">スピーカーEQで試す</a></p>
+  <p>周波数やdBの意味、聴き比べで値を決める手順は、こちらに書いています。</p>
+  <p class="more"><a href="/guide/eq-settings/">イコライザー（EQ）の決め方</a></p>
+  <p>Spotifyで聴くなら、Spotifyのイコライザーにも同じ考え方で値を入れられます。Equalizer APOと両方を使うと効果が重なるので、どちらか一方にしてください。</p>
+  <p class="more"><a href="/guide/spotify-eq/">Spotifyのイコライザー設定</a></p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/about.html">運営者情報</a>
+    <a href="/privacy.html">プライバシーポリシー</a>
+    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
+    <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+  </div>
+</footer>
+</body>
+</html>

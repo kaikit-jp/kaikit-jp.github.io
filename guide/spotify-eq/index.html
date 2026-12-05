@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spotifyのイコライザー設定｜スマホ・PCでの場所と値の入れ方 | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="Spotifyのイコライザーの場所（iPhone・Android・PC）と使い方。決めた値の入れ方と、イコライザーが効かないときの確認まで。">
+<meta property="og:title" content="Spotifyのイコライザー設定">
+<meta property="og:description" content="Spotifyのイコライザーの場所（iPhone・Android・PC）と使い方。決めた値の入れ方と、イコライザーが効かないときの確認まで。">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://kaikit-jp.github.io/guide/spotify-eq/">
+<meta property="og:url" content="https://kaikit-jp.github.io/guide/spotify-eq/">
+<meta property="og:image" content="https://kaikit-jp.github.io/img/eq.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Spotifyのイコライザー設定","image":["https://kaikit-jp.github.io/img/eq.jpg"],"datePublished":"2026-12-06T00:00:00+09:00","dateModified":"2026-12-06T00:00:00+09:00","author":{"@type":"Organization","name":"KAIKIT","url":"https://kaikit-jp.github.io/about.html"}}</script>
+<style>
+:root{--bg:#fafaf9;--fg:#151515;--sub:#717170;--line:#e4e4e2;--fill:#efefed;--accent:#ff4f00;--ink:#c23c00}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#f1f1f0;--sub:#9c9c9a;--line:#2b2b2a;--fill:#1b1b1a;--accent:#ff6a26;--ink:#ff6a26;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:3px;vertical-align:1px}
+nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
+nav a{padding-block:10px}
+nav a:hover{color:var(--fg)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--sub)}
+footer a:hover{color:var(--fg)}
+footer .tip{color:var(--ink);font-weight:600}
+footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.post{max-width:680px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 72px;font-size:16px;line-height:1.9}
+.post h1{font-size:clamp(26px,5vw,36px);line-height:1.35;margin:0 0 12px;font-weight:800}
+.by{margin:0 0 32px;color:var(--sub);font-size:13px}
+.lead{font-size:17px}
+.post h2{font-size:clamp(19px,3vw,22px);line-height:1.45;margin:56px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
+.post p{margin:0 0 1.1em}
+.post p a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:28px 0;padding:18px 22px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:700;font-size:17px;line-height:1.4}
+.cta::after{content:"→";color:var(--accent);font-size:20px}
+.cta:hover{opacity:.9}
+.more{font-weight:700}
+.more a::after{content:" →";color:var(--accent)}
+
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;margin:0 0 1.4em}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:0;white-space:nowrap}
+thead th{font-size:13px;color:var(--sub);font-weight:600}
+td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps{list-style:none;counter-reset:s;margin:0 0 1.4em;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:0 0 1.4em}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.3em;width:26px;height:26px;border-radius:50%;background:var(--fill);font-size:13px;font-weight:700;line-height:26px;text-align:center}
+figure{margin:16px 0 0}
+figure img{display:block;width:100%;max-width:360px;height:auto;border-radius:14px;border:1px solid var(--line)}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--fill);padding:.1em .4em;border-radius:4px;word-break:break-all}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="/">KAIKIT<i></i></a>
+  <nav><a href="/#tools">ツール</a><a href="/#guide">記事</a></nav>
+</header>
+
+<main class="wrap">
+<article class="post">
+  <h1>Spotifyのイコライザー設定</h1>
+  <p class="by"><time datetime="2026-12-06">公開日 2026年12月6日</time>　KAIKIT</p>
+
+  <p class="lead">Spotifyには、低音や高音の大きさを変えるイコライザーがあります。このページでは、スマホとPCでの場所、使い方、決めた値の入れ方、効かないときの確認を書きます。</p>
+  <p>手順はSpotifyの<a href="https://support.spotify.com/jp/article/equalizer/" target="_blank" rel="noopener">公式サポートの説明</a>に沿っています。アプリの画面では「イコライザ」と表示されます。画面はアプリのバージョンで変わることがあります。</p>
+
+  <h2>イコライザーの場所</h2>
+  <p><b>iPhone・Android</b></p>
+  <ol class="steps">
+    <li>画面の上にあるプロフィール写真をタップします。</li>
+    <li>「設定とプライバシー」をタップします。</li>
+    <li>「再生」をタップします。</li>
+    <li>「イコライザ」をオンにします。Androidでは「再生設定」の中にあります。</li>
+  </ol>
+  <p><b>PC（デスクトップアプリ）</b></p>
+  <ol class="steps">
+    <li>プロフィール写真をクリックして、「設定」を選びます。</li>
+    <li>「再生」の中の「イコライザ」をオンにします。</li>
+  </ol>
+  <p>ブラウザで聴くWeb Playerの手順は、公式のイコライザーの説明には載っていません。イコライザーを使うときは、アプリで聴いてください。</p>
+
+  <h2>使い方</h2>
+  <p>オンにすると、プリセット（用意された設定）を選ぶか、グラフの点をドラッグして音を変えられます。点は左ほど低い音、右ほど高い音で、上に動かすとその音が大きく、下に動かすと小さくなります。</p>
+  <p>かかるのはSpotifyで再生する音です。ほかのアプリの音は変わりません。ただし、Androidで端末にイコライザーが内蔵されている場合は別で、後の章に書きます。</p>
+  <p>大きく上げると、音割れしやすくなります。足りない音を上げる代わりに、多すぎる音を下げても、似たバランスになります。</p>
+
+  <h2>スピーカーEQで決めた値を入れる</h2>
+  <p>スピーカーEQは、AとBを聴き比べて選ぶだけで、イコライザーの値を決められるページです。「結果」で「Spotify」を押すと、次のような6行がコピーされます。数字は例です。</p>
+  <p><code>60Hz +1.0 dB</code><br><code>150Hz 0.0 dB</code><br><code>400Hz -1.5 dB</code><br><code>1kHz 0.0 dB</code><br><code>2.4kHz +1.0 dB</code><br><code>15kHz -0.5 dB</code></p>
+  <p>6つの周波数は、Spotifyのイコライザーに並ぶ点に合わせています。Spotifyの画面で、同じ周波数の点を同じ量だけ上下に動かします。公式の説明では、点はドラッグで動かします。0.5dB刻みでぴったり合わせるのは難しいので、近い位置に合わせ、最後に耳で確かめてください。画面の周波数が違うときは、いちばん近い周波数の値を入れます。</p>
+  <p>「Spotify」の値には、全体の音量を下げるプリアンプの値は入っていません。音割れするときは、上げた点を控えめにするか、ほかの点を下げて差を作ります。</p>
+  <p>値は、スピーカーEQで聴いた機器に合わせたものです。スマホのイヤホンとPCのスピーカーのように聴く機器が違うなら、それぞれで決めてください。</p>
+  <a class="cta" href="/eq/">スピーカーEQで値を決める</a>
+
+  <h2>効かないとき</h2>
+  <p><b>イコライザーがオフになっている。</b>「設定」の「再生」で、「イコライザ」がオンか確かめます。</p>
+  <p><b>Spotify Connectで別の機器から鳴らしている。</b>スマートスピーカーやテレビなど、ほかの機器で再生しているときは、音の設定を変えられません。</p>
+  <p><b>Androidで、端末にイコライザーが内蔵されている。</b>この場合、変えた設定はほかのアプリの音にもかかります。画面の作りや周波数も、このページの説明と違うことがあります。</p>
+  <p><b>ほかのイコライザーと重なっている。</b>PCのEqualizer APOや、Bluetoothのスピーカー・イヤホンのアプリでもイコライザーを使っていると、効果が重なります。どれか1つにすると、変化が分かりやすくなります。</p>
+  <p class="more"><a href="/eq/">スピーカーEQで試す</a></p>
+  <p>周波数やdBの意味、聴き比べで値を決める手順は、こちらに書いています。</p>
+  <p class="more"><a href="/guide/eq-settings/">イコライザー（EQ）の決め方</a></p>
+  <p>WindowsのPCで、Spotify以外の音にもまとめてイコライザーをかけるなら、Equalizer APOが使えます。</p>
+  <p class="more"><a href="/guide/equalizer-apo/">Equalizer APOの使い方</a></p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/about.html">運営者情報</a>
+    <a href="/privacy.html">プライバシーポリシー</a>
+    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
+    <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+  </div>
+</footer>
+</body>
+</html>
