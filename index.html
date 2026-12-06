@@ -15,62 +15,119 @@
 <meta property="og:image" content="https://kaikit-jp.github.io/img/eq.jpg">
 <meta property="og:site_name" content="KAIKIT">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"KAIKIT","url":"https://kaikit-jp.github.io/"}</script>
 <style>
-:root{--bg:#fafaf9;--fg:#151515;--sub:#717170;--line:#e4e4e2;--fill:#efefed;--accent:#ff4f00;--ink:#c23c00}
-@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#f1f1f0;--sub:#9c9c9a;--line:#2b2b2a;--fill:#1b1b1a;--accent:#ff6a26;--ink:#ff6a26;color-scheme:dark}}
+:root{--bg:#fafaf9;--fg:#161615;--sub:#6f6f6c;--line:#e4e4e2;--fill:#efefed;--accent:#aaf80e;--ink:#3b7300;--on-accent:#161615}
+@media (prefers-color-scheme:dark){:root{--bg:#181817;--fg:#fbf9f5;--sub:#a3a39e;--line:#2f2f2c;--fill:#222220;--ink:#aaf80e;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%;border-top:4px solid var(--accent)}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font-weight:800;letter-spacing:.14em;font-size:15px}
-.logo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:3px;vertical-align:1px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo img{width:32px;height:32px;display:block}
 nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
-nav a{padding-block:10px}
-nav a:hover{color:var(--fg)}
+nav a{padding-block:10px;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 4px)/0 3px no-repeat;transition:background-size .2s,color .2s}
+nav a:hover{color:var(--fg);background-size:100% 3px}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--sub)}
 footer a:hover{color:var(--fg)}
 footer .tip{color:var(--ink);font-weight:600}
 footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-.hero{padding-block:clamp(32px,7vw,88px) clamp(28px,5vw,56px);border-bottom:1px solid var(--line)}
-.hero h1{font-size:clamp(40px,8vw,80px);line-height:1;letter-spacing:.04em;margin:0 0 14px;font-weight:800}
-.hero p{margin:0;color:var(--sub);font-size:clamp(15px,2vw,18px)}
-.sec{padding-block:clamp(32px,5vw,56px)}
+/* ヒーロー：ロゴの六角形を蜂の巣に並べる */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;min-height:clamp(220px,40vw,460px)}
+.hero h1{font-size:clamp(40px,8vw,88px);line-height:1;letter-spacing:.04em;margin:0 0 16px;font-weight:800}
+.hero h1::after{content:"";display:block;width:clamp(48px,7vw,84px);height:clamp(8px,1.1vw,12px);margin-top:clamp(14px,2vw,22px);background:var(--accent);clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.hero p{margin:0;color:var(--sub);font-size:clamp(14px,2vw,18px)}
+.art{width:clamp(170px,46vw,470px);margin-right:clamp(-40px,-3vw,0px);color:var(--line)}
+@media (max-width:600px){.hero .wrap{gap:0}.art{width:156px;margin-right:-30px}}
+.art svg{display:block;width:100%;height:auto;overflow:visible}
+.art .lime{fill:var(--accent)}
+.art .ring{fill:none;stroke:var(--fg);stroke-width:3}
+.art .dot{fill:var(--fg)}
+.art .lime,.art .dot{animation:fade 7s ease-in-out infinite}
+.art .lime+.lime{animation-delay:-2.3s}
+.art .dot{animation-delay:-4.6s}
+.art image{animation:float 6s ease-in-out infinite}
+@keyframes fade{50%{opacity:.45}}
+@keyframes float{50%{transform:translateY(-6px)}}
+
+/* セクション見出し */
+.sec{padding-block:clamp(36px,6vw,72px)}
 .sec+.sec{border-top:1px solid var(--line)}
-.sec h2{margin:0 0 20px;font-size:13px;letter-spacing:.14em;color:var(--sub);font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:32px}
+.sec h2{display:flex;align-items:center;gap:10px;margin:0 0 24px;font-size:13px;letter-spacing:.14em;color:var(--sub);font-weight:700}
+.sec h2::before{content:"";width:14px;height:16px;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hx{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+
+/* ツール */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:40px 32px}
 .card{display:flex;flex-direction:column;gap:14px}
-.shot{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--fill);border:1px solid var(--line)}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
-.card:hover .shot img{transform:scale(1.03)}
-.meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.meta b{font-size:20px}
-.meta small{font-size:12px;color:var(--sub);letter-spacing:.08em}
+.shot{position:relative;aspect-ratio:16/10;border-radius:14px;background:var(--fill);border:1px solid var(--line);transition:transform .25s,box-shadow .25s,border-color .25s}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;border-radius:13px}
+.go{position:absolute;right:14px;bottom:-18px;width:46px;height:52px;display:grid;place-items:center;background:var(--fg);transition:transform .25s}
+.go::before{content:"";position:absolute;inset:3px;background:var(--accent);clip-path:inherit}
+.go svg{position:relative;width:18px;height:18px;stroke:var(--on-accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.card:hover .shot{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--accent);border-color:var(--fg)}
+.card:hover .go svg{transform:translateX(3px)}
+.meta{display:flex;align-items:baseline;gap:12px;padding-right:72px}
+.meta b{font-size:20px;transition:color .2s}
+.meta span{font:600 12px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--sub);letter-spacing:.08em;order:-1}
 .card p{margin:-8px 0 0;color:var(--sub);font-size:14px}
 .card:hover b,.list a:hover b{color:var(--ink)}
+
+/* 記事 */
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.list a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.list b{font-size:17px}
-.list time{font-size:13px;color:var(--sub)}
-@media (max-width:600px){.list a{flex-direction:column}}
+.list a{display:grid;grid-template-columns:40px 1fr auto 20px;align-items:center;gap:4px 20px;padding:16px 12px 16px 4px;border-bottom:1px solid var(--line);transition:background-color .2s}
+.list .n{width:34px;height:38px;display:grid;place-items:center;background:var(--fill);font:700 12px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--sub);transition:background-color .2s,color .2s}
+.list b{font-size:17px;transition:color .2s}
+.list time{font-size:13px;color:var(--sub);white-space:nowrap}
+.list svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;color:var(--sub);transition:transform .2s,color .2s}
+.list a:hover{background:var(--fill)}
+.list a:hover .n{background:var(--accent);color:var(--on-accent)}
+.list a:hover svg{transform:translateX(3px);color:var(--fg)}
+@media (max-width:600px){
+  .list a{grid-template-columns:34px 1fr 18px;column-gap:14px;padding-right:4px}
+  .list .n{grid-row:span 2}
+  .list b{font-size:16px;line-height:1.5}
+  .list time{grid-column:2;grid-row:2}
+  .list svg{grid-column:3;grid-row:1/3}
+}
 </style>
 </head>
 <body>
 <header class="wrap">
-  <a class="logo" href="/">KAIKIT<i></i></a>
+  <a class="logo" href="/"><img src="/img/logo/logo-128.png" alt="" width="32" height="32">KAIKIT</a>
   <nav><a href="/#tools">ツール</a><a href="/#guide">記事</a></nav>
 </header>
 
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>KAIKIT</h1>
-      <p>ブラウザで使える小さなツール</p>
+      <div>
+        <h1>KAIKIT</h1>
+        <p>ブラウザで使える小さなツール</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 440 440">
+          <defs>
+            <radialGradient id="fadeG"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <mask id="fadeM"><rect width="440" height="440" fill="url(#fadeG)"/></mask>
+          </defs>
+          <path d="M161.1,-18L190.6,-1L190.6,33L161.1,50L131.7,33L131.7,-1ZM220,-18L249.4,-1L249.4,33L220,50L190.6,33L190.6,-1ZM278.9,-18L308.3,-1L308.3,33L278.9,50L249.4,33L249.4,-1ZM72.8,33L102.2,50L102.2,84L72.8,101L43.3,84L43.3,50ZM131.7,33L161.1,50L161.1,84L131.7,101L102.2,84L102.2,50ZM190.6,33L220,50L220,84L190.6,101L161.1,84L161.1,50ZM249.4,33L278.9,50L278.9,84L249.4,101L220,84L220,50ZM308.3,33L337.8,50L337.8,84L308.3,101L278.9,84L278.9,50ZM367.2,33L396.7,50L396.7,84L367.2,101L337.8,84L337.8,50ZM43.3,84L72.8,101L72.8,135L43.3,152L13.9,135L13.9,101ZM102.2,84L131.7,101L131.7,135L102.2,152L72.8,135L72.8,101ZM161.1,84L190.6,101L190.6,135L161.1,152L131.7,135L131.7,101ZM220,84L249.4,101L249.4,135L220,152L190.6,135L190.6,101ZM278.9,84L308.3,101L308.3,135L278.9,152L249.4,135L249.4,101ZM337.8,84L367.2,101L367.2,135L337.8,152L308.3,135L308.3,101ZM396.7,84L426.1,101L426.1,135L396.7,152L367.2,135L367.2,101ZM13.9,135L43.3,152L43.3,186L13.9,203L-15.6,186L-15.6,152ZM72.8,135L102.2,152L102.2,186L72.8,203L43.3,186L43.3,152ZM131.7,135L161.1,152L161.1,186L131.7,203L102.2,186L102.2,152ZM190.6,135L220,152L220,186L190.6,203L161.1,186L161.1,152ZM249.4,135L278.9,152L278.9,186L249.4,203L220,186L220,152ZM308.3,135L337.8,152L337.8,186L308.3,203L278.9,186L278.9,152ZM367.2,135L396.7,152L396.7,186L367.2,203L337.8,186L337.8,152ZM426.1,135L455.6,152L455.6,186L426.1,203L396.7,186L396.7,152ZM43.3,186L72.8,203L72.8,237L43.3,254L13.9,237L13.9,203ZM102.2,186L131.7,203L131.7,237L102.2,254L72.8,237L72.8,203ZM161.1,186L190.6,203L190.6,237L161.1,254L131.7,237L131.7,203ZM220,186L249.4,203L249.4,237L220,254L190.6,237L190.6,203ZM278.9,186L308.3,203L308.3,237L278.9,254L249.4,237L249.4,203ZM337.8,186L367.2,203L367.2,237L337.8,254L308.3,237L308.3,203ZM396.7,186L426.1,203L426.1,237L396.7,254L367.2,237L367.2,203ZM13.9,237L43.3,254L43.3,288L13.9,305L-15.6,288L-15.6,254ZM72.8,237L102.2,254L102.2,288L72.8,305L43.3,288L43.3,254ZM131.7,237L161.1,254L161.1,288L131.7,305L102.2,288L102.2,254ZM190.6,237L220,254L220,288L190.6,305L161.1,288L161.1,254ZM249.4,237L278.9,254L278.9,288L249.4,305L220,288L220,254ZM308.3,237L337.8,254L337.8,288L308.3,305L278.9,288L278.9,254ZM367.2,237L396.7,254L396.7,288L367.2,305L337.8,288L337.8,254ZM426.1,237L455.6,254L455.6,288L426.1,305L396.7,288L396.7,254ZM43.3,288L72.8,305L72.8,339L43.3,356L13.9,339L13.9,305ZM102.2,288L131.7,305L131.7,339L102.2,356L72.8,339L72.8,305ZM161.1,288L190.6,305L190.6,339L161.1,356L131.7,339L131.7,305ZM220,288L249.4,305L249.4,339L220,356L190.6,339L190.6,305ZM278.9,288L308.3,305L308.3,339L278.9,356L249.4,339L249.4,305ZM337.8,288L367.2,305L367.2,339L337.8,356L308.3,339L308.3,305ZM396.7,288L426.1,305L426.1,339L396.7,356L367.2,339L367.2,305ZM72.8,339L102.2,356L102.2,390L72.8,407L43.3,390L43.3,356ZM131.7,339L161.1,356L161.1,390L131.7,407L102.2,390L102.2,356ZM190.6,339L220,356L220,390L190.6,407L161.1,390L161.1,356ZM249.4,339L278.9,356L278.9,390L249.4,407L220,390L220,356ZM308.3,339L337.8,356L337.8,390L308.3,407L278.9,390L278.9,356ZM367.2,339L396.7,356L396.7,390L367.2,407L337.8,390L337.8,356ZM161.1,390L190.6,407L190.6,441L161.1,458L131.7,441L131.7,407ZM220,390L249.4,407L249.4,441L220,458L190.6,441L190.6,407ZM278.9,390L308.3,407L308.3,441L278.9,458L249.4,441L249.4,407Z" fill="none" stroke="currentColor" stroke-width="1.5" mask="url(#fadeM)"/>
+          <path class="lime" d="M337.8,88L363.8,103L363.8,133L337.8,148L311.8,133L311.8,103Z"/>
+          <path class="lime" d="M190.6,343L216.5,358L216.5,388L190.6,403L164.6,388L164.6,358Z"/>
+          <path class="ring" d="M43.3,190L69.3,205L69.3,235L43.3,250L17.4,235L17.4,205Z"/>
+          <path class="dot" d="M396.7,197L416.6,208.5L416.6,231.5L396.7,243L376.8,231.5L376.8,208.5Z"/>
+          <image href="/img/logo/logo-256.png" x="108" y="108" width="224" height="224"/>
+        </svg>
+      </div>
     </div>
   </section>
 
@@ -79,13 +136,13 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
       <h2>ツール</h2>
       <div class="grid">
         <a class="card" href="/eq/">
-          <div class="shot"><img src="/img/eq.jpg" alt="スピーカーEQの画面" width="960" height="600"></div>
-          <div class="meta"><b>スピーカーEQ</b><small>ツール</small></div>
+          <div class="shot"><img src="/img/eq.jpg" alt="スピーカーEQの画面" width="960" height="600"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="meta"><b>スピーカーEQ</b><span>01</span></div>
           <p>聴き比べでEQを決める</p>
         </a>
         <a class="card" href="/check/">
-          <div class="shot"><img src="/img/check.jpg" alt="スピーカーチェックの画面" width="960" height="600" loading="lazy"></div>
-          <div class="meta"><b>スピーカーチェック</b><small>ツール</small></div>
+          <div class="shot"><img src="/img/check.jpg" alt="スピーカーチェックの画面" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="meta"><b>スピーカーチェック</b><span>02</span></div>
           <p>左右と逆相を確かめる</p>
         </a>
       </div>
@@ -96,10 +153,10 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
     <div class="wrap">
       <h2>記事</h2>
       <ul class="list">
-        <li><a href="/guide/equalizer-apo/"><b>Equalizer APOの使い方</b><time datetime="2026-12-06">2026年12月6日</time></a></li>
-        <li><a href="/guide/spotify-eq/"><b>Spotifyのイコライザー設定</b><time datetime="2026-12-06">2026年12月6日</time></a></li>
-        <li><a href="/guide/eq-settings/"><b>イコライザー（EQ）の決め方</b><time datetime="2026-12-05">2026年12月5日</time></a></li>
-        <li><a href="/guide/speaker-muffled/"><b>スピーカーの音がこもるときの直し方</b><time datetime="2026-12-05">2026年12月5日</time></a></li>
+        <li><a href="/guide/equalizer-apo/"><span class="n hx">01</span><b>Equalizer APOの使い方</b><time datetime="2026-12-06">2026年12月6日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/guide/spotify-eq/"><span class="n hx">02</span><b>Spotifyのイコライザー設定</b><time datetime="2026-12-06">2026年12月6日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/guide/eq-settings/"><span class="n hx">03</span><b>イコライザー（EQ）の決め方</b><time datetime="2026-12-05">2026年12月5日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/guide/speaker-muffled/"><span class="n hx">04</span><b>スピーカーの音がこもるときの直し方</b><time datetime="2026-12-05">2026年12月5日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       </ul>
     </div>
   </section>

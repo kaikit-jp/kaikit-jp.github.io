@@ -8,20 +8,23 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
 <meta name="description" content="KAIKITのプライバシーポリシー。広告とCookie、ツールで選んだ音声ファイルの扱い。">
 <link rel="canonical" href="https://kaikit-jp.github.io/privacy.html">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
 <style>
-:root{--bg:#fafaf9;--fg:#151515;--sub:#717170;--line:#e4e4e2;--fill:#efefed;--accent:#ff4f00;--ink:#c23c00}
-@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#f1f1f0;--sub:#9c9c9a;--line:#2b2b2a;--fill:#1b1b1a;--accent:#ff6a26;--ink:#ff6a26;color-scheme:dark}}
+:root{--bg:#fafaf9;--fg:#161615;--sub:#6f6f6c;--line:#e4e4e2;--fill:#efefed;--accent:#aaf80e;--ink:#3b7300;--on-accent:#161615}
+@media (prefers-color-scheme:dark){:root{--bg:#181817;--fg:#fbf9f5;--sub:#a3a39e;--line:#2f2f2c;--fill:#222220;--ink:#aaf80e;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%;border-top:4px solid var(--accent)}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font-weight:800;letter-spacing:.14em;font-size:15px}
-.logo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:3px;vertical-align:1px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo img{width:32px;height:32px;display:block}
 nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
-nav a{padding-block:10px}
-nav a:hover{color:var(--fg)}
+nav a{padding-block:10px;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 4px)/0 3px no-repeat;transition:background-size .2s,color .2s}
+nav a:hover{color:var(--fg);background-size:100% 3px}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--sub)}
 footer a:hover{color:var(--fg)}
@@ -33,14 +36,14 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
 .post h1{font-size:clamp(26px,5vw,36px);line-height:1.35;margin:0 0 32px;font-weight:800}
 .post h2{font-size:17px;line-height:1.45;margin:40px 0 10px}
 .post p{margin:0 0 1em}
-.post p a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.post p a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
 .mail{font-weight:700;word-break:break-all}
 .date{color:var(--sub);font-size:13px;margin-top:48px!important;padding-top:16px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <header class="wrap">
-  <a class="logo" href="/">KAIKIT<i></i></a>
+  <a class="logo" href="/"><img src="/img/logo/logo-128.png" alt="" width="32" height="32">KAIKIT</a>
   <nav><a href="/#tools">ツール</a><a href="/#guide">記事</a></nav>
 </header>
 

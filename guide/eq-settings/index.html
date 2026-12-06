@@ -16,20 +16,23 @@
 <meta property="og:site_name" content="KAIKIT">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"イコライザー（EQ）の決め方","image":["https://kaikit-jp.github.io/img/eq.jpg","https://kaikit-jp.github.io/img/eq-ab.jpg","https://kaikit-jp.github.io/img/eq-result.jpg"],"datePublished":"2026-12-05T00:00:00+09:00","dateModified":"2026-12-05T00:00:00+09:00","author":{"@type":"Organization","name":"KAIKIT","url":"https://kaikit-jp.github.io/about.html"}}</script>
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
 <style>
-:root{--bg:#fafaf9;--fg:#151515;--sub:#717170;--line:#e4e4e2;--fill:#efefed;--accent:#ff4f00;--ink:#c23c00}
-@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#f1f1f0;--sub:#9c9c9a;--line:#2b2b2a;--fill:#1b1b1a;--accent:#ff6a26;--ink:#ff6a26;color-scheme:dark}}
+:root{--bg:#fafaf9;--fg:#161615;--sub:#6f6f6c;--line:#e4e4e2;--fill:#efefed;--accent:#aaf80e;--ink:#3b7300;--on-accent:#161615}
+@media (prefers-color-scheme:dark){:root{--bg:#181817;--fg:#fbf9f5;--sub:#a3a39e;--line:#2f2f2c;--fill:#222220;--ink:#aaf80e;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%;border-top:4px solid var(--accent)}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font-weight:800;letter-spacing:.14em;font-size:15px}
-.logo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:3px;vertical-align:1px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo img{width:32px;height:32px;display:block}
 nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
-nav a{padding-block:10px}
-nav a:hover{color:var(--fg)}
+nav a{padding-block:10px;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 4px)/0 3px no-repeat;transition:background-size .2s,color .2s}
+nav a:hover{color:var(--fg);background-size:100% 3px}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--sub)}
 footer a:hover{color:var(--fg)}
@@ -43,12 +46,12 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
 .lead{font-size:17px}
 .post h2{font-size:clamp(19px,3vw,22px);line-height:1.45;margin:56px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
 .post p{margin:0 0 1.1em}
-.post p a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
-.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:28px 0;padding:18px 22px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:700;font-size:17px;line-height:1.4}
-.cta::after{content:"→";color:var(--accent);font-size:20px}
-.cta:hover{opacity:.9}
+.post p a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:28px 0;padding:18px 22px;border-radius:14px;background:var(--accent);color:var(--on-accent);border:2px solid var(--on-accent);font-weight:700;font-size:17px;line-height:1.4;transition:transform .2s,box-shadow .2s}
+.cta::after{content:"→";font-size:20px}
+.cta:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--fg)}
 .more{font-weight:700}
-.more a::after{content:" →";color:var(--accent)}
+.more a::after{content:" →";color:var(--ink)}
 
 table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;margin:0 0 1.4em}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -57,7 +60,7 @@ thead th{font-size:13px;color:var(--sub);font-weight:600}
 td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
 .steps{list-style:none;counter-reset:s;margin:0 0 1.4em;padding:0}
 .steps>li{counter-increment:s;position:relative;padding-left:40px;margin:0 0 1.4em}
-.steps>li::before{content:counter(s);position:absolute;left:0;top:.3em;width:26px;height:26px;border-radius:50%;background:var(--fill);font-size:13px;font-weight:700;line-height:26px;text-align:center}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.3em;width:26px;height:30px;background:var(--accent);color:var(--on-accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-size:13px;font-weight:700;line-height:30px;text-align:center}
 figure{margin:16px 0 0}
 figure img{display:block;width:100%;max-width:360px;height:auto;border-radius:14px;border:1px solid var(--line)}
 code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--fill);padding:.1em .4em;border-radius:4px;word-break:break-all}
@@ -65,7 +68,7 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
 </head>
 <body>
 <header class="wrap">
-  <a class="logo" href="/">KAIKIT<i></i></a>
+  <a class="logo" href="/"><img src="/img/logo/logo-128.png" alt="" width="32" height="32">KAIKIT</a>
   <nav><a href="/#tools">ツール</a><a href="/#guide">記事</a></nav>
 </header>
 
