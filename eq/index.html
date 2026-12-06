@@ -51,7 +51,7 @@ button:disabled{opacity:.35;cursor:default}
 .player{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .playbtn{width:48px;height:48px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;flex:none}
 .playbtn svg{width:18px;height:18px;fill:currentColor}
-.track{flex:1;min-width:0}
+.track{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
 .track b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .track span{font-size:13px;color:var(--sub)}
 .file{position:relative;font-size:14px;color:var(--sub);padding:8px 4px;border-bottom:1px solid var(--line)}
@@ -134,7 +134,7 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;
   <div class="main">
   <div class="player">
     <button class="playbtn" id="play" aria-label="再生"><svg id="icon" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
-    <div class="track"><b id="trackName">テスト曲</b><span id="trackSub">ループ再生</span></div>
+    <button class="track" id="track"><b id="trackName">テスト曲</b><span id="trackSub">ポップ ›</span></button>
     <div class="srcs">
       <button class="file" id="tabSrc" hidden>タブの音</button>
       <label class="file">曲を選ぶ<input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg"></label>
@@ -189,6 +189,7 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;
 <footer class="foot"><a href="/guide/eq-settings/">使い方</a><a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a></footer>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="demo.js"></script>
 <script>
 // LOGIC-START
 const BANDS = [
@@ -267,71 +268,12 @@ function meanPowerDb(ov) {
   return 10 * Math.log10(r.reduce((s, d) => s + Math.pow(10, d / 10), 0) / r.length);
 }
 
-// テスト曲（8小節・100BPM）をその場で合成：キック・スネア・ハイハット、ベース、ギター、エレピ
-function renderDemo() {
-  const sr = DEMO_SR, beat = 0.6, len = Math.round(sr * beat * 32), x = new Float32Array(len);
-  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
-  const hz = m => 440 * Math.pow(2, (m - 69) / 12), TAU = 2 * Math.PI;
-  const end = (i, m) => Math.min(1, (m - i) / (0.006 * sr)); // 終わりを短くフェードしてプチ音を防ぐ
-  const add = (t0, dur, fn) => { const a = Math.round(t0 * sr), m = Math.min(len - a, Math.round(dur * sr)); for (let i = 0; i < m; i++) x[a + i] += fn(i / sr) * end(i, m); };
-  // 弦をはじいた音（Karplus-Strong、音程は小数の遅延で合わせる）
-  const pluck = (t0, f, dur, amp, tone) => {
-    const a = Math.round(t0 * sr), m = Math.min(len - a, Math.round(dur * sr)); if (m <= 0) return;
-    const D = sr / f - 0.5, N = Math.floor(D), fr = D - N, y = new Float32Array(m + N + 2);
-    let p = 0, mean = 0;
-    for (let i = 0; i < N + 2; i++) { p += tone * (rnd() - p); y[i] = p; mean += p; }
-    mean /= N + 2; for (let i = 0; i < N + 2; i++) y[i] -= mean;
-    for (let i = N + 2; i < y.length; i++) { const j = i - N; y[i] = 0.4985 * ((1 - fr) * y[j] + y[j - 1] + fr * y[j - 2]); }
-    for (let i = 0; i < m; i++) x[a + i] += amp * y[i] * end(i, m);
-  };
-  const VOICING = { Am: [45, 52, 57, 60, 64], F: [41, 48, 53, 57, 60], C: [48, 52, 55, 60, 64], G: [43, 47, 50, 55, 59, 67] };
-  const ROOT = { Am: 33, F: 29, C: 36, G: 31 };
-  const PROG = ['Am', 'F', 'C', 'G', 'Am', 'F', 'C', 'G'];
-  const STRUM = [[0, 1], [1, 1], [1.5, 0], [2.5, 0], [3, 1], [3.5, 0]]; // [拍, 1=ダウン]
-  const MELODY = [ // [拍, 音, 長さ]
-    [0, 76, 1], [1, 74, .5], [1.5, 72, .5], [2, 74, 1], [3, 76, 1],
-    [4, 72, 1.5], [5.5, 69, .5], [6, 72, 1], [7, 74, 1],
-    [8, 76, 1], [9, 79, 1], [10, 76, 1], [11, 74, 1],
-    [12, 74, 2], [14, 71, 2],
-    [16, 76, 1], [17, 76, .5], [17.5, 74, .5], [18, 72, 1], [19, 76, 1],
-    [20, 81, 1.5], [21.5, 79, .5], [22, 77, 1], [23, 76, 1],
-    [24, 76, 1], [25, 74, 1], [26, 72, 1], [27, 74, 1],
-    [28, 71, 1], [29, 74, 1], [30, 67, 2],
-  ];
-  for (let bar = 0; bar < 8; bar++) {
-    const b0 = bar * 4 * beat, ch = PROG[bar];
-    for (let k = 0; k < 4; k++) {
-      const t = b0 + k * beat;
-      if (k % 2 === 0) add(t, 0.45, s => 0.75 * Math.sin(TAU * (45 * s + 75 * 0.06 * (1 - Math.exp(-s / 0.06)))) * Math.exp(-s / 0.16));
-      else { let p = 0; add(t, 0.25, s => { const n = rnd(), v = n - p; p = n; return (0.35 * v + 0.25 * Math.sin(TAU * 185 * s)) * Math.exp(-s / 0.07); }); }
-      for (let h = 0; h < 2; h++) { let p1 = 0, p2 = 0; add(t + h * beat / 2, 0.06, s => { const n = rnd(), d1 = n - p1, d2 = d1 - p2; p1 = n; p2 = d1; return (h ? 0.1 : 0.15) * d2 * Math.exp(-s / 0.018); }); }
-      for (let h = 0; h < 2; h++) {
-        const f = hz(ROOT[ch]), t1 = t + h * beat / 2;
-        pluck(t1, f, beat / 2, 0.55, 0.3);
-        add(t1, beat / 2, s => 0.3 * Math.sin(TAU * f * s) * Math.exp(-s / 0.25));
-      }
-    }
-    STRUM.forEach(([at, down], i) => {
-      const t = b0 + at * beat, next = i + 1 < STRUM.length ? STRUM[i + 1][0] : 4, dur = (next - at) * beat + 0.03;
-      const notes = down ? VOICING[ch] : VOICING[ch].slice(-3).reverse();
-      notes.forEach((m, j) => pluck(t + j * 0.009, hz(m), dur - j * 0.009, down ? 0.13 : 0.08, 0.6));
-    });
-  }
-  for (const [at, m, l] of MELODY) {
-    const f = hz(m);
-    add(at * beat, l * beat * 0.95, s => {
-      const I = 1.1 * Math.exp(-s / 0.3) + 0.15;
-      return 0.22 * Math.min(1, s / 0.004) * Math.exp(-s / 0.8) * (Math.sin(TAU * f * s + I * Math.sin(TAU * f * s)) + 0.12 * Math.sin(TAU * f * 14 * s) * Math.exp(-s / 0.02));
-    });
-  }
-  let peak = 0; for (const v of x) peak = Math.max(peak, Math.abs(v));
-  for (let i = 0; i < len; i++) x[i] *= 0.5 / peak;
-  return x;
-}
+// テスト曲は demo.js（3曲。名前をタップで切り替え）
 const DEMO_SR = 44100;
-let demoData = null;
-function makeDemo() { demoData ||= renderDemo(); const b = ctx.createBuffer(1, demoData.length, DEMO_SR); b.getChannelData(0).set(demoData); return b; }
-(window.requestIdleCallback || setTimeout)(() => { demoData ||= renderDemo(); }); // 再生を押す前に作っておく
+let song = 0; const demoData = [];
+const songData = i => demoData[i] ||= DEMOS[i].render(DEMO_SR);
+function makeDemo() { const [L, R] = songData(song); const b = ctx.createBuffer(2, L.length, DEMO_SR); b.getChannelData(0).set(L); b.getChannelData(1).set(R); return b; }
+(window.requestIdleCallback || setTimeout)(() => songData(0)); // 再生を押す前に作っておく
 
 // ---- 再生 ----
 let tabStream = null, fileName = '';
@@ -349,7 +291,7 @@ function startSource() {
 function stopAll() { disconnectSrc(); playing = false; listening = null; render(); }
 function setTrackLabel() {
   $('trackName').textContent = tabStream ? 'タブの音' : useFile ? fileName : 'テスト曲';
-  $('trackSub').textContent = tabStream ? '共有中' : 'ループ再生';
+  $('trackSub').textContent = tabStream ? '共有中' : useFile ? 'ループ再生' : DEMOS[song].name + ' ›';
 }
 function endTab() { if (tabStream) { tabStream.getTracks().forEach(t => t.stop()); tabStream = null; } }
 
@@ -370,6 +312,12 @@ $('tabSrc').addEventListener('click', async () => {
   endTab(); tabStream = s;
   s.getAudioTracks()[0].addEventListener('ended', () => { if (tabStream === s) { tabStream = null; stopAll(); setTrackLabel(); } });
   setTrackLabel(); startSource(); apply(currentOverride());
+});
+$('track').addEventListener('click', () => {
+  wake();
+  if (!tabStream && !useFile) { song = (song + 1) % DEMOS.length; demoBuf = null; }
+  endTab(); useFile = false; setTrackLabel();
+  if (playing) { startSource(); apply(currentOverride()); }
 });
 $('play').addEventListener('click', () => {
   wake();
