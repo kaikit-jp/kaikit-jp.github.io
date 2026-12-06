@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>モスキート音テスト｜高い音が何Hzまで聞こえるか確かめる | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="8,000Hzから少しずつ高い音を鳴らして、何Hzまで聞こえるかを確かめられます。聴力の検査ではありません。ブラウザだけで動きます。">
+<meta property="og:title" content="モスキート音テスト">
+<meta property="og:description" content="8,000Hzから少しずつ高い音を鳴らして、何Hzまで聞こえるかを確かめられます。聴力の検査ではありません。ブラウザだけで動きます。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://kaikit-jp.github.io/mosquito/">
+<meta property="og:url" content="https://kaikit-jp.github.io/mosquito/">
+<meta property="og:image" content="https://kaikit-jp.github.io/img/mosquito.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#181817; --fg:#fbf9f5; --sub:#a3a39e; --line:#2f2f2c; --fill:#222220; --accent:#aaf80e; --ink:#aaf80e; --on-accent:#161615; --ring:transparent; color-scheme:dark}}
+html,body{background:var(--bg);color:var(--fg)}
+body{border-top:4px solid var(--accent)}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.app,.main{display:flex;flex-direction:column;gap:20px}
+.app{max-width:460px;margin:0 auto;padding-block:12px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:15px;margin:0;font-weight:700}
+.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em}
+.top a img{display:block;width:24px;height:24px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* 耳と音量 */
+.bar{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--fill);border-radius:10px;padding:3px;flex:none}
+.seg button{padding:8px 12px;border-radius:8px;font-size:14px;color:var(--sub)}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--fg);font-weight:600}
+.vol{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
+input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
+
+/* いまの高さ・結果 */
+.meter{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.num{margin:0;display:flex;align-items:baseline;gap:8px;font-size:18px;color:var(--sub)}
+.num b{font-size:64px;line-height:1.05;color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.note{margin:0;min-height:24px;font-size:15px;color:var(--sub)}
+.scale{height:8px;border-radius:99px;background:var(--fill);overflow:hidden;margin-top:6px}
+.scale i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+
+/* ボタン */
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.pads button{height:108px;border-radius:18px;background:var(--fill);font-size:22px;font-weight:700;transition:background .15s,color .15s,opacity .15s,transform .1s}
+.pads button:active{transform:scale(.97)}
+.pads #start{grid-column:1/-1;background:var(--fg);color:var(--bg)}
+.pads [hidden]{display:none}
+
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+
+@media (min-width:900px){
+  .app{max-width:1000px;padding-top:28px;gap:28px}
+  .top{padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .top h1{font-size:20px}
+  .main{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;row-gap:28px}
+  .bar{grid-column:1/-1}
+  .vol{max-width:360px;margin-left:auto}
+  .num b{font-size:88px}
+  .pads button{height:150px}
+  .foot{max-width:1000px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.info{max-width:680px;margin:48px auto 0;padding:32px max(16px,env(safe-area-inset-left,0px)) 8px;border-top:1px solid var(--line);font-size:15px;line-height:1.85}
+.info h2{font-size:17px;margin:32px 0 10px}
+.info h2:first-child{margin-top:0}
+.info p,.info ol,.info ul{margin:0 0 12px}
+.info ol,.info ul{padding-left:1.4em}
+.info a{color:var(--ink)}
+.info details{border-bottom:1px solid var(--line)}
+.info summary{padding:12px 0;cursor:pointer;font-weight:600}
+.info details p{color:var(--sub)}
+.info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="top"><h1>モスキート音テスト</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <main class="main">
+    <div class="bar">
+      <div class="seg" id="ear" role="group" aria-label="耳">
+        <button aria-pressed="true" data-ear="both">両耳</button>
+        <button aria-pressed="false" data-ear="L">左</button>
+        <button aria-pressed="false" data-ear="R">右</button>
+      </div>
+      <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="30"></label>
+    </div>
+    <div class="meter" aria-live="polite">
+      <p class="num"><b id="hz">8,000</b>Hz</p>
+      <p class="note" id="note"></p>
+      <div class="scale" aria-hidden="true"><i id="fill"></i></div>
+    </div>
+    <div class="pads">
+      <button id="start">スタート</button>
+      <button id="yes" hidden>聞こえる</button>
+      <button id="no" hidden>聞こえない</button>
+    </div>
+  </main>
+</div>
+<section class="info">
+  <h2>使い方</h2>
+  <ol>
+    <li>端末の音量を小さくして、イヤホンかヘッドホンを着けます。</li>
+    <li>「スタート」を押すと、8,000Hzから少しずつ高い音になります。そのたびに「聞こえる」か「聞こえない」で答えます。</li>
+    <li>聞こえなくなったところで終わり、聞こえたいちばん高い音が出ます。</li>
+    <li>片耳ずつ試すときは、始める前に「左」か「右」を選びます。</li>
+  </ol>
+  <h2>結果の見方</h2>
+  <p>出る数字は、その機器とその音量で聞こえた、いちばん高い音です。人の耳に聞こえる音の上限は目安として20,000Hzほどと言われますが、どこまで聞こえるかは人によって違います。モスキート音は、17,000Hz前後のとても高い音を指して使われることが多い言葉です。</p>
+  <p>数字は、イヤホンや端末、音量、まわりの音で変わります。聞こえないのが機器のせいか耳のせいかは、このテストだけでは分けられません。機器が出せる音の範囲は、<a href="/sweep/">スピーカー周波数テスト</a>で低い音から順に聴いて確かめられます。</p>
+  <h2>よくある質問</h2>
+  <details><summary>聴力の検査の代わりになる？</summary><p>なりません。このページは、聞こえた音の高さを数字で出すだけで、耳の状態は判定しません。聞こえにくい、耳鳴りがするなど、耳のことで気になることがあれば、耳鼻咽喉科で相談してください。</p></details>
+  <details><summary>スマホのスピーカーで試せる？</summary><p>試せますが、スマホやPCの本体スピーカーは高い音を出せないことがあり、その場合は数字が低く出ます。イヤホンかヘッドホンの方が向いています。</p></details>
+  <details><summary>音量はどのくらい？</summary><p>小さめで十分です。高い音は聞こえにくいだけで、音は出ています。聞こえないからといって、音量を大きく上げないでください。WHOは、イヤホンやヘッドホンの音量を最大の60%以下にすることを勧めています。</p></details>
+  <details><summary>左右で結果が違った</summary><p>左右で差が出ることはあります。イヤホンの左右の差のこともあるので、別のイヤホンでも試してみてください。気になるときは、上と同じく耳鼻咽喉科で相談してください。</p></details>
+  <details><summary>聞こえない音は、本当に鳴っている？</summary><p>機器が出せる範囲なら鳴っています。ただ、機器がどこまで高い音を出せるかは機器ごとに違います。別のイヤホンで試して数字が上がるなら、前の機器が出せていなかった可能性があります。</p></details>
+  <h2>関連ツール</h2>
+  <ul class="rel"><li><a href="/sweep/">スピーカー周波数テスト</a></li><li><a href="/mic/">マイクテスト</a></li></ul>
+</section>
+<footer class="foot">
+  <a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+</footer>
+
+<script>
+const STEPS = [8000, 10000, 12000, 13000, 14000, 15000, 16000, 16500, 17000, 17500, 18000, 18500, 19000, 19500, 20000, 20500, 21000, 21500];
+const EAR = { both: [1, 1], L: [1, 0], R: [0, 1] };
+const $ = id => document.getElementById(id);
+let ctx, osc, gL, gR, master, steps = STEPS, i = -1, heard = 0, ear = 'both', ran = false, ready = 0;
+
+// iPhone：マナーモードでも鳴らす（Safari 16.4以降）
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+
+function init() {
+  if (ctx) return;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  // 出せる上限：DACの通過帯域の端（約0.454×サンプルレート）。44.1kHz→20,000Hz、48kHz→21,500Hz
+  steps = STEPS.filter(f => f <= ctx.sampleRate * 0.454);
+  // 0.6秒鳴らして0.4秒休む、をくり返す。上がり下がりは0.08秒のなめらかな形（プツッという音を出さない）
+  const sr = ctx.sampleRate, r = 0.08 * sr, on = 0.6 * sr, e = new Float32Array(sr);
+  for (let k = 0; k < on; k++) e[k] = Math.sin(Math.PI / 2 * Math.min(1, k / r, (on - k) / r)) ** 2;
+  const env = ctx.createBufferSource(), buf = ctx.createBuffer(1, sr, sr);
+  buf.getChannelData(0).set(e); env.buffer = buf; env.loop = true;
+  const pulse = ctx.createGain(); pulse.gain.value = 0; env.connect(pulse.gain);
+  osc = ctx.createOscillator(); osc.connect(pulse);
+  gL = ctx.createGain(); gR = ctx.createGain(); master = ctx.createGain(); master.gain.value = 0;
+  const m = ctx.createChannelMerger(2);
+  pulse.connect(gL); pulse.connect(gR); gL.connect(m, 0, 0); gR.connect(m, 0, 1);
+  m.connect(master); master.connect(ctx.destination);
+  osc.start(); env.start();
+}
+// 高い音は耳にも機器にもきついので、いちばん上でも -15dBFS（振幅0.25）まで
+const level = () => ($('vol').value / 100) ** 2 * 0.25;
+
+// 一度音量を下げてから高さ・左右を変え、0.5秒かけて上げる。f=0 で止める
+function play(f) {
+  if (ctx.state !== 'running') ctx.resume();
+  const t = ctx.currentTime, g = master.gain, at = t + 0.06;
+  g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, at);
+  if (!f) return;
+  osc.frequency.setValueAtTime(f, at);
+  gL.gain.setValueAtTime(EAR[ear][0], at); gR.gain.setValueAtTime(EAR[ear][1], at);
+  g.linearRampToValueAtTime(level(), at + 0.5);
+}
+
+function show() {
+  const done = i < 0, f = done ? heard || steps[0] : steps[i];
+  $('hz').textContent = f.toLocaleString('en-US');
+  $('note').textContent = done && ran ? (heard ? 'まで聞こえた' : 'が聞こえなかった') : '';
+  const k = done ? steps.indexOf(heard) : i;
+  $('fill').style.width = (k < 0 ? 0 : (k + 1) / steps.length * 100) + '%';
+  $('start').hidden = !done; $('yes').hidden = $('no').hidden = done;
+  $('start').textContent = ran ? 'もう一度' : 'スタート';
+}
+
+// 次の高さへ。続けて押しても1段ずつしか進まないよう、鳴り始めて0.7秒は「聞こえる」を受けつけない
+function step(k) { i = k; ready = performance.now() + 700; play(steps[i]); show(); }
+function finish() { i = -1; ran = true; play(0); show(); $('start').focus(); }
+
+$('start').addEventListener('click', () => { init(); heard = 0; step(0); $('yes').focus(); });
+$('yes').addEventListener('click', () => { if (performance.now() < ready) return; heard = steps[i]; i + 1 < steps.length ? step(i + 1) : finish(); });
+$('no').addEventListener('click', finish);
+$('ear').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  ear = b.dataset.ear;
+  $('ear').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (i >= 0) play(steps[i]);
+});
+$('vol').addEventListener('input', () => {
+  if (i < 0) return;
+  const t = ctx.currentTime, g = master.gain;
+  g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.setTargetAtTime(level(), t, 0.05);
+});
+// 画面を離れたら止める
+document.addEventListener('visibilitychange', () => { if (document.hidden && i >= 0) finish(); });
+</script>
+</body>
+</html>

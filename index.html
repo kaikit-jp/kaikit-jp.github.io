@@ -6,9 +6,9 @@
 <title>KAIKIT | ブラウザで使える小さなツール</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="ブラウザで使える小さなツールと、その使い方の記事を置いています。今はスピーカーEQがあります。">
+<meta name="description" content="ブラウザで使える小さなツールと、その使い方の記事を置いています。スピーカーEQ、周波数テスト、ビビり音チェック、Bluetooth遅延テスト、モスキート音テスト、マイクテストなど。">
 <meta property="og:title" content="KAIKIT">
-<meta property="og:description" content="ブラウザで使える小さなツールと、その使い方の記事を置いています。今はスピーカーEQがあります。">
+<meta property="og:description" content="ブラウザで使える小さなツールと、その使い方の記事を置いています。スピーカーEQ、周波数テスト、ビビり音チェック、Bluetooth遅延テスト、モスキート音テスト、マイクテストなど。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit-jp.github.io/">
 <meta property="og:url" content="https://kaikit-jp.github.io/">
@@ -67,7 +67,9 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
 .hx{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 
 /* ツール */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:40px 32px}
+.sec h3{margin:0 0 20px;font-size:17px}
+.grid+h3{margin-top:clamp(44px,6vw,64px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:36px 28px}
 .card{display:flex;flex-direction:column;gap:14px}
 .shot{position:relative;aspect-ratio:16/10;border-radius:14px;background:var(--fill);border:1px solid var(--line);transition:transform .25s,box-shadow .25s,border-color .25s}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;border-radius:13px}
@@ -76,11 +78,25 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
 .go svg{position:relative;width:18px;height:18px;stroke:var(--on-accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .card:hover .shot{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--accent);border-color:var(--fg)}
 .card:hover .go svg{transform:translateX(3px)}
-.meta{display:flex;align-items:baseline;gap:12px;padding-right:72px}
-.meta b{font-size:20px;transition:color .2s}
+.meta{display:flex;align-items:baseline;gap:12px;padding-right:64px}
+.meta b{font-size:18px;line-height:1.4;transition:color .2s}
 .meta span{font:600 12px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--sub);letter-spacing:.08em;order:-1}
 .card p{margin:-8px 0 0;color:var(--sub);font-size:14px}
 .card:hover b,.list a:hover b{color:var(--ink)}
+/* スマホ：画像を小さくした横長の行 */
+@media (max-width:600px){
+  .grid{gap:22px}
+  .card{display:grid;grid-template-columns:128px 1fr;align-content:center;gap:2px 18px}
+  .shot{grid-row:1/3;border-radius:10px}
+  .shot img{border-radius:9px}
+  .go{right:-9px;bottom:-9px;width:30px;height:34px}
+  .go::before{inset:2px}
+  .go svg{width:13px;height:13px;stroke-width:3}
+  .card:hover .shot{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--accent)}
+  .meta{flex-direction:column;align-items:flex-start;gap:6px;padding-right:0;align-self:end}
+  .meta b{font-size:16px}
+  .card p{margin:0;font-size:13px;align-self:start}
+}
 
 /* 記事 */
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -134,6 +150,7 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
   <section class="sec" id="tools">
     <div class="wrap">
       <h2>ツール</h2>
+      <h3>スピーカー・イヤホン</h3>
       <div class="grid">
         <a class="card" href="/eq/">
           <div class="shot"><img src="/img/eq.jpg" alt="スピーカーEQの画面" width="960" height="600"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
@@ -144,6 +161,34 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
           <div class="shot"><img src="/img/check.jpg" alt="スピーカーチェックの画面" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
           <div class="meta"><b>スピーカーチェック</b><span>02</span></div>
           <p>左右と逆相を確かめる</p>
+        </a>
+        <a class="card" href="/sweep/">
+          <div class="shot"><img src="/img/sweep.jpg" alt="スピーカー周波数テストの画面" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="meta"><b>スピーカー周波数テスト</b><span>03</span></div>
+          <p>低音と高音の限界を聴く</p>
+        </a>
+        <a class="card" href="/rattle/">
+          <div class="shot"><img src="/img/rattle.jpg" alt="ビビり音チェックの画面" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="meta"><b>ビビり音チェック</b><span>04</span></div>
+          <p>ビビる周波数を探す</p>
+        </a>
+        <a class="card" href="/latency/">
+          <div class="shot"><img src="/img/latency.jpg" alt="Bluetooth遅延テストの画面" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="meta"><b>Bluetooth遅延テスト</b><span>05</span></div>
+          <p>音の遅れを測る</p>
+        </a>
+      </div>
+      <h3>耳・マイク</h3>
+      <div class="grid">
+        <a class="card" href="/mosquito/">
+          <div class="shot"><img src="/img/mosquito.jpg" alt="モスキート音テストの画面" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="meta"><b>モスキート音テスト</b><span>06</span></div>
+          <p>何Hzまで聞こえるか試す</p>
+        </a>
+        <a class="card" href="/mic/">
+          <div class="shot"><img src="/img/mic.jpg" alt="マイクテストの画面" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="meta"><b>マイクテスト</b><span>07</span></div>
+          <p>マイクの音量を確かめる</p>
         </a>
       </div>
     </div>

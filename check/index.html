@@ -73,6 +73,17 @@ h2{font-size:13px;color:var(--sub);font-weight:500;margin:0}
   .foot{max-width:1000px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.info{max-width:680px;margin:48px auto 0;padding:32px max(16px,env(safe-area-inset-left,0px)) 8px;border-top:1px solid var(--line);font-size:15px;line-height:1.85}
+.info h2{font-size:17px;margin:32px 0 10px}
+.info h2:first-child{margin-top:0}
+.info p,.info ol,.info ul{margin:0 0 12px}
+.info ol,.info ul{padding-left:1.4em}
+.info a{color:var(--ink)}
+.info details{border-bottom:1px solid var(--line)}
+.info summary{padding:12px 0;cursor:pointer;font-weight:600}
+.info details p{color:var(--sub)}
+.info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
 </style>
 </head>
 <body>
@@ -105,6 +116,23 @@ h2{font-size:13px;color:var(--sub);font-weight:500;margin:0}
     </section>
   </div>
 </div>
+<section class="info">
+  <h2>使い方</h2>
+  <ol>
+    <li>音量を小さめにして、「左」を押します。左のスピーカーだけから鳴るか確かめます。同じボタンをもう一度押すと止まります。</li>
+    <li>「右」と「両方」も同じように確かめます。</li>
+    <li>「正相」と「逆相」を交互に押して、聞こえ方を比べます。違いが分かりにくいときは「低音」に切り替えます。</li>
+  </ol>
+  <h2>結果の見方</h2>
+  <p>左右は、押したボタンと同じ側から鳴れば合っています。逆相の方が低音が太く聞こえるときは、どちらか1台のスピーカーで、＋と−が逆につながっている可能性があります。スピーカーの裏の端子とケーブルの印（色や線）を見て、左右でそろえてください。</p>
+  <h2>よくある質問</h2>
+  <details><summary>左右が逆だった。どこを見る？</summary><p>まず、左右のスピーカーの置き場所が入れ替わっていないかを見ます。次に、アンプやPCの「L」「R」の端子に、ケーブルが逆に差さっていないかを確かめます。</p></details>
+  <details><summary>「低音」は何のため？</summary><p>200Hz以下の低い音だけを鳴らします。逆相の違いは低い音に出やすいので、ノイズで分かりにくいときに使います。</p></details>
+  <details><summary>ヘッドホンでも使える？</summary><p>左右の確かめに使えます。ヘッドホンでは、正しくつながっていても逆相の音は頭の中でぼやけたように聞こえます。正相の方が自然に聞こえれば問題ありません。</p></details>
+  <details><summary>Bluetoothのスピーカーでも使える？</summary><p>使えます。ただ、1台で鳴らすスピーカーには、左右の音をまとめて鳴らすものもあります。その場合は、左でも右でも同じように聞こえます。</p></details>
+  <h2>関連ツール</h2>
+  <ul class="rel"><li><a href="/sweep/">スピーカー周波数テスト</a></li><li><a href="/eq/">スピーカーEQ</a></li></ul>
+</section>
 <footer class="foot">
   <a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
   <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>

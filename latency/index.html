@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bluetooth遅延テスト｜イヤホンの音の遅れをタップで測る | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="音に合わせて画面をタップして、Bluetoothイヤホンやスピーカーの音の遅れをミリ秒の目安で測れます。有線や本体スピーカーと比べると差が分かります。ブラウザだけで動きます。">
+<meta property="og:title" content="Bluetooth遅延テスト">
+<meta property="og:description" content="音に合わせて画面をタップして、Bluetoothイヤホンやスピーカーの音の遅れをミリ秒の目安で測れます。有線や本体スピーカーと比べると差が分かります。ブラウザだけで動きます。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://kaikit-jp.github.io/latency/">
+<meta property="og:url" content="https://kaikit-jp.github.io/latency/">
+<meta property="og:image" content="https://kaikit-jp.github.io/img/latency.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#181817; --fg:#fbf9f5; --sub:#a3a39e; --line:#2f2f2c; --fill:#222220; --accent:#aaf80e; --ink:#aaf80e; --on-accent:#161615; --ring:transparent; color-scheme:dark}}
+html,body{background:var(--bg);color:var(--fg)}
+body{border-top:4px solid var(--accent)}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.app,.main{display:flex;flex-direction:column;gap:20px}
+.app{max-width:460px;margin:0 auto;padding-block:12px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:15px;margin:0;font-weight:700}
+.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em}
+.top a img{display:block;width:24px;height:24px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* 音量 */
+.bar{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.vol{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
+input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
+
+/* 結果 */
+.meter{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.num{margin:0;display:flex;align-items:baseline;gap:8px;font-size:18px;color:var(--sub)}
+.num b{font-size:64px;line-height:1.05;color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.num b.none{color:var(--line)}
+.note{margin:0;min-height:24px;font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}
+.dots{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin-top:6px}
+.dots i{height:8px;border-radius:99px;background:var(--fill);transition:background .15s}
+.dots i.on{background:var(--accent)}
+.log{list-style:none;margin:0;padding:0;counter-reset:n;font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}
+.log li{counter-increment:n;display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.log li::before{content:counter(n);min-width:1.2em}
+.log b{color:var(--fg);font-size:18px}
+.log .d{margin-left:auto;color:var(--ink);font-weight:600}
+
+/* タップ */
+.tap{height:220px;border-radius:22px;background:var(--fg);color:var(--bg);font-size:24px;font-weight:700;transition:background .15s,color .15s,transform .08s}
+.tap.on{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 0 0 2px var(--ring)}
+.tap:active{transform:scale(.98)}
+
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+
+@media (min-width:900px){
+  .app{max-width:1000px;padding-top:28px;gap:28px}
+  .top{padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .top h1{font-size:20px}
+  .main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;grid-template-areas:"bar bar" "meter tap" "log tap";column-gap:56px;row-gap:28px}
+  .bar{grid-area:bar}
+  .vol{max-width:360px;margin-left:auto}
+  .meter{grid-area:meter}
+  .log{grid-area:log}
+  .tap{grid-area:tap;height:300px}
+  .num b{font-size:88px}
+  .foot{max-width:1000px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.info{max-width:680px;margin:48px auto 0;padding:32px max(16px,env(safe-area-inset-left,0px)) 8px;border-top:1px solid var(--line);font-size:15px;line-height:1.85}
+.info h2{font-size:17px;margin:32px 0 10px}
+.info h2:first-child{margin-top:0}
+.info p,.info ol,.info ul{margin:0 0 12px}
+.info ol,.info ul{padding-left:1.4em}
+.info a{color:var(--ink)}
+.info details{border-bottom:1px solid var(--line)}
+.info summary{padding:12px 0;cursor:pointer;font-weight:600}
+.info details p{color:var(--sub)}
+.info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="top"><h1>Bluetooth遅延テスト</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <main class="main">
+    <div class="bar">
+      <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="40"></label>
+    </div>
+    <div class="meter" aria-live="polite">
+      <p class="num"><b id="ms" class="none">–</b>ms</p>
+      <p class="note" id="note"></p>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <button class="tap" id="tap">スタート</button>
+    <ol class="log" id="log"></ol>
+  </main>
+</div>
+<section class="info">
+  <h2>使い方</h2>
+  <ol>
+    <li>まず、有線のイヤホンか端末本体のスピーカーで測ります。音量は小さめにします。</li>
+    <li>「スタート」を押すと、一定の間隔で音が鳴ります。音に合わせて「タップ」を押し続けると、平均とばらつきが出ます。</li>
+    <li>次に、Bluetoothのイヤホンやスピーカーにつなぎ、同じように測ります。</li>
+    <li>2つの平均の差が、Bluetoothでの遅れの目安です。</li>
+  </ol>
+  <h2>結果の見方</h2>
+  <p>数字はミリ秒（1,000分の1秒）です。タップには、人ごとのくせや、画面が反応するまでの時間も入ります。そのため、1回の数字より、有線や本体スピーカーとの差を見る方が分かりやすくなります。</p>
+  <p>Bluetoothの音は、送る側で圧縮し、受ける側で戻すため、そのぶん遅れます。一般的なBluetoothのイヤホンで200ミリ秒ほど、という説明があります。機器や端末、つなぎ方で大きく変わるので、目安として見てください。</p>
+  <h2>よくある質問</h2>
+  <details><summary>数字が毎回少し違う</summary><p>タップの時間は毎回少しずれるので、ふつうのことです。回数を増やすと平均が落ち着きます。ばらつきが大きいときは、静かな所で、音だけに集中して測り直してください。</p></details>
+  <details><summary>有線と比べるのはなぜ？</summary><p>端末の音の処理やタップのくせなど、Bluetooth以外の遅れも数字に入るからです。同じ端末、同じ人で測った有線との差を見ると、Bluetoothのぶんだけが残ります。</p></details>
+  <details><summary>遅れを小さくするには？</summary><p>イヤホンに「ゲームモード」などの低遅延モードがあれば、オンにすると遅れが小さくなることがあります。端末とイヤホンの両方が対応する音の送り方（コーデック）によっても変わります。設定の場所は機器ごとに違うので、メーカーの案内を見てください。低遅延モードは、電池の減りが早くなることがあります。</p></details>
+  <details><summary>スマホとPCで数字が違う</summary><p>端末ごとに、音を出すまでの処理や、使える音の送り方が違います。同じイヤホンでも数字は変わるので、比べるときは同じ端末で、有線とBluetoothを測ってください。</p></details>
+  <h2>関連ツール</h2>
+  <ul class="rel"><li><a href="/check/">スピーカーチェック</a></li><li><a href="/mic/">マイクテスト</a></li></ul>
+</section>
+<footer class="foot">
+  <a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+</footer>
+
+<script>
+// 0.8秒ごとに鳴らす。最初の4拍は合わせるための拍で数えない。続く16拍のタップで測る
+const LEAD = 4, N = 16, GAP = 0.8, MIN = 8;
+const $ = id => document.getElementById(id);
+let ctx, master, t0, off, taps = [], run = false, endT, quiet = 0, results = [], short = false;
+$('dots').innerHTML = '<i></i>'.repeat(N);
+
+// iPhone：マナーモードでも鳴らす（Safari 16.4以降）
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+
+const level = () => ($('vol').value / 100) ** 2 * 0.5;
+
+// 音の時計（currentTime）と画面の時計（performance.now）の差。
+// currentTime は音を作るたびにまとめて進むので、進んだ直後に見た差がいちばん小さい → 最小をとる。
+// 出力の遅れ（Bluetoothの分も）は引かない：「音を作った時刻 → 聞いてタップした時刻」をそのまま測る
+function sync() { if (ctx.currentTime > 0) off = Math.min(off, performance.now() - ctx.currentTime * 1000); }
+function loop() { if (run) { sync(); requestAnimationFrame(loop); } }
+
+function beep(b) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.frequency.value = 1000; g.gain.value = 0;
+  g.gain.setValueAtTime(0, b); g.gain.linearRampToValueAtTime(1, b + 0.003); g.gain.exponentialRampToValueAtTime(0.001, b + 0.09);
+  o.connect(g).connect(master); o.start(b); o.stop(b + 0.1);
+}
+
+function start() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+  }
+  run = true; short = false; off = Infinity; taps = Array(N).fill(null);
+  ctx.resume().then(() => {
+    if (!run) return;
+    const t = ctx.currentTime, g = master.gain;
+    g.cancelScheduledValues(t); g.setValueAtTime(0, t); g.linearRampToValueAtTime(level(), t + 0.4);
+    t0 = t + 1;
+    for (let k = 0; k < LEAD + N; k++) beep(t0 + k * GAP);
+    loop();
+    endT = setTimeout(finish, ((LEAD + N - 0.25) * GAP + 1) * 1000);
+  });
+  show();
+}
+
+// タップの時刻（画面の時計）を音の時計に直し、いちばん近い拍との差をとる。
+// 拍の0.2秒前〜0.6秒後をその拍のタップとみなす（Bluetoothの遅れは数百msになることがあるので後ろを広く）
+function tap(ts) {
+  if (!run || t0 === undefined) return;
+  sync();
+  const now = performance.now();
+  if (!(ts > now - 1000 && ts <= now)) ts = now;
+  const t = (ts - off) / 1000 - t0, k = Math.floor(t / GAP + 0.25) - LEAD;
+  if (k < 0 || k >= N || taps[k] !== null) return;
+  taps[k] = (t - (k + LEAD) * GAP) * 1000;
+  $('dots').children[k].className = 'on';
+}
+
+// 外れたタップに引っぱられないよう、上下2割ずつを除いて平均とばらつき（標準偏差）を出す
+function stats(v) {
+  v = v.filter(x => x !== null).sort((a, b) => a - b);
+  if (v.length < MIN) return null;
+  const c = Math.floor(v.length / 5), m = v.slice(c, v.length - c);
+  const mean = m.reduce((s, x) => s + x, 0) / m.length;
+  const sd = Math.sqrt(m.reduce((s, x) => s + (x - mean) ** 2, 0) / m.length);
+  return { mean: Math.round(mean), sd: Math.round(sd) };
+}
+
+function finish(abort) {
+  clearTimeout(endT); run = false; t0 = undefined; quiet = performance.now() + 1000;
+  const t = ctx.currentTime, g = master.gain;
+  g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 0.06);
+  const r = abort === true ? null : stats(taps);
+  if (r) results.push(r); else short = abort !== true;
+  show();
+}
+
+function show() {
+  const r = results[results.length - 1];
+  const has = r && !run && !short;
+  $('ms').textContent = has ? r.mean : '–'; $('ms').classList.toggle('none', !has);
+  $('note').textContent = run ? '' : short ? 'タップが足りません' : r ? '±' + r.sd + ' ms' : '';
+  $('tap').textContent = run ? 'タップ' : results.length || short ? 'もう一度' : 'スタート';
+  $('tap').classList.toggle('on', run);
+  if (run) [...$('dots').children].forEach(d => d.className = '');
+  // 2回目からは一覧に。いちばん小さい回との差を添える（有線とBluetoothの差を見る）
+  const min = Math.min(...results.map(x => x.mean));
+  $('log').innerHTML = results.length < 2 ? '' : results.map(x =>
+    `<li><span><b>${x.mean}</b> ms</span><span>±${x.sd}</span><span class="d">${x.mean > min ? '+' + (x.mean - min) : ''}</span></li>`).join('');
+}
+
+const pad = $('tap');
+pad.addEventListener('pointerdown', e => { if (run) { e.preventDefault(); tap(e.timeStamp); } });
+pad.addEventListener('click', () => { if (!run && performance.now() > quiet) start(); });
+document.addEventListener('keydown', e => {
+  if (run && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (!e.repeat) tap(e.timeStamp); }
+});
+$('vol').addEventListener('input', () => {
+  if (!run) return;
+  const t = ctx.currentTime, g = master.gain;
+  g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.setTargetAtTime(level(), t, 0.05);
+});
+// 画面を離れたら止める（その回は数えない）
+document.addEventListener('visibilitychange', () => { if (document.hidden && run) finish(true); });
+</script>
+</body>
+</html>
