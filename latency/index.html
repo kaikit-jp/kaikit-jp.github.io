@@ -100,8 +100,6 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 
 <div class="app">
   <header class="top"><h1>Bluetooth遅延テスト</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
-  <p>Bluetoothだと、音がちょっと遅れる気がしませんか？音が聞こえたらタップして、有線や本体スピーカーと比べてみましょう。</p>
-  <p class="note">まず端末の音量を下げてください。</p>
   <main class="main">
     <div class="bar">
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="40"></label>
@@ -117,20 +115,13 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
   </main>
 </div>
 <section class="info">
-  <h2>有線とBluetoothを比べてみる</h2>
+  <h2>使い方</h2>
   <ol>
-    <li>有線のイヤホンか本体スピーカーで「測定を始める」を押します。</li>
-    <li>音が聞こえるたびに「タップ」を1回ずつ押せばOKです。測定は自動で終わります。</li>
-    <li>何につないで測ったかをメモしたら、Bluetoothにつなぎ替えます。「もう一度測る」で同じように試してみてください。</li>
-    <li>結果が並んだら、右端の「最小値との差」を見ながら比べましょう。</li>
+    <li>まず有線イヤホンかスマホ本体のスピーカーで「測定を始める」。音が鳴るたびに「タップ」を押します。終わると自動で止まります。</li>
+    <li>次にBluetoothにつないで「もう一度測る」。</li>
+    <li>有線とBluetoothの結果を見比べます。その差が、Bluetoothで増えた遅れの目安です。</li>
   </ol>
-  <h2>数字は何を表している？</h2>
-  <p>msはミリ秒で、数字にはタップの反応時間も含まれます。同じ端末・同じ人で有線とBluetoothを比べると、増えた遅れの目安になります。「ばらつき」が大きければ、もう一度測ってみてください。</p>
-  <h2>よくある質問</h2>
-  <details><summary>タップしたのに結果が出ないときは？</summary><p>数えられたタップが足りないと、結果が出ません。音が聞こえたら1回ずつ押して、測り直してみてください。</p></details>
-  <details><summary>毎回数字が違っても大丈夫？</summary><p>押すタイミングで数字も変わるので、何回か比べればOKです。音より先に押すと、小さい数字やマイナスになることもあります。</p></details>
-  <details><summary>動画やゲームで感じる遅れと同じ？</summary><p>アプリによっては映像とのズレを補正するので、普段使うアプリでも確かめてみてください。</p></details>
-  <details><summary>遅れを減らすには？</summary><p>イヤホンにゲームモードなどがあれば、切り替えて同じ条件で測ってみましょう。</p></details>
+  <p>数字には、自分がタップするまでの時間も入っています。1回の数字より、有線との差を見てください。</p>
   <h2>通話の準備もしたいときは</h2>
   <ul class="rel"><li><a href="/mic/">マイクが声を拾うか確かめる</a></li><li><a href="/check/">スピーカーの左右を確かめる</a></li></ul>
 </section>

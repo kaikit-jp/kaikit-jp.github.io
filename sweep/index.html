@@ -97,17 +97,12 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 .info details p{color:var(--sub)}
 .info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
-.intro{display:grid;gap:6px;margin:0 0 24px}.intro p{margin:0;line-height:1.7}.intro p+p{font-size:13px;color:var(--sub)}
 </style>
 </head>
 <body>
 
 <div class="app">
   <header class="top"><h1>スピーカー周波数テスト</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
-  <div class="intro">
-  <p>このスピーカー、低音や高音はどこまで聞こえる？ 音の高さを変えながら、聞こえる範囲を記録できます。</p>
-  <p>端末の音量を小さくして、聞こえなくても上げずに試してください。</p>
-  </div>
   <main class="main">
     <div class="bar">
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="30"></label>
@@ -131,18 +126,11 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 <section class="info" id="howto">
   <h2>使い方</h2>
   <ol>
-    <li>「再生」を押すと、低い音からゆっくり高くなります。</li>
-    <li>音が聞こえたら①、聞こえなくなったら②を押してください。最後まで聞こえたら②は押さなくてOKです。</li>
-    <li>途中で終わるなら「停止」を押します。最後まで進むと自動で止まります。</li>
-    <li>やり直すときは、もう一度「再生」を押してください。前の記録を消して最初から始まります。</li>
+    <li>音量を小さめにして「再生」を押します。20秒くらいかけて、低い音から高い音に上がっていきます。</li>
+    <li>聞こえ始めたら①、聞こえなくなったら②を押します。</li>
+    <li>ボタンに残った数字が、今の機器と音量で聞こえた範囲の目安です。もう一度「再生」を押すとやり直せます。</li>
   </ol>
-  <h2>記録した数値はどう見る？</h2>
-  <p>①と②の数字は、ボタンを押したときの周波数（音の高さ）です。聞こえる範囲の目安として見てください。「—」は未記録です。</p>
-  <h2>よくある質問</h2>
-  <details><summary>途中で音が途切れたら、故障ですか？</summary><p>それだけでは判断できません。出力先や接続、音量の設定を確認して、普段の曲でも確かめてみてください。</p></details>
-  <details><summary>最初の低い音が聞こえないのですが？</summary><p>小さなスピーカーでは、低い音が出にくいことがあります。そのまま待って、音が聞こえたところで①を押してください。</p></details>
-  <details><summary>高い音が聞こえないのは、機器と耳のどちらのせいですか？</summary><p>このテストだけでは機器と耳の切り分けや、病院の聴力検査の代わりはできません。</p></details>
-  <details><summary>イヤホンやヘッドホンでも試せますか？</summary><p>はい、使えます。機器を替えて、聞こえ方を比べてみてください。</p></details>
+  <p>聞こえなくても、音量は上げないでください。高い音は大きくしても聞こえないことが多いです。</p>
   <h2>ほかに気になる音があれば</h2>
   <ul class="rel"><li><a href="/rattle/">物がビリビリ鳴ったら：ビビり音チェック</a></li><li><a href="/check/">左右が気になったら：スピーカーチェック</a></li><li><a href="/eq/">音の好みを調整する：スピーカーEQ</a></li></ul>
 </section>

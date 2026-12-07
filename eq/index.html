@@ -35,7 +35,6 @@ body{border-top:4px solid var(--accent)}
 body{margin:0}
 body{font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 .app,.main{display:flex;flex-direction:column;gap:20px}
-.intro{display:grid;gap:6px}.intro p{margin:0;line-height:1.7}.intro .vol{font-size:13px;color:var(--sub)}
 .app{max-width:460px;margin:0 auto;padding-block:12px 40px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .top{display:flex;align-items:center;justify-content:space-between}
@@ -145,8 +144,6 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;
 <div class="app">
   <header class="top"><h1>スピーカーEQ</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
   <div class="main">
-  <div class="intro"><p>EQ（イコライザー）って、どこを下げたらいいかわかんないですよね！ AとBを聴き比べて選ぶだけで、好みの設定を作れます。</p>
-  <p class="vol">再生前に端末の音量を下げてください。聴き比べの途中はそのままでOKです。</p></div>
   <div class="player">
     <button class="playbtn" id="play" aria-label="再生"><svg id="icon" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
     <button class="track" id="track"><b id="trackName">テスト曲</b><span id="trackSub">ポップ ›</span></button>
@@ -207,22 +204,12 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;
 <section class="info" id="howto">
   <h2>使い方</h2>
   <ol>
-    <li>AとBを聴き比べ、好きな方を鳴らして「Aを選ぶ」か「Bを選ぶ」を押します。</li>
-    <li>順に聴き比べていきましょう。迷ったら「差が分からないので次へ」でOKです。</li>
-    <li>「結果」で設定を確認し、使うアプリに合わせてコピーします。微調整は「手動」でどうぞ。</li>
+    <li>音量を小さめにしてから、AとBを交互に押して聴き比べます。</li>
+    <li>好きな方を鳴らしたまま「Aを選ぶ」か「Bを選ぶ」。差が分からなければ「差が分からないので次へ」でOKです。</li>
+    <li>5つの音域で聴き比べが終わったら「結果」へ。SpotifyやEqualizer APO用にコピーできます。</li>
   </ol>
-  <p>詳しくは<a href="/guide/eq-settings/">イコライザー（EQ）の決め方</a>をどうぞ。</p>
-  <details><summary>曲を替える・手元の音源や別タブの音を使うには</summary>
-    <p>曲名を押すと曲が替わり、「音源を選ぶ」で手元の曲、対応PCの「タブの音」で共有したタブの音を使えます。</p>
-  </details>
-  <h2>結果をいつものアプリで使うには</h2>
-  <p>周波数（音の高さ）ごとの調整量がdB（音の大きさの単位）で出ます。＋は上げる、−は下げる設定です。</p>
-  <p>プリアンプは音割れを抑えるための全体の音量調整なので、マイナスでもそのままでOKです。</p>
-  <h2>よくある質問</h2>
-  <details><summary>AとBの差が分からないときは？</summary><p>「差が分からないので次へ」でOKです。</p></details>
-  <details><summary>ヘッドホンでも試せますか？</summary><p>使えます。スピーカー用とは別に設定を作ってみてください。</p></details>
-  <details><summary>曲によって好みの設定が変わるときは？</summary><p>いつも聴く曲で決めてみてください。</p></details>
-  <details><summary>Spotifyの音もすぐに変わりますか？</summary><p>コピーしただけでは変わりません。Spotifyには数値を貼る欄がないので、数値を見ながら点を手で動かします。やり方は<a href="/guide/spotify-eq/">Spotifyのイコライザー設定</a>に書きました。</p></details>
+  <p>テスト曲は曲名を押すと変わります。「音源を選ぶ」で手元の曲も使えます（ファイルはどこにも送りません）。音が変わるのはこのページで鳴らしている音だけなので、いつものアプリで使うときは結果を移してください。</p>
+  <p>くわしいやり方は<a href="/guide/eq-settings/">イコライザー（EQ）の決め方</a>に書きました。</p>
   <h2>ほかの音も確かめたいときに</h2>
   <ul class="rel"><li><a href="/check/">左右が気になったら：スピーカーチェック</a></li><li><a href="/sweep/">低音から高音まで試す：スピーカー周波数テスト</a></li></ul>
 </section>
@@ -499,7 +486,7 @@ function drawAll() {
 document.querySelector('.out').addEventListener('click', async e => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
   const t = out[b.dataset.copy]; $('out').dataset.kind = b.dataset.copy; $('out').value = t;
-  try { await navigator.clipboard.writeText(t); toast('数値をコピーしました。使い方は数値欄の下へ'); }
+  try { await navigator.clipboard.writeText(t); toast('コピーしました。移し方は下の記事リンクからどうぞ'); }
   catch (err) { $('out').focus(); $('out').select(); toast('コピーできませんでした。数値欄を選んでコピーしてください'); }
 });
 let toastTimer;

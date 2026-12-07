@@ -94,17 +94,12 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 .info details p{color:var(--sub)}
 .info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
-.intro{display:grid;gap:6px;margin:0 0 24px}.intro p{margin:0;line-height:1.7}.intro p+p{font-size:13px;color:var(--sub)}
 </style>
 </head>
 <body>
 
 <div class="app">
   <header class="top"><h1>ビビり音チェック</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
-  <div class="intro">
-  <p>低音でどこかがビリビリするけど、場所がわかんないですよね。周波数（音の高さ）を変えながら探してみましょう！</p>
-  <p>端末の音量を下げ、聞こえなくても上げすぎずに短い時間で試してください。</p>
-  </div>
   <main class="main">
     <div class="bar">
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="30"></label>
@@ -128,20 +123,13 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
   </main>
 </div>
 <section class="info">
-  <h2>ビリビリ鳴るところを探すには</h2>
+  <h2>使い方</h2>
   <ol>
-    <li>調べたいスピーカーにつないで、「ゆっくり上げる」を押します。</li>
-    <li>ビビり音がしたら「この周波数で固定」を押します。「−1」「+1」で少しずつ合わせてもOKです。</li>
-    <li>家具や内装など、鳴っていそうなところを軽く押さえてみてください。音が変わったところが、発生源の候補です。</li>
-    <li>「周波数を記録」で残した数字を押すと、その音をまた鳴らせます。終わったら「音を止める」を押してください。</li>
+    <li>調べたいスピーカーにつないで、音量を小さめにして「ゆっくり上げる」を押します。20 Hzから200 Hzまで、1分ちょっとかけて上がっていきます。</li>
+    <li>ビリビリ鳴ったら「この周波数で固定」。「−1」「+1」で細かく合わせられます。</li>
+    <li>鳴っていそうな所を手で軽く押さえて、音が止まればそこが怪しいです。「周波数を記録」で数字を残せて、残した数字を押すとその音をまた鳴らせます。終わったら「音を止める」。</li>
   </ol>
-  <h2>記録した数字はどう使う？</h2>
-  <p>気になる数字を記録して、鳴り方を比べてみてください。物の置き方や取り付けも確認してみましょう。記録はページを閉じたり再読み込みしたりすると消えるので、残したい数字はメモしておくと安心です。</p>
-  <h2>よくある質問</h2>
-  <details><summary>車でも部屋でも使えますか？</summary><p>車では停車中に、スマホをBluetoothかケーブルでカーオーディオにつなげばOKです。部屋では棚や窓、スピーカーを置いた台などを調べられます。</p></details>
-  <details><summary>スピーカー自体が鳴っているか分かりますか？</summary><p>このテストだけでは断定できません。振動板には触れず、まわりの物やスピーカーの置き場所を変えて、ビビり音を比べてみてください。</p></details>
-  <details><summary>スマホ本体のスピーカーでも試せますか？</summary><p>このテストの低音は、本体スピーカーでは十分に出ないことがあります。調べたいスピーカーにつないで試してください。</p></details>
-  <details><summary>200 Hzになっても音が続くのはなぜですか？</summary><p>自動で上がるのが終わっても、場所を探せるように音は続きます。音を消すときは「音を止める」を押してください。</p></details>
+  <p>車で試すときは、停車中にどうぞ。</p>
   <h2>ほかの音も試したいときは</h2>
   <ul class="rel"><li><a href="/sweep/">低音から高音まで試す</a></li><li><a href="/eq/">スピーカーEQで音を調整する</a></li></ul>
 </section>

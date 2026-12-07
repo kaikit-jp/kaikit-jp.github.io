@@ -6,9 +6,9 @@
 <title>Equalizer APOの使い方｜インストール・設定・元に戻す手順 | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="Windowsの音をEqualizer APOで調整したい人へ。インストールから出力先の選択、config.txtへの設定の貼り付け、バックアップと元に戻す方法まで順に案内します。">
+<meta name="description" content="Windowsの音を全部まとめて調整したいならEqualizer APO。インストールから、設定の入れ方、元に戻し方、効かないときの確認までをまとめました。">
 <meta property="og:title" content="Equalizer APOの使い方">
-<meta property="og:description" content="Windowsの音をEqualizer APOで調整したい人へ。インストールから出力先の選択、config.txtへの設定の貼り付け、バックアップと元に戻す方法まで順に案内します。">
+<meta property="og:description" content="Windowsの音を全部まとめて調整したいならEqualizer APO。インストールから、設定の入れ方、元に戻し方、効かないときの確認までをまとめました。">
 <meta property="og:type" content="article">
 <link rel="canonical" href="https://kaikit-jp.github.io/guide/equalizer-apo/">
 <meta property="og:url" content="https://kaikit-jp.github.io/guide/equalizer-apo/">
@@ -76,50 +76,42 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
 <article class="post">
   <h1>Equalizer APOの使い方</h1>
   <p class="by"><time datetime="2026-12-06">公開日 2026年12月6日</time>　KAIKIT</p>
-  <p class="lead">Windowsの音をまとめて調整したいなら、Equalizer APOが使えます。KAIKITで決めた設定も、コピーして貼ればOKです。</p>
-  <p>Equalizer APOはWindows専用の無料のEQ（イコライザー）です。初めてならインストールから、すでに使っているなら<a href="#apply">設定を反映する手順</a>から読んでください。</p>
+  <p class="lead">Windowsのパソコンで、いつものスピーカーやヘッドホンの音をまとめて調整したいならEqualizer APOです。無料で使えます。設定がテキストファイルなので最初はちょっと戸惑いますが、順番にやれば大丈夫です。</p>
+  <p>もう入れてある人は、<a href="#apply">設定を入れる</a>から読んでください。</p>
 
-  <h2>初めてなら、まずインストールする</h2>
+  <h2>インストール</h2>
   <ol class="steps">
-    <li><a href="https://sourceforge.net/projects/equalizerapo/" target="_blank" rel="noopener">公式の配布ページ</a>で、自分のPCに合うインストーラーを選びます。</li>
-    <li>インストーラーを開いて進めます。この記事では、インストール先を <code>C:\Program Files\EqualizerAPO</code> として説明します。</li>
-    <li>音を出す機器を選ぶ画面が出たら、次の章に沿って選びます。</li>
-    <li>出力先に設定を反映させるため、指示が出たらWindowsを再起動してください。</li>
+    <li><a href="https://sourceforge.net/projects/equalizerapo/" target="_blank" rel="noopener">公式の配布ページ</a>から、インストーラーをダウンロード</li>
+    <li>開いて進める。インストール先はそのままでOKです（この記事は <code>C:\Program Files\EqualizerAPO</code> の前提で書いています）</li>
+    <li>途中で「Device Selector」が開くので、音を出したい機器（スピーカーやヘッドホン）を選ぶ</li>
+    <li>再起動してと言われたら、再起動</li>
   </ol>
+  <p>あとで出力先を変えたときは、Device Selectorで選び直せます。古いバージョンだと「Configurator」という名前です。</p>
 
-  <h2>音を出す機器を選ぶ</h2>
-  <p>「Device Selector」（古い版では「Configurator」）で、普段使うスピーカーやヘッドホンを選びます。迷ったらWindowsのサウンド設定で出力先を見てみてください。</p>
-  <p>出力先を変えたら、Device Selectorで選び直せます。</p>
-
-  <h2 id="apply">KAIKITの設定を反映する</h2>
-  <p>設定を書き換える前に、音量を小さめにしてください。</p>
-  <p>標準の設定ファイルは <code>C:\Program Files\EqualizerAPO\config\config.txt</code> です。インストール先を変えた人は、その場所のconfigフォルダを開いてください。</p>
+  <h2 id="apply">設定を入れる</h2>
+  <p>まだ設定を決めていない人は、先に<a href="/eq/">スピーカーEQ</a>で作っておいてください。あと、保存すると音が変わるので、音量は小さめに。</p>
   <ol class="steps">
-    <li>config.txtを別の場所にコピーして、バックアップを残します。</li>
-    <li>スピーカーEQの「結果」で「Equalizer APO」を押し、設定をコピーします。</li>
-    <li>「メモ帳」を右クリックし、「管理者として実行」で開きます。</li>
-    <li>メモ帳の「ファイル」→「開く」でconfig.txtを開きます。表示されなければ、ファイルの種類を「すべてのファイル」にしてください。</li>
+    <li><code>C:\Program Files\EqualizerAPO\config\config.txt</code> を、念のため別の場所にコピーしておく（バックアップ）</li>
+    <li>スピーカーEQの「結果」で「Equalizer APO用をコピー」を押す</li>
+    <li>メモ帳を右クリックして「管理者として実行」で開く（普通に開くと保存できないことがあります）</li>
+    <li>「ファイル」→「開く」でconfig.txtを開く。見つからなければ、ファイルの種類を「すべてのファイル」に</li>
+    <li>最初から入っている「Preamp:」と「Include: example.txt」の行の頭に「#」を付ける（#が付いた行は無視されます）</li>
+    <li>その下に、コピーした2行を貼って上書き保存</li>
   </ol>
-  <p><b>入れたばかりなら：</b>初期設定の「Preamp:」と「Include: example.txt」の先頭に「#」を付けて止めます。ほかの設定行がある人は、次の説明も読んでください。</p>
-  <p><b>すでに使っているなら：</b>既存の設定をまとめて止めず、置き換える行を確かめましょう。「Device:」「Channel:」「Include:」などは、設定が効く範囲を変えます。</p>
-  <p>設定行の意味は<a href="https://sourceforge.net/p/equalizerapo/wiki/Configuration%20reference/" target="_blank" rel="noopener">公式リファレンス</a>で確認できます。</p>
-  <p>初期設定の2行を止めたら、その下にコピーした2行を貼って上書き保存します。</p>
-  <p>「Preamp:」は全体の音量を下げ、音割れを起こしにくくする設定です。</p>
-  <p>保存後はconfig.txtを開き直し、貼った2行が残っていればOKです。名前が「config.txt.txt」になっていないかも見ておきましょう。</p>
-  <a class="cta" href="/eq/">スピーカーEQで設定を決める</a>
+  <p>この手順は、入れたばかりの人向けです。もう自分で設定を書いている人は、前のEQと重ならないように気をつけてください。</p>
+  <p>貼った「Preamp:」がマイナスなのは、音割れしないように全体を少し下げているからです。</p>
 
-  <h2>元に戻す</h2>
-  <p><b>追加した設定だけ止めるなら：</b>貼った「Preamp:」「GraphicEQ:」の先頭に「#」を付けて保存します。止めていた元の設定は、自動では戻りません。</p>
-  <p><b>編集前に戻すなら：</b>バックアップの内容をconfig.txtに書き戻して保存すればOKです。</p>
-  <p><b>その機器で使うのをやめるなら：</b>Device Selectorで機器の選択を外します。再起動の指示が出たら、その案内に従ってください。</p>
+  <h2>元に戻したいとき</h2>
+  <p><b>ちょっと止めたいだけ</b><br>貼った2行の頭に#を付けて保存すればOKです。</p>
+  <p><b>完全に元通りにしたい</b><br>バックアップしたconfig.txtで上書きしてください。</p>
+  <p><b>その機器ではもう使わない</b><br>Device Selectorで選択を外します。</p>
 
-  <h2>効かないときは、この順で確認</h2>
-  <p><b>出力先は合っていますか？</b>いま鳴っている機器がDevice Selectorで選ばれているか確認しましょう。</p>
-  <p><b>保存できていますか？</b>config.txtに貼った2行がなければ、管理者として開いたメモ帳で保存し直してください。</p>
-  <p><b>別のEQと重なっていませんか？</b>Spotifyや機器の専用アプリは、いったんオフにして比べてみましょう。</p>
-  <p><b>それでも効かないときは？</b>Device Selectorに動作を試す画面があれば、その案内を見てみてください。</p>
-  <p class="more"><a href="/guide/eq-settings/">聴き比べでEQを決める手順を見る</a></p>
-  <p class="more"><a href="/guide/spotify-eq/">Spotifyのイコライザー設定を見る</a></p>
+  <h2>効かないとき</h2>
+  <p><b>いま音が出ている機器を選んでる？</b><br>Device Selectorで、実際に鳴っている機器が選ばれているか見てみてください。</p>
+  <p><b>ちゃんと保存できてる？</b><br>config.txtを開き直して、2行が残っているか確認。保存できていないことが多いです。ファイル名が「config.txt.txt」になっていないかも見てください。</p>
+  <p><b>ほかのEQと重なってない？</b><br>Spotifyやイヤホンのアプリでも EQ を使っていると分かりにくいので、一度オフにして比べてみてください。</p>
+  <p class="more"><a href="/guide/eq-settings/">イコライザー（EQ）の決め方</a></p>
+  <p class="more"><a href="/guide/spotify-eq/">Spotifyのイコライザー設定</a></p>
 </article>
 </main>
 

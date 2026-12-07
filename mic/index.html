@@ -101,16 +101,12 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--fill);border
 .info details p{color:var(--sub)}
 .info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
-.intro{display:grid;gap:6px;margin:0 0 24px}.intro p{margin:0;line-height:1.7}.intro p+p{font-size:13px;color:var(--sub)}
 </style>
 </head>
 <body>
 
 <main class="app">
   <header class="top"><h1>マイクテスト</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
-  <div class="intro">
-  <p>通話の前に、ちゃんと声が入ってるか気になりますよね。マイクの反応を見て、5秒録音した声も聴き返せます。</p>
-  </div>
   <div class="main">
     <div class="bar" id="bar" hidden><label for="dev">使用するマイク</label><select id="dev" aria-label="使用するマイク"></select></div>
     <section>
@@ -128,7 +124,6 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--fill);border
     </section>
     <section>
       <h2>5秒録音して聴き返す</h2>
-      <p>端末の音量を下げてから試してください。</p>
       <div class="pads">
         <button id="rec" aria-pressed="false">録音</button>
         <button id="play" aria-pressed="false" disabled>聴き返す</button>
@@ -137,21 +132,14 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--fill);border
   </div>
 </main>
 <section class="info">
-  <h2>いつもの声で話してみてください</h2>
+  <h2>使い方</h2>
   <ol>
-    <li>「マイクをオンにする」を押し、ブラウザにマイクの使用を許可します。</li>
-    <li>普段の通話と同じ距離で話します。メーターが動けば、このページに音が入っています。</li>
-    <li>マイクが複数あるときは「使用するマイク」で選べます。</li>
-    <li>「録音」を押すと5秒録音して、自動で再生されます。もう一度聴くなら「聴き返す」でOKです。</li>
+    <li>「マイクをオンにする」を押して、ブラウザに聞かれたら許可します。</li>
+    <li>いつもの声で話して、メーターが動けばマイクに声が入っています。</li>
+    <li>「録音」を押すと5秒録音して、そのあと自動で再生されます。もう一度聴くなら「聴き返す」。</li>
   </ol>
-  <h2>メーターはどう見ればいい？</h2>
-  <p>メーターは、このページに入っている音の大きさの目安です。声が小さければマイクに近づく、大きすぎたら離れるなどして、録音した声を比べてみてください。通話アプリでも同じマイクを選んで試してみましょう。</p>
-  <h2>よくある質問</h2>
-  <details><summary>録音した声はいつ消える？</summary><p>次の録音で置き換わり、ページを閉じるか再読み込みすると消えます。</p></details>
-  <details><summary>マイクを止めるには？</summary><p>別の画面に切り替えるか、このページを閉じれば、マイクの入力と再生が止まります。</p></details>
-  <details><summary>マイクが反応しない・選べないときは？</summary><p>ブラウザと端末のマイク許可、ミュート、選んでいるマイクを確認してみてください。選べるマイクが1つだけなら、選択欄は出ません。</p></details>
-  <details><summary>ここでは声が入るのに、通話相手に届かないときは？</summary><p>通話アプリの音声設定でマイクを選び直し、ミュートやマイクの許可も確認してみましょう。</p></details>
-  <h2>相手の声も確かめたいときは</h2>
+  <p>マイクが2つ以上あるときは「使用するマイク」で選べます。録音はサーバーに送らず、ページを閉じると消えます。終わったらページを閉じれば、マイクもオフになります。</p>
+  <h2>音の出方も確かめたいときは</h2>
   <ul class="rel"><li><a href="/check/">スピーカーの左右を確かめる</a></li><li><a href="/latency/">Bluetoothの音の遅れを比べる</a></li></ul>
 </section>
 <footer class="foot">
