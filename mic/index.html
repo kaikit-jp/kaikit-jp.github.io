@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>マイクテスト｜マイクの音量と入力をブラウザで確かめる | KAIKIT</title>
+<title>マイクテスト｜声を拾うか確かめて5秒録音で聴き返す | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="話すだけで、マイクが音を拾っているか、音量が小さすぎたり大きすぎたりしないかを確かめられます。音は端末の中だけで処理し、送ったり保存したりしません。">
+<meta name="description" content="通話の前に、マイクが声を拾っているか確かめませんか？マイクテストで入力レベルを見たり、5秒録音して聴き返したりできます。録音はサーバーに送りません。">
 <meta property="og:title" content="マイクテスト">
-<meta property="og:description" content="話すだけで、マイクが音を拾っているか、音量が小さすぎたり大きすぎたりしないかを確かめられます。音は端末の中だけで処理し、送ったり保存したりしません。">
+<meta property="og:description" content="通話の前に、マイクが声を拾っているか確かめませんか？マイクテストで入力レベルを見たり、5秒録音して聴き返したりできます。録音はサーバーに送りません。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit-jp.github.io/mic/">
 <meta property="og:url" content="https://kaikit-jp.github.io/mic/">
@@ -101,56 +101,62 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--fill);border
 .info details p{color:var(--sub)}
 .info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
+.intro{display:grid;gap:6px;margin:0 0 24px}.intro p{margin:0;line-height:1.7}.intro p+p{font-size:13px;color:var(--sub)}
 </style>
 </head>
 <body>
 
 <main class="app">
   <header class="top"><h1>マイクテスト</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <div class="intro">
+  <p>通話の前に、ちゃんと声が入ってるか気になりますよね。マイクの反応を見て、5秒録音した声も聴き返せます。</p>
+  </div>
   <div class="main">
-    <div class="bar" id="bar" hidden><select id="dev" aria-label="マイク"></select></div>
+    <div class="bar" id="bar" hidden><label for="dev">使用するマイク</label><select id="dev" aria-label="使用するマイク"></select></div>
     <section>
-      <h2>入力レベル</h2>
+      <h2>声が入っているか確かめる</h2>
+      <p>録音はサーバーに送りません。</p>
       <div class="meter off" id="meter">
         <button class="start" id="start">マイクをオンにする</button>
         <div class="live">
-          <p class="state" id="state">無音</p>
+          <p class="state" id="state">ほぼ無音</p>
           <div class="track"><div class="lv" id="lv"></div><div class="pk" id="pk"></div></div>
           <div class="band"></div>
         </div>
       </div>
-      <p class="msg" id="msg" role="status"></p>
+      <p class="msg" id="msg" role="status">マイクはオフです</p>
     </section>
     <section>
-      <h2>録音して聴き返す</h2>
+      <h2>5秒録音して聴き返す</h2>
+      <p>端末の音量を下げてから試してください。</p>
       <div class="pads">
         <button id="rec" aria-pressed="false">録音</button>
-        <button id="play" aria-pressed="false" disabled>再生</button>
+        <button id="play" aria-pressed="false" disabled>聴き返す</button>
       </div>
     </section>
   </div>
 </main>
 <section class="info">
-  <h2>使い方</h2>
+  <h2>いつもの声で話してみてください</h2>
   <ol>
-    <li>「マイクをオンにする」を押します。ブラウザでマイクの使用許可を求められたら、許可してください。</li>
-    <li>ふだんの声の大きさで話します。メーターが動けば、マイクは音を拾っています。</li>
-    <li>マイクが2つ以上あるときは、使うマイクを選び直して試します。</li>
-    <li>「録音」を押すと5秒間録音され、そのまま聞き直せます。もう一度聞くときは「再生」を押します。相手にどう聞こえるかの目安になります。</li>
+    <li>「マイクをオンにする」を押し、ブラウザにマイクの使用を許可します。</li>
+    <li>普段の通話と同じ距離で話します。メーターが動けば、このページに音が入っています。</li>
+    <li>マイクが複数あるときは「使用するマイク」で選べます。</li>
+    <li>「録音」を押すと5秒録音して、自動で再生されます。もう一度聴くなら「聴き返す」でOKです。</li>
   </ol>
-  <h2>結果の見方</h2>
-  <p>メーターに「無音」「小さい」「ちょうどいい」「大きい」のどれかが出ます。ふだんの声で「ちょうどいい」なら、音量は足りています。「小さい」が続くなら音量が小さすぎます。「大きい」が出るなら音量が大きすぎて、音が割れることがあります。マイクとの距離や、OSの入力音量の設定で調整します。</p>
+  <h2>メーターはどう見ればいい？</h2>
+  <p>メーターは、このページに入っている音の大きさの目安です。声が小さければマイクに近づく、大きすぎたら離れるなどして、録音した声を比べてみてください。通話アプリでも同じマイクを選んで試してみましょう。</p>
   <h2>よくある質問</h2>
-  <details><summary>音声は送られる？保存される？</summary><p>送信も保存もしません。マイクの音は端末の中だけで処理します。録音して聞き直した音も、ページを閉じると消えます。</p></details>
-  <details><summary>マイクが反応しない</summary><p>ブラウザの許可を確かめます。Chromeでは「設定」→「プライバシーとセキュリティ」→「サイトの設定」→「マイク」で、このサイトのマイクの使用がブロックされていないかを確かめます。</p><p>次に、端末のマイクの使用許可を確かめます。Windowsは「設定」→「プライバシー &amp; セキュリティ」→「マイク」、Macは「システム設定」→「プライバシーとセキュリティ」→「マイク」で、使っているブラウザがオンになっているか確かめます。</p><p>それでも動かなければ、ほかのマイクが選ばれていないか、マイク本体のミュートが入っていないかを見ます。</p></details>
-  <details><summary>スマホでも使える？</summary><p>使えます。最初にマイクの使用許可を求められたら、許可してください。許可しなかったときは、スマホの設定で、ブラウザのマイクの許可を確かめてください。</p></details>
-  <details><summary>ここでは動くのに、Zoomなどでは聞こえない</summary><p>このページで反応するなら、マイクそのものは動いています。Zoom、Teams、Meetなどでは、使うマイクをアプリごとに選びます。アプリの音声の設定で同じマイクが選ばれているか、アプリのミュートが外れているかを確かめてください。</p></details>
-  <h2>関連ツール</h2>
-  <ul class="rel"><li><a href="/latency/">Bluetooth遅延テスト</a></li><li><a href="/mosquito/">モスキート音テスト</a></li></ul>
+  <details><summary>録音した声はいつ消える？</summary><p>次の録音で置き換わり、ページを閉じるか再読み込みすると消えます。</p></details>
+  <details><summary>マイクを止めるには？</summary><p>別の画面に切り替えるか、このページを閉じれば、マイクの入力と再生が止まります。</p></details>
+  <details><summary>マイクが反応しない・選べないときは？</summary><p>ブラウザと端末のマイク許可、ミュート、選んでいるマイクを確認してみてください。選べるマイクが1つだけなら、選択欄は出ません。</p></details>
+  <details><summary>ここでは声が入るのに、通話相手に届かないときは？</summary><p>通話アプリの音声設定でマイクを選び直し、ミュートやマイクの許可も確認してみましょう。</p></details>
+  <h2>相手の声も確かめたいときは</h2>
+  <ul class="rel"><li><a href="/check/">スピーカーの左右を確かめる</a></li><li><a href="/latency/">Bluetoothの音の遅れを比べる</a></li></ul>
 </section>
 <footer class="foot">
-  <a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
-  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
 </footer>
 
 <script>
@@ -158,11 +164,11 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--fill);border
 const $ = id => document.getElementById(id);
 const SEC = 5;                      // 録音の長さ（秒）
 const LO = -55, OK = -30, HI = -2;  // ピーク dBFS：無音 / 小さい / ちょうどいい / 大きい
-const NAMES = ['無音', '小さい', 'ちょうどいい', '大きい'];
+const NAMES = ['ほぼ無音', '入力が小さめ', '目安の範囲', '入力が大きめ'];
 const ERR = {
   NotAllowedError: 'マイクが許可されていません', SecurityError: 'マイクが許可されていません',
   NotFoundError: 'マイクが見つかりません', OverconstrainedError: 'マイクが見つかりません',
-  NotReadableError: 'ほかのアプリがマイクを使っています'
+  NotReadableError: 'マイクを使えません。ほかのアプリで使用中でないか確認してください'
 };
 const pos = db => Math.max(0, Math.min(1, (db + 60) / 60)); // -60〜0dB を 0〜1 に
 let ctx, sp, stream, src, an, raf, shown = -60, hold = -99, holdT = 0, s = -1;
@@ -190,7 +196,7 @@ function say(t) { $('msg').textContent = t; }
 
 async function start(id) {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
-    return say(window.isSecureContext ? 'このブラウザではマイクを使えません' : 'https のページで開いてください');
+    return say(window.isSecureContext ? 'このブラウザではマイクを使えません' : 'アドレスがhttpsで始まるページで開いてください');
   init(); ctx.resume();
   off();
   say('');
@@ -200,7 +206,7 @@ async function start(id) {
       echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
   } catch (e) { return say(ERR[e.name] || 'マイクを使えませんでした'); }
   const tr = stream.getAudioTracks()[0];
-  tr.addEventListener('ended', () => { off(); say('マイクが切れました'); });
+  tr.addEventListener('ended', () => { off(); say('マイクの入力が止まりました。使うにはもう一度オンにしてください'); });
   src = ctx.createMediaStreamSource(stream);
   src.connect(an); src.connect(sp);
   $('meter').classList.remove('off');
@@ -243,21 +249,21 @@ function tick() {
 function stopPlay() {
   if (!player) return;
   player.onended = null; player.stop(); player = null;
-  $('play').textContent = '再生'; $('play').setAttribute('aria-pressed', false);
+  $('play').textContent = '聴き返す'; $('play').setAttribute('aria-pressed', false);
 }
 
 function play() {
   stopPlay();
   player = ctx.createBufferSource(); player.buffer = take; player.connect(ctx.destination);
   player.onended = stopPlay; player.start();
-  $('play').textContent = '停止'; $('play').setAttribute('aria-pressed', true);
+  $('play').textContent = '再生を止める'; $('play').setAttribute('aria-pressed', true);
 }
 
 async function beginRec() {
   stopPlay();
   if (!stream && !(await start())) return;
   rec = [];
-  $('rec').textContent = '停止'; $('rec').setAttribute('aria-pressed', true);
+  $('rec').textContent = '録音を終える'; $('rec').setAttribute('aria-pressed', true);
 }
 
 function endRec(listen = true) {

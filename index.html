@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KAIKIT | 音のテストと調整を、ブラウザで</title>
+<title>KAIKIT | あったら便利を形に。音のツールと記事</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="音のテストや調整にブラウザで使えるツールと、その使い方の記事を置いています。スピーカーEQ、周波数テスト、ビビり音チェック、Bluetooth遅延テスト、モスキート音テスト、マイクテストなど。">
-<meta property="og:title" content="KAIKIT">
-<meta property="og:description" content="音のテストや調整にブラウザで使えるツールと、その使い方の記事を置いています。スピーカーEQ、周波数テスト、ビビり音チェック、Bluetooth遅延テスト、モスキート音テスト、マイクテストなど。">
+<meta name="description" content="スピーカーの左右やBluetoothの音の遅れ、マイクをチェック。スピーカーEQでは、耳で選んで音を調整できます。スピーカー周波数テストやモスキート音テストも、無料・登録なしで使えます。">
+<meta property="og:title" content="KAIKIT | あったら便利を形に。音のツールと記事">
+<meta property="og:description" content="スピーカーの左右やBluetoothの音の遅れ、マイクをチェック。スピーカーEQでは、耳で選んで音を調整できます。スピーカー周波数テストやモスキート音テストも、無料・登録なしで使えます。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit-jp.github.io/">
 <meta property="og:url" content="https://kaikit-jp.github.io/">
@@ -45,9 +45,17 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
 .hero .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;min-height:clamp(220px,40vw,460px)}
 .hero h1{font-size:clamp(40px,8vw,88px);line-height:1;letter-spacing:.04em;margin:0 0 16px;font-weight:800}
 .hero h1::after{content:"";display:block;width:clamp(48px,7vw,84px);height:clamp(8px,1.1vw,12px);margin-top:clamp(14px,2vw,22px);background:var(--accent);clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
-.hero p{margin:0;color:var(--sub);font-size:clamp(14px,2vw,18px)}
+.hero p{margin:0;color:var(--sub);font-size:clamp(14px,1.6vw,16px)}
+.hero .wrap>div:first-child{position:relative;z-index:1;padding-block:28px}
+.hero .tag{color:var(--fg);font-weight:700;font-size:clamp(19px,2.4vw,26px);margin-bottom:10px}
+.hero .lead{max-width:30em;line-height:1.8;margin-bottom:20px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.hero .cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+.hero .cta .pri{background:var(--accent);color:var(--on-accent)}
+.hero .cta .sec{border:1px solid var(--line);color:var(--fg)}
+.hero .free{font-size:13px}
 .art{width:clamp(170px,46vw,470px);margin-right:clamp(-40px,-3vw,0px);color:var(--line)}
-@media (max-width:600px){.hero .wrap{gap:0}.art{width:156px;margin-right:-30px}}
+@media (max-width:600px){.hero .wrap{grid-template-columns:1fr}.art{position:absolute;top:10px;right:-34px;width:150px;margin:0}.hero .lead{max-width:none}}
 .art svg{display:block;width:100%;height:auto;overflow:visible}
 .art .lime{fill:var(--accent)}
 .art .ring{fill:none;stroke:var(--fg);stroke-width:3}
@@ -128,7 +136,10 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
     <div class="wrap">
       <div>
         <h1>KAIKIT</h1>
-        <p>音のテストと調整を、ブラウザで</p>
+        <p class="tag">あったら便利を形に。</p>
+        <p class="lead">音の設定、どこを変えたらいいか迷いますよね。耳で選ぶEQ（イコライザー）と、音やマイクを確かめるツールを作りました。</p>
+        <p class="cta"><a class="pri" href="/eq/">スピーカーEQを使ってみる</a><a class="sec" href="#tools">音のテストを探す</a></p>
+        <p class="free">無料・登録なし。インストールもいりません。</p>
       </div>
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 440 440">
@@ -150,45 +161,48 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
   <section class="sec" id="tools">
     <div class="wrap">
       <h2>ツール</h2>
-      <h3>スピーカー・イヤホン</h3>
+      <h3>音を調整する</h3>
       <div class="grid">
         <a class="card" href="/eq/">
-          <div class="shot"><img src="/img/eq.jpg" alt="スピーカーEQの画面" width="960" height="600"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <div class="meta"><b>スピーカーEQ</b><span>01</span></div>
-          <p>聴き比べでEQを決める</p>
-        </a>
-        <a class="card" href="/check/">
-          <div class="shot"><img src="/img/check.jpg" alt="スピーカーチェックの画面" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <div class="meta"><b>スピーカーチェック</b><span>02</span></div>
-          <p>左右と逆相を確かめる</p>
-        </a>
-        <a class="card" href="/sweep/">
-          <div class="shot"><img src="/img/sweep.jpg" alt="スピーカー周波数テストの画面" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <div class="meta"><b>スピーカー周波数テスト</b><span>03</span></div>
-          <p>低音と高音がどこまで出るか聴く</p>
-        </a>
-        <a class="card" href="/rattle/">
-          <div class="shot"><img src="/img/rattle.jpg" alt="ビビり音チェックの画面" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <div class="meta"><b>ビビり音チェック</b><span>04</span></div>
-          <p>ビビる周波数を探す</p>
-        </a>
-        <a class="card" href="/latency/">
-          <div class="shot"><img src="/img/latency.jpg" alt="Bluetooth遅延テストの画面" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <div class="meta"><b>Bluetooth遅延テスト</b><span>05</span></div>
-          <p>音の遅れを測る</p>
+          <div class="meta"><b>スピーカーEQ</b></div>
+          <p>数字より、耳で選ぶ音の設定</p>
+          <div class="shot"><img src="/img/eq.jpg" alt="" width="960" height="600"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
       </div>
-      <h3>耳・マイク</h3>
+      <h3>音の出方・聞こえ方を調べる</h3>
       <div class="grid">
-        <a class="card" href="/mosquito/">
-          <div class="shot"><img src="/img/mosquito.jpg" alt="モスキート音テストの画面" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <div class="meta"><b>モスキート音テスト</b><span>06</span></div>
-          <p>何Hzまで聞こえるか試す</p>
+        <a class="card" href="/check/">
+          <div class="meta"><b>スピーカーチェック</b></div>
+          <p>左右から正しく音が出るかチェック</p>
+          <div class="shot"><img src="/img/check.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
+        <a class="card" href="/sweep/">
+          <div class="meta"><b>スピーカー周波数テスト</b></div>
+          <p>低音と高音、スピーカー性能をチェック</p>
+          <div class="shot"><img src="/img/sweep.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </a>
+        <a class="card" href="/rattle/">
+          <div class="meta"><b>ビビり音チェック</b></div>
+          <p>ビリビリ鳴る音の高さをチェック</p>
+          <div class="shot"><img src="/img/rattle.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </a>
+        <a class="card" href="/latency/">
+          <div class="meta"><b>Bluetooth遅延テスト</b></div>
+          <p>タップで音の遅れをチェック</p>
+          <div class="shot"><img src="/img/latency.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </a>
+        <a class="card" href="/mosquito/">
+          <div class="meta"><b>モスキート音テスト</b></div>
+          <p>モスキート音で聴力をチェック</p>
+          <div class="shot"><img src="/img/mosquito.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </a>
+      </div>
+      <h3>マイクを確認する</h3>
+      <div class="grid">
         <a class="card" href="/mic/">
-          <div class="shot"><img src="/img/mic.jpg" alt="マイクテストの画面" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          <div class="meta"><b>マイクテスト</b><span>07</span></div>
-          <p>マイクの音量を確かめる</p>
+          <div class="meta"><b>マイクテスト</b></div>
+          <p>端末やイヤホンなどのマイクチェック</p>
+          <div class="shot"><img src="/img/mic.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
       </div>
     </div>
@@ -197,10 +211,14 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
   <section class="sec" id="guide">
     <div class="wrap">
       <h2>記事</h2>
+      <h3>EQの決め方と、アプリへの設定方法</h3>
       <ul class="list">
-        <li><a href="/guide/equalizer-apo/"><span class="n hx">01</span><b>Equalizer APOの使い方</b><time datetime="2026-12-06">2026年12月6日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/guide/eq-settings/"><span class="n hx">01</span><b>イコライザー（EQ）の決め方</b><time datetime="2026-12-05">2026年12月5日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         <li><a href="/guide/spotify-eq/"><span class="n hx">02</span><b>Spotifyのイコライザー設定</b><time datetime="2026-12-06">2026年12月6日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="/guide/eq-settings/"><span class="n hx">03</span><b>イコライザー（EQ）の決め方</b><time datetime="2026-12-05">2026年12月5日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/guide/equalizer-apo/"><span class="n hx">03</span><b>Equalizer APOの使い方</b><time datetime="2026-12-06">2026年12月6日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+      <h3>音がこもって聞こえるときに</h3>
+      <ul class="list">
         <li><a href="/guide/speaker-muffled/"><span class="n hx">04</span><b>スピーカーの音がこもるときの直し方</b><time datetime="2026-12-05">2026年12月5日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       </ul>
     </div>
@@ -211,8 +229,9 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
   <div class="wrap">
     <a href="/about.html">運営者情報</a>
     <a href="/privacy.html">プライバシーポリシー</a>
-    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
-    <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+    <a href="mailto:support.kaikit@gmail.com">お問い合わせ</a>
+    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
+    <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化のご相談</a></span>
   </div>
 </footer>
 </body>

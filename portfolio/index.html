@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KAIKIT ポートフォリオ</title>
-<meta name="description" content="LP制作と業務自動化。原稿づくりから、スマホで見やすいページまでお手伝いします。">
+<title>Web制作・業務自動化のご相談と制作サンプル | KAIKIT</title>
+<meta name="description" content="お店の紹介ページを作りたい、毎日の手作業を減らしたい。LP制作は文章づくりから、業務自動化は集計や転記からご相談ください。料金と、実際に試せる制作サンプルをご紹介します。">
 <style>
   :root {
     --bg: #fafaf9; --soft: #f2f2f0; --ink: #151515; --sub: #6b6b69; --line: #e4e4e2;
@@ -68,30 +68,32 @@
   <header class="hero">
     <div class="wrap">
       <div class="name">KAIKIT</div>
-      <h1>LP制作と業務自動化を、<br>早く、ていねいに。</h1>
-      <p>原稿がなくても、お話を伺って文章から作ります。小さなお店や個人事業の「ページが欲しい」「この作業を毎日やめたい」をお手伝いします。</p>
+      <h1>お店の紹介ページも、<br>毎日の手作業のご相談も。</h1>
+      <p>ページに何を書けばいいか分からない。毎日の集計が面倒。そんなときは、やりたいことから聞かせてください。</p>
+      <p>原稿がなくても大丈夫。文章づくりや自動化からお手伝いします。</p>
       <ul class="chips">
-        <li>HTML / CSS</li><li>Google Apps Script</li><li>Excel・スプレッドシート</li><li>Python</li><li>静的サイト（Eleventy）</li><li>Flutter</li>
+        <li><a href="#services">できること・料金を見る</a></li><li><a href="#samples">サンプルを試す</a></li><li><a href="#contact">制作の相談方法を見る</a></li>
       </ul>
+      <p class="note"><a href="/#tools">KAIKITの音のツールに戻る</a></p>
     </div>
   </header>
 
-  <section>
+  <section id="services">
     <div class="wrap">
-      <h2>できること</h2>
+      <h2>こんなことを頼めます</h2>
       <div class="services">
         <div class="card">
-          <h3>LP（1枚のWebページ）制作</h3>
+          <h3>お店やサービスを紹介するページ制作</h3>
           <p class="price">15,000円〜</p>
           <ul>
-            <li>文章づくりも込み</li>
-            <li>スマホで見やすい作り</li>
+            <li>LP（1枚のWebページ）の文章から作ります</li>
+            <li>スマホでの見やすさも整えます</li>
             <li>修正3回まで込み</li>
             <li>公開の手順もお渡しします</li>
           </ul>
         </div>
         <div class="card">
-          <h3>業務の自動化</h3>
+          <h3>集計や転記など、手作業の自動化</h3>
           <p class="price">3,000円〜</p>
           <ul>
             <li>フォームの自動返信・通知</li>
@@ -101,43 +103,53 @@
           </ul>
         </div>
       </div>
+      <p class="note">内容を伺って、制作範囲・費用・納期をお伝えします。</p>
     </div>
   </section>
 
-  <section>
+  <section id="samples">
     <div class="wrap">
-      <h2>制作物</h2>
+      <h2>試せるサンプルと自主制作</h2>
+      <p>作りたいものに近いサンプルを試してみてください。</p>
       <div class="works">
 
         <article class="work">
-          <div class="meta"><span class="kind">LP</span><span class="status">制作サンプル（5業種・すべて架空）</span></div>
-          <h3>業種別のLPサンプル</h3>
-          <p>業種とお客様に合わせて、配色・文字・ページの組み立てを変えています。どれも広告や求人のルールに触れない表現で書いています。</p>
-          <ul class="samples">
-            <li><a href="sample-lp.html">リラクゼーションサロン</a><span>落ち着いた明朝体と写真。医療的な効果をうたわない表現</span></li>
-            <li><a href="lp-cafe.html">カフェ</a><span>暖かい色と丸い文字。メニューと料金（税込）、テイクアウト</span></li>
-            <li><a href="lp-tax.html">税理士事務所</a><span>紺色で信頼感。料金表と、保証をしないよくある質問</span></li>
-            <li><a href="lp-recruit.html">リフォーム会社の採用</a><span>力強い黄色と黒。法律で必要な条件をそろえた募集要項</span></li>
-            <li><a href="lp-coaching.html">ゲームのオンライン指導</a><span>黒地に青い光。料金プランと、結果を約束しない書き方</span></li>
-          </ul>
-          <div class="tech">HTML / CSS ・ スマホ対応 ・ 外部ライブラリなし</div>
+          <div class="meta"><span class="kind">Webサイト</span><span class="status">自主制作</span></div>
+          <h3><a href="/">KAIKITの音のツールと記事</a></h3>
+          <p>スピーカーやマイクのチェック、聴き比べでのEQ調整をブラウザで試せます。</p>
+          <div class="tech">HTML / CSS ・ JavaScript</div>
         </article>
 
         <article class="work">
           <div class="meta"><span class="kind">自動化</span><span class="status">動くサンプル（データはすべて架空）</span></div>
           <h3>業務の自動化サンプル</h3>
-          <p>ダミーデータで、その場で動かして結果を確かめられます。実際の納品は、Google Apps Script でスプレッドシートに組み込みます。</p>
+          <p>集計や整形をブラウザで試せます。納品時は、スプレッドシートに組み込みます。</p>
           <ul class="samples">
-            <li><a href="auto-sum.html">集計</a><span>店舗ごと・月ごとに分かれた売上を、1つの集計表に</span></li>
-            <li><a href="auto-invoice.html">請求書の作成</a><span>取引先の一覧から、請求書を1件ずつ自動で作成</span></li>
-            <li><a href="auto-csv.html">CSVの整形</a><span>ネットショップの注文データを、発送の一覧の形に</span></li>
+            <li><a href="auto-sum.html">売上の集計</a><span>店舗別・月別の売上をまとめた表を確認できます</span></li>
+            <li><a href="auto-invoice.html">請求書の作成</a><span>取引先ごとの請求書プレビューを作れます</span></li>
+            <li><a href="auto-csv.html">注文CSVの整形</a><span>注文データを発送用の一覧にまとめられます</span></li>
           </ul>
           <div class="tech">Google Apps Script ・ JavaScript ・ 外部ライブラリなし</div>
+        </article>
+
+        <article class="work">
+          <div class="meta"><span class="kind">LP</span><span class="status">制作サンプル（5業種・すべて架空）</span></div>
+          <h3>業種別のLPサンプル</h3>
+          <p>予約や応募など、目的に合わせて案内や入力欄を変えています。</p>
+          <ul class="samples">
+            <li><a href="sample-lp.html">リラクゼーションサロン</a><span>コースを選んで税込合計を確認</span></li>
+            <li><a href="lp-cafe.html">カフェ</a><span>席予約や取り置きの入力をお試し</span></li>
+            <li><a href="lp-tax.html">税理士事務所</a><span>サービスと料金を比較</span></li>
+            <li><a href="lp-recruit.html">リフォーム会社の採用</a><span>勤務条件と見学・応募フォーム</span></li>
+            <li><a href="lp-coaching.html">ゲームのオンライン指導</a><span>料金プランと相談フォーム</span></li>
+          </ul>
+          <div class="tech">HTML / CSS ・ スマホ対応 ・ 外部ライブラリなし</div>
         </article>
         <article class="work">
           <div class="meta"><span class="kind">自動化</span><span class="status">サンプルコード</span></div>
           <h3>問い合わせフォームの自動返信と担当者への通知</h3>
-          <p>Googleフォームに回答が届いたら、お客様に受付メールを送り、担当者にも内容を知らせます。回答はスプレッドシートに自動でたまります。</p>
+          <p>フォームの回答を表にまとめ、お客様への自動返信と担当者への通知も送ります。</p>
+          <details><summary>自動返信のサンプルコードを見る</summary>
           <pre><code>// フォーム送信時に動く（スプレッドシートのトリガーに設定）
 const NOTIFY_TO = 'owner@example.com'; // 担当者のアドレス
 
@@ -153,13 +165,14 @@ function onFormSubmit(e) {
   }
   MailApp.sendEmail(NOTIFY_TO, `新しい問い合わせ：${name} 様`, body);
 }</code></pre>
-          <p class="note">実際の案件では、質問の項目名・文面・通知先（メール、Slack、LINEなど）をご要望に合わせます。</p>
+          </details>
+          <p class="note">返信文や通知先は調整できます。「2営業日以内」は文面の見本です。</p>
         </article>
 
         <article class="work">
           <div class="meta"><span class="kind">Webサイト</span><span class="status">自主制作・公開準備中</span></div>
           <h3>業務ソフトの比較サイト（英語）</h3>
-          <p>清掃業者向けの業務ソフトを比べるサイト。料金に「公式の出典」と「確認日」がない記事は、公開の時点で自動的に止まる仕組みを入れました。</p>
+          <p>清掃業者向けのソフト比較サイトです。料金の出典や確認日が抜けた記事は、公開を自動で止めます。</p>
           <div class="tech">Eleventy ・ GitHub ・ 公開前の自動チェック</div>
         </article>
 
@@ -167,7 +180,7 @@ function onFormSubmit(e) {
         <article class="work">
           <div class="meta"><span class="kind">アプリ</span><span class="status">公開前テスト中</span></div>
           <h3>手書きメモアプリ「Kakimo」（Android）</h3>
-          <p>手書きと文字入力ができ、ホーム画面のウィジェットに貼れるメモ帳。日本語と英語に対応。</p>
+          <p>手書きや文字入力のメモをホーム画面に表示できます。日本語・英語に対応。</p>
           <div class="tech">Flutter ・ Android ウィジェット</div>
         </article>
 
@@ -179,16 +192,25 @@ function onFormSubmit(e) {
     <div class="wrap">
       <h2>ご依頼の流れ</h2>
       <ol class="flow">
-        <li><div><strong>ご相談</strong><span>やりたいことを、ざっくりで大丈夫なので教えてください。</span></div></li>
-        <li><div><strong>お見積もり</strong><span>作る物、金額、納期を先にはっきりさせます。</span></div></li>
-        <li><div><strong>制作</strong><span>途中で一度、形にした物をお見せします。</span></div></li>
+        <li><div><strong>ご相談</strong><span>「こんなページがほしい」「この作業が面倒」からでOKです。</span></div></li>
+        <li><div><strong>お見積もり</strong><span>制作範囲・費用・納期をお伝えしてから、制作に進みます。</span></div></li>
+        <li><div><strong>制作</strong><span>途中でたたき台をお見せします。文章や動きを一緒に確かめましょう。</span></div></li>
         <li><div><strong>納品と使い方の説明</strong><span>公開や設定の手順も一緒にお渡しします。</span></div></li>
       </ol>
     </div>
   </section>
 
+  <section id="contact">
+    <div class="wrap">
+      <h2>制作のご相談はこちらから</h2>
+      <p>ココナラ・クラウドワークス・ランサーズのメッセージから、「作りたいページ」や「減らしたい手作業」を教えてください。</p>
+      <p>予算・時期や参考サンプルもあればどうぞ。</p>
+      <p class="note">制作に使う技術：HTML / CSS、Google Apps Script、Excel・スプレッドシート、Python、Eleventy、Flutter</p>
+    </div>
+  </section>
+
   <footer>
-    ご依頼は、ココナラ・クラウドワークス・ランサーズのメッセージからお願いします。<br>
+    <a href="#contact">制作の相談方法を見る</a> ・ <a href="/#tools">KAIKITの音のツールに戻る</a><br>
     © KAIKIT
   </footer>
 </body>

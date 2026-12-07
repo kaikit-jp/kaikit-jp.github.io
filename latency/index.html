@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bluetooth遅延テスト｜イヤホンの音の遅れをタップで測る | KAIKIT</title>
+<title>Bluetooth遅延テスト｜有線と比べて音の遅れを確かめる | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="音に合わせて画面をタップして、Bluetoothイヤホンやスピーカーの音の遅れをミリ秒の目安で測れます。有線や本体スピーカーと比べると差が分かります。ブラウザだけで動きます。">
+<meta name="description" content="Bluetoothの音、少し遅れていませんか？Bluetooth遅延テストで音に合わせてタップし、有線や本体スピーカーとの差を比べられます。反応時間も含む目安です。">
 <meta property="og:title" content="Bluetooth遅延テスト">
-<meta property="og:description" content="音に合わせて画面をタップして、Bluetoothイヤホンやスピーカーの音の遅れをミリ秒の目安で測れます。有線や本体スピーカーと比べると差が分かります。ブラウザだけで動きます。">
+<meta property="og:description" content="Bluetoothの音、少し遅れていませんか？Bluetooth遅延テストで音に合わせてタップし、有線や本体スピーカーとの差を比べられます。反応時間も含む目安です。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit-jp.github.io/latency/">
 <meta property="og:url" content="https://kaikit-jp.github.io/latency/">
@@ -100,41 +100,43 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 
 <div class="app">
   <header class="top"><h1>Bluetooth遅延テスト</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <p>Bluetoothだと、音がちょっと遅れる気がしませんか？音が聞こえたらタップして、有線や本体スピーカーと比べてみましょう。</p>
+  <p class="note">まず端末の音量を下げてください。</p>
   <main class="main">
     <div class="bar">
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="40"></label>
     </div>
     <div class="meter" aria-live="polite">
+      <p class="note">反応時間も含む平均</p>
       <p class="num"><b id="ms" class="none">–</b>ms</p>
-      <p class="note" id="note"></p>
+      <p class="note" id="note">まだ測っていません</p>
       <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
-    <button class="tap" id="tap">スタート</button>
+    <button class="tap" id="tap">測定を始める</button>
     <ol class="log" id="log"></ol>
   </main>
 </div>
 <section class="info">
-  <h2>使い方</h2>
+  <h2>有線とBluetoothを比べてみる</h2>
   <ol>
-    <li>まず、有線のイヤホンか端末本体のスピーカーで測ります。音量は小さめにします。</li>
-    <li>「スタート」を押すと、一定の間隔で音が鳴ります。音に合わせて「タップ」を押し続けると、平均とばらつきが出ます。</li>
-    <li>次に、Bluetoothのイヤホンやスピーカーにつなぎ、同じように測ります。</li>
-    <li>2つの平均の差が、Bluetoothでの遅れの目安です。</li>
+    <li>有線のイヤホンか本体スピーカーで「測定を始める」を押します。</li>
+    <li>音が聞こえるたびに「タップ」を1回ずつ押せばOKです。測定は自動で終わります。</li>
+    <li>何につないで測ったかをメモしたら、Bluetoothにつなぎ替えます。「もう一度測る」で同じように試してみてください。</li>
+    <li>結果が並んだら、右端の「最小値との差」を見ながら比べましょう。</li>
   </ol>
-  <h2>結果の見方</h2>
-  <p>数字の単位はミリ秒（1,000分の1秒）です。測定値には、人ごとのタップのくせや、画面が反応するまでの時間も含まれます。そのため、1回の数字より、有線や本体スピーカーとの差を見る方が分かりやすくなります。</p>
-  <p>Bluetoothの音は、送る側で圧縮し、受ける側で戻すため、そのぶん遅れます。一般的なBluetoothイヤホンの遅れは、200ミリ秒ほどと説明されることがあります。機器や端末、つなぎ方で大きく変わるので、目安として見てください。</p>
+  <h2>数字は何を表している？</h2>
+  <p>msはミリ秒で、数字にはタップの反応時間も含まれます。同じ端末・同じ人で有線とBluetoothを比べると、増えた遅れの目安になります。「ばらつき」が大きければ、もう一度測ってみてください。</p>
   <h2>よくある質問</h2>
-  <details><summary>数字が毎回少し違う</summary><p>タップのタイミングは毎回少しずれるので、数字が変わるのはふつうのことです。回数を増やすと平均が落ち着きます。ばらつきが大きいときは、静かな所で、音だけに集中して測り直してください。</p></details>
-  <details><summary>有線と比べるのはなぜ？</summary><p>端末の音の処理やタップのくせなど、Bluetooth以外の遅れも数字に入るからです。同じ端末、同じ人で測った有線との差を見ると、Bluetoothのぶんだけが残ります。</p></details>
-  <details><summary>遅れを小さくするには？</summary><p>イヤホンに「ゲームモード」などの低遅延モードがあれば、オンにすると遅れが小さくなることがあります。端末とイヤホンの両方が対応する音の送り方（コーデック）によっても変わります。設定の場所は機器ごとに違うので、メーカーの案内を見てください。低遅延モードは、電池の減りが早くなることがあります。</p></details>
-  <details><summary>スマホとPCで数字が違う</summary><p>端末ごとに、音を出すまでの処理や、使える音の送り方が違います。同じイヤホンでも数字は変わるので、比べるときは同じ端末で、有線とBluetoothを測ってください。</p></details>
-  <h2>関連ツール</h2>
-  <ul class="rel"><li><a href="/check/">スピーカーチェック</a></li><li><a href="/mic/">マイクテスト</a></li></ul>
+  <details><summary>タップしたのに結果が出ないときは？</summary><p>数えられたタップが足りないと、結果が出ません。音が聞こえたら1回ずつ押して、測り直してみてください。</p></details>
+  <details><summary>毎回数字が違っても大丈夫？</summary><p>押すタイミングで数字も変わるので、何回か比べればOKです。音より先に押すと、小さい数字やマイナスになることもあります。</p></details>
+  <details><summary>動画やゲームで感じる遅れと同じ？</summary><p>アプリによっては映像とのズレを補正するので、普段使うアプリでも確かめてみてください。</p></details>
+  <details><summary>遅れを減らすには？</summary><p>イヤホンにゲームモードなどがあれば、切り替えて同じ条件で測ってみましょう。</p></details>
+  <h2>通話の準備もしたいときは</h2>
+  <ul class="rel"><li><a href="/mic/">マイクが声を拾うか確かめる</a></li><li><a href="/check/">スピーカーの左右を確かめる</a></li></ul>
 </section>
 <footer class="foot">
-  <a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
-  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
 </footer>
 
 <script>
@@ -216,14 +218,14 @@ function show() {
   const r = results[results.length - 1];
   const has = r && !run && !short;
   $('ms').textContent = has ? r.mean : '–'; $('ms').classList.toggle('none', !has);
-  $('note').textContent = run ? '' : short ? 'タップが足りません' : r ? '±' + r.sd + ' ms' : '';
-  $('tap').textContent = run ? 'タップ' : results.length || short ? 'もう一度' : 'スタート';
+  $('note').textContent = run ? '聞こえるたびに1回ずつタップしてください' : short ? '有効なタップが8回未満でした。もう一度測ってみてください' : r ? 'ばらつき：±' + r.sd + ' ms' : 'まだ結果はありません。画面を離れた回は数えません';
+  $('tap').textContent = run ? 'タップ' : results.length || short ? 'もう一度測る' : '測定を始める';
   $('tap').classList.toggle('on', run);
   if (run) [...$('dots').children].forEach(d => d.className = '');
   // 2回目からは一覧に。いちばん小さい回との差を添える（有線とBluetoothの差を見る）
   const min = Math.min(...results.map(x => x.mean));
   $('log').innerHTML = results.length < 2 ? '' : results.map(x =>
-    `<li><span><b>${x.mean}</b> ms</span><span>±${x.sd}</span><span class="d">${x.mean > min ? '+' + (x.mean - min) : ''}</span></li>`).join('');
+    `<li><span><b>${x.mean}</b> ms</span><span>ばらつき ±${x.sd} ms</span><span class="d">最小値との差 ${x.mean > min ? '+' + (x.mean - min) : '0'} ms</span></li>`).join('');
 }
 
 const pad = $('tap');

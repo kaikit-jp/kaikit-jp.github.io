@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>スピーカー周波数テスト｜低音・高音がどこまで出るか確かめる | KAIKIT</title>
+<title>スピーカー周波数テスト｜低音から高音まで聞こえ方を試す | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="低い音から高い音へゆっくり上がる音を鳴らして、スピーカーやイヤホンの低音・高音がどこまで聞こえるかを確かめられます。ブラウザだけで動きます。">
+<meta name="description" content="スピーカーの低音、どこから聞こえる？ スピーカー周波数テストで20 Hzから20,000 Hzまで音を鳴らし、聞こえ始めたところと聞こえなくなったところを記録してみてください。">
 <meta property="og:title" content="スピーカー周波数テスト">
-<meta property="og:description" content="低い音から高い音へゆっくり上がる音を鳴らして、スピーカーやイヤホンの低音・高音がどこまで聞こえるかを確かめられます。ブラウザだけで動きます。">
+<meta property="og:description" content="スピーカーの低音、どこから聞こえる？ スピーカー周波数テストで20 Hzから20,000 Hzまで音を鳴らし、聞こえ始めたところと聞こえなくなったところを記録してみてください。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit-jp.github.io/sweep/">
 <meta property="og:url" content="https://kaikit-jp.github.io/sweep/">
@@ -97,12 +97,17 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 .info details p{color:var(--sub)}
 .info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
+.intro{display:grid;gap:6px;margin:0 0 24px}.intro p{margin:0;line-height:1.7}.intro p+p{font-size:13px;color:var(--sub)}
 </style>
 </head>
 <body>
 
 <div class="app">
   <header class="top"><h1>スピーカー周波数テスト</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <div class="intro">
+  <p>このスピーカー、低音や高音はどこまで聞こえる？ 音の高さを変えながら、聞こえる範囲を記録できます。</p>
+  <p>端末の音量を小さくして、聞こえなくても上げずに試してください。</p>
+  </div>
   <main class="main">
     <div class="bar">
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="30"></label>
@@ -117,36 +122,33 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
     <section>
       <button class="play" id="play">再生</button>
       <div class="pads">
-        <button id="lo" disabled><span>聞こえ始め</span><b>—</b></button>
-        <button id="hi" disabled><span>聞こえなくなった</span><b>—</b></button>
+        <button id="lo" disabled><span>① 聞こえたら記録</span><b>—</b></button>
+        <button id="hi" disabled><span>② 聞こえなくなったら記録</span><b>—</b></button>
       </div>
     </section>
   </main>
 </div>
-<section class="info">
+<section class="info" id="howto">
   <h2>使い方</h2>
   <ol>
-    <li>端末の音量を小さくしてから始めます。</li>
-    <li>「再生」を押すと、20Hzの低い音から20,000Hzの高い音まで、音の高さがゆっくり上がります。</li>
-    <li>音が聞こえ始めたところと、聞こえなくなったところで、それぞれ「聞こえ始め」「聞こえなくなった」を押します。</li>
-    <li>2つの数字が残ります。機器を替えて、もう一度試せます。</li>
+    <li>「再生」を押すと、低い音からゆっくり高くなります。</li>
+    <li>音が聞こえたら①、聞こえなくなったら②を押してください。最後まで聞こえたら②は押さなくてOKです。</li>
+    <li>途中で終わるなら「停止」を押します。最後まで進むと自動で止まります。</li>
+    <li>やり直すときは、もう一度「再生」を押してください。前の記録を消して最初から始まります。</li>
   </ol>
-  <h2>結果の見方</h2>
-  <p>聞こえ始めの数字は、その機器で聞こえたいちばん低い音の周波数、聞こえなくなった数字はいちばん高い音の周波数です。人の耳に聞こえるのは、目安として20Hzから20,000Hzほどと言われます。</p>
-  <p>低い音がどこまで聞こえるかは、スピーカーがどこまで低音を出せるかで決まることが多いです。小さなスピーカーほど、低い音は出にくくなります。高い側は、機器より耳の限界で止まることも多く、人によって違います。同じ機器でも、音量や部屋、聴く位置で数字は変わります。</p>
-  <p>途中で物がビリビリ鳴ったら、<a href="/rattle/">ビビり音チェック</a>でその高さを探せます。</p>
+  <h2>記録した数値はどう見る？</h2>
+  <p>①と②の数字は、ボタンを押したときの周波数（音の高さ）です。聞こえる範囲の目安として見てください。「—」は未記録です。</p>
   <h2>よくある質問</h2>
-  <details><summary>途中で音が聞こえなくなるのは、壊れているから？</summary><p>そうとは限りません。どの機器にも出せる音の範囲があり、その両端では音が小さくなったり、聞こえなくなったりします。数百Hzから数千Hzあたりで急に音が途切れたり、雑音が混じったりするときは、接続の不具合や故障を疑います。</p></details>
-  <details><summary>低い音がまったく聞こえない</summary><p>スマホやノートPCの本体スピーカーは、低い音をほとんど出せないことがあります。100Hzあたりまで聞こえなくても、小さなスピーカーではよくあることです。イヤホンやヘッドホンで試すと、もっと低い音まで聞こえることがあります。</p></details>
-  <details><summary>高い音が最後まで聞こえない。機器と耳、どちらのせい？</summary><p>このテストだけでは見分けられません。別のイヤホンや機器で試して数字が同じなら、耳の限界に近い可能性があります。機器ごとに数字が違うなら、機器の差です。</p></details>
-  <details><summary>大きい音で鳴らしてよい？</summary><p>おすすめしません。聞こえにくい高さに合わせて音量を上げると、聞こえやすい高さに来たときに急に大きく感じます。大きな音は、耳やスピーカーを傷めることもあります。</p></details>
-  <details><summary>イヤホンやヘッドホンでも使える？</summary><p>使えます。耳の近くで鳴るので、スピーカーのときより音量を下げてから始めてください。</p></details>
-  <h2>関連ツール</h2>
-  <ul class="rel"><li><a href="/rattle/">ビビり音チェック</a></li><li><a href="/check/">スピーカーチェック</a></li><li><a href="/eq/">スピーカーEQ</a></li></ul>
+  <details><summary>途中で音が途切れたら、故障ですか？</summary><p>それだけでは判断できません。出力先や接続、音量の設定を確認して、普段の曲でも確かめてみてください。</p></details>
+  <details><summary>最初の低い音が聞こえないのですが？</summary><p>小さなスピーカーでは、低い音が出にくいことがあります。そのまま待って、音が聞こえたところで①を押してください。</p></details>
+  <details><summary>高い音が聞こえないのは、機器と耳のどちらのせいですか？</summary><p>このテストだけでは機器と耳の切り分けや、病院の聴力検査の代わりはできません。</p></details>
+  <details><summary>イヤホンやヘッドホンでも試せますか？</summary><p>はい、使えます。機器を替えて、聞こえ方を比べてみてください。</p></details>
+  <h2>ほかに気になる音があれば</h2>
+  <ul class="rel"><li><a href="/rattle/">物がビリビリ鳴ったら：ビビり音チェック</a></li><li><a href="/check/">左右が気になったら：スピーカーチェック</a></li><li><a href="/eq/">音の好みを調整する：スピーカーEQ</a></li></ul>
 </section>
 <footer class="foot">
-  <a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
-  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+  <a href="/#tools">ツール一覧に戻る</a><a href="#howto">使い方</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援（OFUSE）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・自動化の実績</a></span>
 </footer>
 
 <script>
@@ -189,7 +191,7 @@ function start() {
   t0 = t;
   marks.lo = marks.hi = null;
   document.querySelectorAll('.scale b').forEach(b => b.remove());
-  ['lo', 'hi'].forEach(k => { $(k).disabled = false; $(k).classList.remove('set'); $(k).querySelector('b').textContent = '—'; });
+  ['lo', 'hi'].forEach(k => { $(k).disabled = k === 'hi'; $(k).classList.remove('set'); $(k).querySelector('b').textContent = '—'; });
   $('play').textContent = '停止';
   tick();
 }
@@ -217,8 +219,10 @@ function tick() {
 }
 
 function mark(k) {
-  if (!osc) return;
+  if (!osc || (k === 'hi' && marks.lo === null) || (k === 'lo' && marks.hi !== null)) return;
   marks[k] = now;
+  if (k === 'lo') $('hi').disabled = false;
+  if (k === 'hi') $('lo').disabled = true;
   $(k).classList.add('set');
   $(k).querySelector('b').textContent = fmt(now) + ' Hz';
   let b = $('scale').querySelector('.' + k);

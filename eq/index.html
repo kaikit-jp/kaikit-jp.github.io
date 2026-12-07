@@ -6,9 +6,9 @@
 <title>スピーカーEQ｜聴き比べでイコライザーの設定を決める | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="AとBを聴き比べて選ぶだけで、スピーカーやヘッドホンに合うイコライザーの値を決められます。結果はSpotifyやEqualizer APO向けの形式でコピーできます。">
+<meta name="description" content="イコライザーのどこを動かすか迷ったら、スピーカーEQでAとBを聴き比べてみてください。好みの音を選んで設定を作り、SpotifyやEqualizer APOに移すための数値も確認できます。">
 <meta property="og:title" content="スピーカーEQ">
-<meta property="og:description" content="AとBを聴き比べて選ぶだけで、スピーカーやヘッドホンに合うイコライザーの値を決められます。結果はSpotifyやEqualizer APO向けの形式でコピーできます。">
+<meta property="og:description" content="イコライザーのどこを動かすか迷ったら、スピーカーEQでAとBを聴き比べてみてください。好みの音を選んで設定を作り、SpotifyやEqualizer APOに移すための数値も確認できます。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit-jp.github.io/eq/">
 <meta property="og:url" content="https://kaikit-jp.github.io/eq/">
@@ -35,6 +35,7 @@ body{border-top:4px solid var(--accent)}
 body{margin:0}
 body{font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 .app,.main{display:flex;flex-direction:column;gap:20px}
+.intro{display:grid;gap:6px}.intro p{margin:0;line-height:1.7}.intro .vol{font-size:13px;color:var(--sub)}
 .app{max-width:460px;margin:0 auto;padding-block:12px 40px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .top{display:flex;align-items:center;justify-content:space-between}
@@ -144,14 +145,17 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;
 <div class="app">
   <header class="top"><h1>スピーカーEQ</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
   <div class="main">
+  <div class="intro"><p>EQ（イコライザー）って、どこを下げたらいいかわかんないですよね！ AとBを聴き比べて選ぶだけで、好みの設定を作れます。</p>
+  <p class="vol">再生前に端末の音量を下げてください。聴き比べの途中はそのままでOKです。</p></div>
   <div class="player">
     <button class="playbtn" id="play" aria-label="再生"><svg id="icon" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
     <button class="track" id="track"><b id="trackName">テスト曲</b><span id="trackSub">ポップ ›</span></button>
     <div class="srcs">
       <button class="file" id="tabSrc" hidden>タブの音</button>
-      <label class="file">曲を選ぶ<input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg"></label>
+      <label class="file">音源を選ぶ<input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg"></label>
     </div>
   </div>
+
 
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="ab">聴き比べ</button>
@@ -161,63 +165,68 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;
 
   <section id="tab-ab" style="display:flex;flex-direction:column;gap:16px">
     <div id="wiz" style="display:flex;flex-direction:column;gap:16px">
+      <p>AとBを押して聴き比べ、好きな方を鳴らしたまま「Aを選ぶ」か「Bを選ぶ」を押してみてください。</p>
       <div class="band"><h2 id="bandName">中音</h2><span class="num" id="bandHz">1kHz</span></div>
       <div class="prog" id="prog"></div>
       <div class="ab" id="ab">
         <button id="bA" aria-pressed="false">A</button>
         <button id="bB" aria-pressed="false">B</button>
       </div>
-      <button class="choose" id="choose" disabled>選ぶ</button>
-      <div class="links"><button id="same">差がない</button><button id="restart">やり直す</button></div>
+      <button class="choose" id="choose" disabled>AかBを聴いてから選ぶ</button>
+      <div class="links"><button id="same">差が分からないので次へ</button><button id="restart">最初からやり直す</button></div>
     </div>
     <div class="done" id="done" hidden>
-      <h2>完了</h2>
+      <h2>ひととおり選べました</h2>
       <button class="choose" id="toResult">結果を見る</button>
-      <div class="links" style="width:100%"><button id="restart2">やり直す</button></div>
+      <div class="links" style="width:100%"><button id="restart2">最初からやり直す</button></div>
     </div>
   </section>
 
   <section id="tab-manual" hidden style="display:flex;flex-direction:column;gap:16px">
     <div class="chips" id="chips"></div>
     <div id="sliders"></div>
-    <div class="row"><button class="pill" id="bypass" aria-pressed="false">EQオフ</button><button class="pill" id="reset">リセット</button></div>
+    <div class="row"><button class="pill" id="bypass" aria-pressed="false">元の音と比較</button><button class="pill" id="reset">設定をすべて0に戻す</button></div>
   </section>
   </div>
 
   <section id="tab-result" hidden style="display:flex;flex-direction:column;gap:12px">
-    <canvas id="curve" width="920" height="300" aria-label="EQカーブ"></canvas>
+    <h2>現在の設定値</h2>
+    <canvas id="curve" width="920" height="300" aria-label="周波数ごとに音を上げ下げする量のグラフ"></canvas>
     <div class="vals"><table><tbody id="tbl"></tbody></table></div>
     <div class="out">
-      <h3>コピー</h3>
+      <h3>使うアプリに合わせてコピー</h3>
       <div class="row">
-        <button class="pill" data-copy="list">一覧</button>
-        <button class="pill" data-copy="spotify">Spotify</button>
-        <button class="pill" data-copy="apo">Equalizer APO</button>
+        <button class="pill" data-copy="list">設定一覧をコピー</button>
+        <button class="pill" data-copy="spotify">Spotify用の数値をコピー</button>
+        <button class="pill" data-copy="apo">Equalizer APO用をコピー</button>
       </div>
       <textarea id="out" rows="5" readonly aria-label="設定値"></textarea>
     </div>
   </section>
 </div>
-<section class="info">
+<section class="info" id="howto">
   <h2>使い方</h2>
   <ol>
-    <li>端末の音量は小さめにして、終わるまで変えないでください。</li>
-    <li>「聴き比べ」でAとBを交互に聴き、よい方を選びます。5つの帯域を順に聴き比べます。</li>
-    <li>「結果」で値を確認し、使うアプリに合う形式でコピーします。</li>
+    <li>AとBを聴き比べ、好きな方を鳴らして「Aを選ぶ」か「Bを選ぶ」を押します。</li>
+    <li>順に聴き比べていきましょう。迷ったら「差が分からないので次へ」でOKです。</li>
+    <li>「結果」で設定を確認し、使うアプリに合わせてコピーします。微調整は「手動」でどうぞ。</li>
   </ol>
-  <p>くわしい手順は<a href="/guide/eq-settings/">イコライザー（EQ）の決め方</a>にあります。</p>
-  <h2>結果の見方</h2>
-  <p>表には、10の周波数ごとに上げ下げした量（dB）が出ます。プリアンプがマイナスになるのは、上げた帯域で音割れしないよう、全体の音量を下げているからです。</p>
-  <p>「Spotify」を押すと、Spotifyのイコライザーに入れる6つの値がコピーされます。「Equalizer APO」を押すと、WindowsのEqualizer APOに貼る2行がコピーされます。入れ方は<a href="/guide/spotify-eq/">Spotifyのイコライザー設定</a>と<a href="/guide/equalizer-apo/">Equalizer APOの使い方</a>に書いています。</p>
+  <p>詳しくは<a href="/guide/eq-settings/">イコライザー（EQ）の決め方</a>をどうぞ。</p>
+  <details><summary>曲を替える・手元の音源や別タブの音を使うには</summary>
+    <p>曲名を押すと曲が替わり、「音源を選ぶ」で手元の曲、対応PCの「タブの音」で共有したタブの音を使えます。</p>
+  </details>
+  <h2>結果をいつものアプリで使うには</h2>
+  <p>周波数（音の高さ）ごとの調整量がdB（音の大きさの単位）で出ます。＋は上げる、−は下げる設定です。</p>
+  <p>プリアンプは音割れを抑えるための全体の音量調整なので、マイナスでもそのままでOKです。</p>
   <h2>よくある質問</h2>
-  <details><summary>AとBの差が分からない</summary><p>差が分からない帯域は、「差がない」で次へ進んでかまいません。本体の小さなスピーカーより、イヤホンやヘッドホンの方が差を聞き取りやすいことがあります。</p></details>
-  <details><summary>ヘッドホンでも使える？</summary><p>使えます。値は聴いた機器に合わせたものになるので、スピーカー用とは分けて決めてください。</p></details>
-  <details><summary>曲によって違って聞こえる</summary><p>曲ごとに低音や高音の量が違うためです。いちばんよく聴く曲で決めるのが手軽です。「曲を選ぶ」から手元の曲を使えます。</p></details>
-  <details><summary>スマホのイコライザーに入れるには？</summary><p>「一覧」を押すと、10の周波数の値が出ます。スマホのイコライザーで、同じか近い周波数の音量を、表示された値に合わせます。Spotifyで聴くなら「Spotify」の値を使います。</p></details>
-  <h2>関連ツール</h2>
-  <ul class="rel"><li><a href="/check/">スピーカーチェック</a></li><li><a href="/sweep/">スピーカー周波数テスト</a></li></ul>
+  <details><summary>AとBの差が分からないときは？</summary><p>「差が分からないので次へ」でOKです。</p></details>
+  <details><summary>ヘッドホンでも試せますか？</summary><p>使えます。スピーカー用とは別に設定を作ってみてください。</p></details>
+  <details><summary>曲によって好みの設定が変わるときは？</summary><p>いつも聴く曲で決めてみてください。</p></details>
+  <details><summary>Spotifyの音もすぐに変わりますか？</summary><p>コピーしただけでは変わりません。Spotifyには数値を貼る欄がないので、数値を見ながら点を手で動かします。やり方は<a href="/guide/spotify-eq/">Spotifyのイコライザー設定</a>に書きました。</p></details>
+  <h2>ほかの音も確かめたいときに</h2>
+  <ul class="rel"><li><a href="/check/">左右が気になったら：スピーカーチェック</a></li><li><a href="/sweep/">低音から高音まで試す：スピーカー周波数テスト</a></li></ul>
 </section>
-<footer class="foot"><a href="/guide/eq-settings/">使い方</a><a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a><span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span></footer>
+<footer class="foot"><a href="/#tools">ツール一覧に戻る</a><a href="#howto">使い方</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援（OFUSE）</a><span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・自動化の実績</a></span></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="demo.js"></script>
@@ -241,12 +250,12 @@ function choose(s, pick) { // 'hi' | 'lo' | 'same'
   return { c, d: s.d / 2, round, done: round >= ROUNDS };
 }
 const CHIPS = [
-  { label: 'こもる',         add: { lmid: -2, hmid: 1 } },
-  { label: '声が遠い',       add: { mid: 1.5, hmid: 1 } },
-  { label: '耳に刺さる',     add: { hmid: -2, high: -1 } },
-  { label: '高音がきつい',   add: { high: -2 } },
-  { label: '低音が足りない', add: { low: 2 } },
-  { label: '低音が多い',     add: { low: -1.5, lmid: -1.5 } },
+  { label: 'こもる：中低音−2／中高音＋1 dB',         add: { lmid: -2, hmid: 1 } },
+  { label: '声が遠い：中音＋1.5／中高音＋1 dB',       add: { mid: 1.5, hmid: 1 } },
+  { label: '耳に刺さる：中高音−2／高音−1 dB',     add: { hmid: -2, high: -1 } },
+  { label: '高音がきつい：高音−2 dB',   add: { high: -2 } },
+  { label: '低音が足りない：低音＋2 dB', add: { low: 2 } },
+  { label: '低音が多い：低音・中低音−1.5 dB',     add: { low: -1.5, lmid: -1.5 } },
 ];
 const clampDb = v => Math.max(MIN_DB, Math.min(MAX_DB, Math.round(v * 4) / 4));
 // LOGIC-END
@@ -363,7 +372,7 @@ $('file').addEventListener('change', e => {
     fileBuf = buf; useFile = true; endTab();
     fileName = f.name.replace(/\.[^.]+$/, ''); setTrackLabel();
     if (playing) { startSource(); apply(currentOverride()); }
-  }, () => toast('この形式は再生できません'));
+  }, () => toast('この音源を読み込めませんでした。別のファイルを選んでみてください'));
   fr.readAsArrayBuffer(f);
 });
 
@@ -455,7 +464,7 @@ function render() {
   $('prog').innerHTML = WIZ.map((_, i) => `<i><b style="width:${i < step ? 100 : i === step ? search.round / ROUNDS * 100 : 0}%"></b></i>`).join('');
   for (const w of ['A', 'B']) $('b' + w).setAttribute('aria-pressed', playing && listening === w);
   $('choose').disabled = !(playing && listening);
-  $('choose').textContent = playing && listening ? listening + 'にする' : '選ぶ';
+  $('choose').textContent = playing && listening ? listening + 'を選ぶ' : 'AかBを聴いてから選ぶ';
 }
 
 // ---- 結果 ----
@@ -490,8 +499,8 @@ function drawAll() {
 document.querySelector('.out').addEventListener('click', async e => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
   const t = out[b.dataset.copy]; $('out').dataset.kind = b.dataset.copy; $('out').value = t;
-  try { await navigator.clipboard.writeText(t); toast('コピーしました'); }
-  catch (err) { $('out').focus(); $('out').select(); toast('長押しでコピーしてください'); }
+  try { await navigator.clipboard.writeText(t); toast('数値をコピーしました。使い方は数値欄の下へ'); }
+  catch (err) { $('out').focus(); $('out').select(); toast('コピーできませんでした。数値欄を選んでコピーしてください'); }
 });
 let toastTimer;
 function toast(msg) { $('toast').textContent = msg; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 1600); }

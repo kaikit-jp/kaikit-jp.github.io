@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ビビり音チェック｜音の高さをゆっくり変えてビビる周波数を探す | KAIKIT</title>
+<title>ビビり音チェック｜ビリビリ鳴る周波数と場所を探す | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="低い音の高さを少しずつ動かして、車のドアや部屋の物、スピーカーがビビる周波数を探せます。止めた高さで鳴らし続けて、場所を探せます。ブラウザだけで動きます。">
+<meta name="description" content="低音を鳴らすと、どこかがビリビリしませんか？ビビり音チェックで20〜200 Hzの音を試して、気になる周波数と鳴っている場所を探してみてください。">
 <meta property="og:title" content="ビビり音チェック">
-<meta property="og:description" content="低い音の高さを少しずつ動かして、車のドアや部屋の物、スピーカーがビビる周波数を探せます。止めた高さで鳴らし続けて、場所を探せます。ブラウザだけで動きます。">
+<meta property="og:description" content="低音を鳴らすと、どこかがビリビリしませんか？ビビり音チェックで20〜200 Hzの音を試して、気になる周波数と鳴っている場所を探してみてください。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit-jp.github.io/rattle/">
 <meta property="og:url" content="https://kaikit-jp.github.io/rattle/">
@@ -94,57 +94,60 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 .info details p{color:var(--sub)}
 .info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
+.intro{display:grid;gap:6px;margin:0 0 24px}.intro p{margin:0;line-height:1.7}.intro p+p{font-size:13px;color:var(--sub)}
 </style>
 </head>
 <body>
 
 <div class="app">
   <header class="top"><h1>ビビり音チェック</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <div class="intro">
+  <p>低音でどこかがビリビリするけど、場所がわかんないですよね。周波数（音の高さ）を変えながら探してみましょう！</p>
+  <p>端末の音量を下げ、聞こえなくても上げすぎずに短い時間で試してください。</p>
+  </div>
   <main class="main">
     <div class="bar">
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="30"></label>
     </div>
     <section>
       <div class="tune">
-        <button id="dn" aria-label="1Hz下げる">−1</button>
+        <button id="dn" aria-label="周波数を1 Hz下げる">−1</button>
         <p class="hz"><span id="hz">20</span><small>Hz</small></p>
-        <button id="up" aria-label="1Hz上げる">+1</button>
+        <button id="up" aria-label="周波数を1 Hz上げる">+1</button>
       </div>
       <input id="f" type="range" min="20" max="200" step="1" value="20" aria-label="周波数">
     </section>
     <section>
-      <button class="play" id="play">再生</button>
+      <button class="play" id="play">音を鳴らす</button>
       <div class="pads">
         <button id="auto" aria-pressed="false">ゆっくり上げる</button>
-        <button id="rec">記録</button>
+        <button id="rec">周波数を記録</button>
       </div>
       <ul class="marks" id="marks"></ul>
     </section>
   </main>
 </div>
 <section class="info">
-  <h2>使い方</h2>
+  <h2>ビリビリ鳴るところを探すには</h2>
   <ol>
-    <li>端末の音量を小さくしてから始め、少しずつ上げます。</li>
-    <li>「ゆっくり上げる」を押すと、低い音の高さが少しずつ上がります。物がビリビリ鳴ったら「ここで止める」を押します。</li>
-    <li>「−1」「+1」で1Hzずつ動かして、いちばん大きく鳴る高さに合わせます。「記録」を押すと、その高さが残ります。</li>
-    <li>その高さで鳴らし続けたまま、鳴っていそうな所を手で軽く押さえます。押さえて止まった所が、鳴っている場所です。</li>
+    <li>調べたいスピーカーにつないで、「ゆっくり上げる」を押します。</li>
+    <li>ビビり音がしたら「この周波数で固定」を押します。「−1」「+1」で少しずつ合わせてもOKです。</li>
+    <li>家具や内装など、鳴っていそうなところを軽く押さえてみてください。音が変わったところが、発生源の候補です。</li>
+    <li>「周波数を記録」で残した数字を押すと、その音をまた鳴らせます。終わったら「音を止める」を押してください。</li>
   </ol>
-  <h2>結果の見方</h2>
-  <p>ビビりは、特定の高さの音で物が強く揺れると起きることが多く、その音の高さは物ごとに違います。1つの場所が、いくつかの高さで鳴ることもあります。見つけた数字は書き留めておきます。</p>
-  <p>見つけた周波数の音量を下げると、ビビりが小さくなることがあります。ふだん使うイコライザーで、その数字に近い周波数を少し下げます。下げ方は<a href="/eq/">スピーカーEQ</a>で試せます。</p>
-  <p>車では、ドアの内張りや樹脂の部品がビビりやすい場所です。制振材を貼る方法などがありますが、対処法は車種や部品によって違うので、カー用品店やメーカーの案内を見てください。</p>
+  <h2>記録した数字はどう使う？</h2>
+  <p>気になる数字を記録して、鳴り方を比べてみてください。物の置き方や取り付けも確認してみましょう。記録はページを閉じたり再読み込みしたりすると消えるので、残したい数字はメモしておくと安心です。</p>
   <h2>よくある質問</h2>
-  <details><summary>車でも部屋でも使える？</summary><p>使えます。車では、スマホをBluetoothかケーブルでカーオーディオにつなぎ、車のスピーカーから鳴らします。部屋では、棚や窓、スピーカーを置いた台などのビビりも探せます。</p></details>
-  <details><summary>スピーカーそのものか、まわりの物か、見分けるには？</summary><p>鳴らしたまま、まわりの物を手で押さえてみます。押さえて音が止まれば、その物が鳴っています。スピーカーを別の場所に置いても同じ高さで鳴るなら、スピーカーそのものか、その取り付けを疑います。</p></details>
-  <details><summary>スマホのスピーカーで使える？</summary><p>スマホの本体スピーカーは低い音をほとんど出せないので、向いていません。調べたいスピーカーにつないで鳴らしてください。</p></details>
-  <details><summary>大きい音で長く鳴らしてよい？</summary><p>避けてください。同じ高さの音を大きく鳴らし続けると、スピーカーにも耳にも負担がかかります。場所を探す間だけ鳴らし、こまめに止めます。低い音はまわりの部屋にも届きやすいので、時間帯にも気をつけてください。</p></details>
-  <h2>関連ツール</h2>
-  <ul class="rel"><li><a href="/sweep/">スピーカー周波数テスト</a></li><li><a href="/eq/">スピーカーEQ</a></li></ul>
+  <details><summary>車でも部屋でも使えますか？</summary><p>車では停車中に、スマホをBluetoothかケーブルでカーオーディオにつなげばOKです。部屋では棚や窓、スピーカーを置いた台などを調べられます。</p></details>
+  <details><summary>スピーカー自体が鳴っているか分かりますか？</summary><p>このテストだけでは断定できません。振動板には触れず、まわりの物やスピーカーの置き場所を変えて、ビビり音を比べてみてください。</p></details>
+  <details><summary>スマホ本体のスピーカーでも試せますか？</summary><p>このテストの低音は、本体スピーカーでは十分に出ないことがあります。調べたいスピーカーにつないで試してください。</p></details>
+  <details><summary>200 Hzになっても音が続くのはなぜですか？</summary><p>自動で上がるのが終わっても、場所を探せるように音は続きます。音を消すときは「音を止める」を押してください。</p></details>
+  <h2>ほかの音も試したいときは</h2>
+  <ul class="rel"><li><a href="/sweep/">低音から高音まで試す</a></li><li><a href="/eq/">スピーカーEQで音を調整する</a></li></ul>
 </section>
 <footer class="foot">
-  <a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
-  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
 </footer>
 
 <script>
@@ -181,7 +184,7 @@ function play() {
   shape.gain.cancelScheduledValues(0); shape.gain.setValueAtTime(safe(hz), t);
   g.cancelScheduledValues(t); g.setValueAtTime(0, t); g.linearRampToValueAtTime(level(), t + 0.4);
   osc.start(t);
-  $('play').textContent = '停止';
+  $('play').textContent = '音を止める';
   // 鳴らし続けて場所を探す間、画面を消さない
   try { navigator.wakeLock.request('screen').then(l => lock = l, () => {}); } catch (e) {}
 }
@@ -192,7 +195,7 @@ function stop() {
   const t = ctx.currentTime, g = master.gain;
   g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + 0.1);
   osc.stop(t + 0.12); osc = null;
-  $('play').textContent = '再生';
+  $('play').textContent = '音を鳴らす';
   if (lock) { lock.release().catch(() => {}); lock = null; }
 }
 
@@ -207,7 +210,7 @@ function set(f) {
 function auto(on) {
   clearInterval(timer);
   $('auto').setAttribute('aria-pressed', on);
-  $('auto').textContent = on ? 'ここで止める' : 'ゆっくり上げる';
+  $('auto').textContent = on ? 'この周波数で固定' : 'ゆっくり上げる';
   if (!on) return;
   if (hz >= MAX) set(MIN);
   play();

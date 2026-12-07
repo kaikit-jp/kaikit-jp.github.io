@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>モスキート音テスト｜高い音が何Hzまで聞こえるか確かめる | KAIKIT</title>
+<title>モスキート音テスト｜高い音がどこまで聞こえるか試す | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="8,000Hzから少しずつ高い音を鳴らして、何Hzまで聞こえるかを確かめられます。聴力の検査ではありません。ブラウザだけで動きます。">
+<meta name="description" content="高い音、どこまで聞こえますか？モスキート音テストで8,000 Hzから順に試せます。結果は機器や音量でも変わる目安で、聴力や耳の年齢を判定する検査ではありません。">
 <meta property="og:title" content="モスキート音テスト">
-<meta property="og:description" content="8,000Hzから少しずつ高い音を鳴らして、何Hzまで聞こえるかを確かめられます。聴力の検査ではありません。ブラウザだけで動きます。">
+<meta property="og:description" content="高い音、どこまで聞こえますか？モスキート音テストで8,000 Hzから順に試せます。結果は機器や音量でも変わる目安で、聴力や耳の年齢を判定する検査ではありません。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit-jp.github.io/mosquito/">
 <meta property="og:url" content="https://kaikit-jp.github.io/mosquito/">
@@ -96,50 +96,49 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 
 <div class="app">
   <header class="top"><h1>モスキート音テスト</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <p>高い音、自分はどこまで聞こえるか気になりますよね！ 8,000 Hzから少しずつ高くしていきます。病院の検査ではないので、気軽に試してみてください。</p>
+  <p class="note">端末の音量は小さくして、聞こえなくても上げないでください。</p>
   <main class="main">
     <div class="bar">
-      <div class="seg" id="ear" role="group" aria-label="耳">
+      <div class="seg" id="ear" role="group" aria-label="音を鳴らす耳">
         <button aria-pressed="true" data-ear="both">両耳</button>
-        <button aria-pressed="false" data-ear="L">左</button>
-        <button aria-pressed="false" data-ear="R">右</button>
+        <button aria-pressed="false" data-ear="L">左耳</button>
+        <button aria-pressed="false" data-ear="R">右耳</button>
       </div>
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="30"></label>
     </div>
     <div class="meter" aria-live="polite">
       <p class="num"><b id="hz">8,000</b>Hz</p>
-      <p class="note" id="note"></p>
+      <p class="note" id="note">まだ試していません</p>
       <div class="scale" aria-hidden="true"><i id="fill"></i></div>
     </div>
     <div class="pads">
-      <button id="start">スタート</button>
+      <button id="start">テストを始める</button>
       <button id="yes" hidden>聞こえる</button>
       <button id="no" hidden>聞こえない</button>
     </div>
   </main>
 </div>
 <section class="info">
-  <h2>使い方</h2>
+  <h2>聞こえたら、ボタンで答えてください</h2>
   <ol>
-    <li>端末の音量を小さくして、イヤホンかヘッドホンを着けます。</li>
-    <li>「スタート」を押すと、8,000Hzから少しずつ高い音になります。そのたびに「聞こえる」か「聞こえない」で答えます。</li>
-    <li>聞こえなくなったところで終わり、聞こえたいちばん高い音の周波数が表示されます。</li>
-    <li>片耳ずつ試すときは、始める前に「左」か「右」を選びます。</li>
+    <li>イヤホンかヘッドホンを着けて、「テストを始める」を押します。</li>
+    <li>「聞こえる」を押すたびに音が高くなります。「聞こえない」を押すと終了です。</li>
+    <li>片耳ずつなら、ステレオのイヤホンで「左耳」「右耳」を選んで試してみてください。端末のモノラル音声はオフにして、音量はそろえればOKです。</li>
+    <li>やり直すなら「最初から試す」を押します。途中でやめるときは、別の画面に切り替えてください。</li>
   </ol>
-  <h2>結果の見方</h2>
-  <p>表示される数字は、その機器とその音量で聞こえたいちばん高い音の周波数です。人の耳に聞こえる音の上限は目安として20,000Hzほどと言われますが、どこまで聞こえるかは人によって違います。モスキート音は、17,000Hz前後のとても高い音を指すことが多い言葉です。</p>
-  <p>数字は、イヤホンや端末、音量、まわりの音で変わります。聞こえないのが機器のせいか耳のせいかは、このテストだけでは見分けられません。機器が出せる音の範囲は、<a href="/sweep/">スピーカー周波数テスト</a>で低い音から順に聴いて確かめられます。</p>
+  <h2>結果は、この環境での聞こえ方です</h2>
+  <p>数字は「聞こえる」と答えた最後の周波数（音の高さ）です。最初から聞こえなければ上限は未判定、最後まで聞こえたらテストの上限まで聞こえた、という意味です。イヤホンや端末、音量でも変わるので、今の環境での目安として見てみてください。</p>
   <h2>よくある質問</h2>
-  <details><summary>聴力の検査の代わりになる？</summary><p>なりません。このページは、聞こえた音の高さを数字で出すだけで、耳の状態は判定しません。聞こえにくい、耳鳴りがするなど、耳のことで気になることがあれば、耳鼻咽喉科で相談してください。</p></details>
-  <details><summary>スマホのスピーカーで試せる？</summary><p>試せますが、スマホやPCの本体スピーカーは高い音を出せないことがあり、その場合は数字が低く出ます。イヤホンかヘッドホンの方が向いています。</p></details>
-  <details><summary>音量はどのくらい？</summary><p>小さめで十分です。高い音は聞こえにくいだけで、音は出ています。聞こえないからといって、音量を大きく上げないでください。WHOは、イヤホンやヘッドホンの音量を最大の60%以下にすることを勧めています。</p></details>
-  <details><summary>左右で結果が違った</summary><p>左右で差が出ることはあります。イヤホンの左右の差が原因のこともあるので、別のイヤホンでも試してみてください。気になるときは、耳鼻咽喉科で相談してください。</p></details>
-  <details><summary>聞こえない音は、本当に鳴っている？</summary><p>機器が出せる範囲なら鳴っています。ただ、機器がどこまで高い音を出せるかは機器ごとに違います。別のイヤホンで試して数字が上がるなら、前の機器が出せていなかった可能性があります。</p></details>
-  <h2>関連ツール</h2>
-  <ul class="rel"><li><a href="/sweep/">スピーカー周波数テスト</a></li><li><a href="/mic/">マイクテスト</a></li></ul>
+  <details><summary>スマホのスピーカーでも試せる？</summary><p>試せます。イヤホンやヘッドホンでも試して、聞こえ方を比べてみましょう。</p></details>
+  <details><summary>左右の結果が違ったら？</summary><p>まずはイヤホンの着け方や端末の左右バランスを確認して、同じ音量で試してみてください。</p></details>
+  <details><summary>聞こえないときも、音は出ている？</summary><p>ページで音を作っていても、機器によっては高い音が十分に出ないことがあります。</p></details>
+  <h2>低い音も試したいときは</h2>
+  <ul class="rel"><li><a href="/sweep/">スピーカー周波数テストで試す</a></li></ul>
 </section>
 <footer class="foot">
-  <a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
-  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
 </footer>
 
 <script>
@@ -186,11 +185,11 @@ function play(f) {
 function show() {
   const done = i < 0, f = done ? heard || steps[0] : steps[i];
   $('hz').textContent = f.toLocaleString('en-US');
-  $('note').textContent = done && ran ? (heard ? 'まで聞こえた' : 'が聞こえなかった') : '';
+  $('note').textContent = done && ran ? (heard ? (heard === steps[steps.length - 1] ? 'テストした上限まで聞こえました' : 'ここまで「聞こえる」と答えました') : '最初の8,000 Hzで「聞こえる」の回答がありませんでした。上限は未判定です') : done ? 'まだ試していません' : '今の音は聞こえますか？';
   const k = done ? steps.indexOf(heard) : i;
   $('fill').style.width = (k < 0 ? 0 : (k + 1) / steps.length * 100) + '%';
   $('start').hidden = !done; $('yes').hidden = $('no').hidden = done;
-  $('start').textContent = ran ? 'もう一度' : 'スタート';
+  $('start').textContent = ran ? '最初から試す' : 'テストを始める';
 }
 
 // 次の高さへ。続けて押しても1段ずつしか進まないよう、鳴り始めて0.7秒は「聞こえる」を受けつけない

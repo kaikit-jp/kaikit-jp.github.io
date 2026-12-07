@@ -6,9 +6,9 @@
 <title>スピーカーチェック｜左右と逆相を音で確かめる | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="左だけ・右だけの音と、正相・逆相の音を鳴らし分けて、スピーカーの左右のつなぎ間違いと＋−の逆配線を確かめられます。ブラウザだけで動きます。">
+<meta name="description" content="スピーカーの左右、合ってる？ スピーカーチェックで左だけ・右だけの音を鳴らして確かめてみてください。正相と逆相の聞こえ方も、ブラウザで比べられます。">
 <meta property="og:title" content="スピーカーチェック">
-<meta property="og:description" content="左だけ・右だけの音と、正相・逆相の音を鳴らし分けて、スピーカーの左右のつなぎ間違いと＋−の逆配線を確かめられます。ブラウザだけで動きます。">
+<meta property="og:description" content="スピーカーの左右、合ってる？ スピーカーチェックで左だけ・右だけの音を鳴らして確かめてみてください。正相と逆相の聞こえ方も、ブラウザで比べられます。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit-jp.github.io/check/">
 <meta property="og:url" content="https://kaikit-jp.github.io/check/">
@@ -84,58 +84,63 @@ h2{font-size:13px;color:var(--sub);font-weight:500;margin:0}
 .info details p{color:var(--sub)}
 .info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
+.intro{display:grid;gap:6px;margin:0 0 24px}.intro p{margin:0;line-height:1.7}.intro p+p{font-size:13px;color:var(--sub)}
 </style>
 </head>
 <body>
 
 <div class="app">
   <header class="top"><h1>スピーカーチェック</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <div class="intro">
+  <p>スピーカーの左右、合ってるか不安ですよね。別々に音を鳴らせば確かめられます！</p>
+  <p>まず端末の音量を小さくしてから試してください。</p>
+  </div>
   <div class="main">
     <div class="bar">
       <div class="seg" id="tone">
-        <button aria-pressed="true" data-low="0">ノイズ</button>
+        <button aria-pressed="true" data-low="0">ザーッという音</button>
         <button aria-pressed="false" data-low="1">低音</button>
       </div>
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="35"></label>
     </div>
     <section>
-      <h2>左右</h2>
+      <h2>左右の接続を確認</h2>
       <div class="pads">
-        <button data-m="L" aria-pressed="false">左</button>
-        <button data-m="both" aria-pressed="false">両方</button>
-        <button data-m="R" aria-pressed="false">右</button>
+        <button data-m="L" aria-pressed="false">左だけ</button>
+        <button data-m="both" aria-pressed="false">左右両方</button>
+        <button data-m="R" aria-pressed="false">右だけ</button>
       </div>
     </section>
     <section>
-      <h2>逆相チェック</h2>
+      <h2>正相と逆相を聴き比べる</h2>
       <div class="pads two">
         <button data-m="in" aria-pressed="false">正相</button>
         <button data-m="inv" aria-pressed="false">逆相</button>
       </div>
-      <p class="hint">正相の方が低音が太く、音が真ん中から聞こえれば正常です</p>
     </section>
   </div>
 </div>
-<section class="info">
+<section class="info" id="howto">
   <h2>使い方</h2>
   <ol>
-    <li>音量を小さめにして、「左」を押します。左のスピーカーだけから音が出るか確かめます。同じボタンをもう一度押すと止まります。</li>
-    <li>「右」と「両方」も同じように確かめます。</li>
-    <li>「正相」と「逆相」を交互に押して、聞こえ方を比べます。違いが分かりにくいときは「低音」に切り替えます。</li>
+    <li>「左だけ」を押して、左のスピーカーから聞こえるか確かめます。「右だけ」「左右両方」も試してみてください。</li>
+    <li>左右のスピーカーの間に座って、「正相」と「逆相」を交互に押します。同じ位置で、音のまとまりや低音を比べてみてください。</li>
+    <li>違いが分かりにくければ「低音」に切り替えます。止めるときは、鳴らしているボタンをもう一度押してください。</li>
   </ol>
-  <h2>結果の見方</h2>
-  <p>押したボタンと同じ側のスピーカーから音が出れば、左右の接続は合っています。逆相の方が低音が太く聞こえるときは、どちらか1台のスピーカーで、＋と−が逆につながっている可能性があります。スピーカーの裏の端子とケーブルの印（色や線）を見て、左右でそろえてください。</p>
+  <h2>思った側から聞こえなかったら</h2>
+  <p>出力先や左右バランス、モノラル設定を確認して、スピーカーの置き場所やケーブルのL・Rも見てみてください。</p>
+  <h2>逆相の方が低音を感じるときは</h2>
+  <p>アンプにつなぐスピーカーなら、先に機器の電源を切って、＋同士・−同士がつながっているか確認してみてください。部屋や座る位置でも聞こえ方は変わるので、違いだけで故障とは決められません。</p>
   <h2>よくある質問</h2>
-  <details><summary>左右が逆だった。どこを見る？</summary><p>まず、左右のスピーカーの置き場所が入れ替わっていないかを見ます。次に、アンプやPCの「L」「R」の端子に、ケーブルが逆に差さっていないかを確かめます。</p></details>
-  <details><summary>「低音」は何のため？</summary><p>200Hz以下の低い音だけを鳴らします。正相と逆相の違いは低い音で分かりやすいので、ノイズで違いが分かりにくいときに使います。</p></details>
-  <details><summary>ヘッドホンでも使える？</summary><p>左右の確認に使えます。ヘッドホンでは、正しくつながっていても逆相の音は頭の中でぼやけたように聞こえます。正相の方が自然に聞こえれば問題ありません。</p></details>
-  <details><summary>Bluetoothのスピーカーでも使える？</summary><p>使えます。ただ、1台で鳴らすスピーカーには、左右の音をまとめて鳴らすものもあります。その場合は、左でも右でも同じように聞こえます。</p></details>
-  <h2>関連ツール</h2>
-  <ul class="rel"><li><a href="/sweep/">スピーカー周波数テスト</a></li><li><a href="/eq/">スピーカーEQ</a></li></ul>
+  <details><summary>「低音」にすると何が変わりますか？</summary><p>低い音だけが鳴ります。「ザーッという音」で正相と逆相の違いが分かりにくいときにどうぞ。</p></details>
+  <details><summary>イヤホンやヘッドホンでも試せますか？</summary><p>はい、左右の確認に使えます。Lを左耳、Rを右耳に着ければOKです。</p></details>
+  <details><summary>Bluetoothスピーカーだと左右が同じに聞こえますか？</summary><p>1台で左右の音をまとめて鳴らす機種なら、同じように聞こえることがあります。ステレオのペアで使っているなら、左右の割り当ても確認してみてください。</p></details>
+  <h2>次に確かめたいことは？</h2>
+  <ul class="rel"><li><a href="/sweep/">低音から高音まで試す：スピーカー周波数テスト</a></li><li><a href="/eq/">音の好みを調整する：スピーカーEQ</a></li></ul>
 </section>
 <footer class="foot">
-  <a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
-  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+  <a href="/#tools">ツール一覧に戻る</a><a href="#howto">使い方</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援（OFUSE）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・自動化の実績</a></span>
 </footer>
 
 <script>
