@@ -6,9 +6,9 @@
 <title>モスキート音テスト｜高い音がどこまで聞こえるか試す | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="高い音、どこまで聞こえますか？モスキート音テストで8,000 Hzから順に試せます。結果は機器や音量でも変わる目安で、聴力や耳の年齢を判定する検査ではありません。">
+<meta name="description" content="高い音、どこまで聞こえますか？モスキート音テストで8,000 Hzから順に試せます。聞こえた高さと耳年齢の目安が出ます。スピーカーやイヤホン、音量でも変わる目安で、病院の聴力検査ではありません。">
 <meta property="og:title" content="モスキート音テスト">
-<meta property="og:description" content="高い音、どこまで聞こえますか？モスキート音テストで8,000 Hzから順に試せます。結果は機器や音量でも変わる目安で、聴力や耳の年齢を判定する検査ではありません。">
+<meta property="og:description" content="高い音、どこまで聞こえますか？モスキート音テストで8,000 Hzから順に試せます。聞こえた高さと耳年齢の目安が出ます。スピーカーやイヤホン、音量でも変わる目安で、病院の聴力検査ではありません。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit-jp.github.io/mosquito/">
 <meta property="og:url" content="https://kaikit-jp.github.io/mosquito/">
@@ -39,17 +39,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* 耳と音量 */
-.bar{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--fill);border-radius:10px;padding:3px;flex:none}
 .seg button{padding:8px 12px;border-radius:8px;font-size:14px;color:var(--sub)}
 .seg button[aria-pressed="true"]{background:var(--bg);color:var(--fg);font-weight:600}
-.vol{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
+.vol{flex:1 1 180px;min-width:0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
 input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 
 /* いまの高さ・結果 */
 .meter{display:flex;flex-direction:column;gap:10px;padding-top:8px}
 .num{margin:0;display:flex;align-items:baseline;gap:8px;font-size:18px;color:var(--sub)}
 .num b{font-size:64px;line-height:1.05;color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.age{margin:0;font-size:16px}
+.age-note{margin:0;font-size:13px;color:var(--sub)}
 .note{margin:0;min-height:24px;font-size:15px;color:var(--sub)}
 .scale{height:8px;border-radius:99px;background:var(--fill);overflow:hidden;margin-top:6px}
 .scale i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
@@ -107,6 +109,8 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
     </div>
     <div class="meter" aria-live="polite">
       <p class="num"><b id="hz">8,000</b>Hz</p>
+      <p class="age" id="age" hidden>耳年齢の目安：<b id="age-value"></b></p>
+      <p class="age-note" id="age-note" hidden>よく言われる目安です。スピーカーやイヤホンの性能、音量でかなり変わります。</p>
       <p class="note" id="note">まだ試していません</p>
       <div class="scale" aria-hidden="true"><i id="fill"></i></div>
     </div>
@@ -122,7 +126,7 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
   <ol>
     <li>イヤホンかヘッドホンをつけて、音量を小さめにして「テストを始める」。8,000 Hzから始まります。</li>
     <li>聞こえたら「聞こえる」、聞こえなかったら「聞こえない」。「聞こえる」を押すたびに音が高くなります。</li>
-    <li>最後に聞こえた音の高さ（周波数）が出ます。イヤホンや音量でも変わるので、目安として見てください。</li>
+    <li>最後に聞こえた音の高さ（周波数）と、耳年齢の目安が出ます。スピーカーやイヤホンの性能、音量でも変わるので、目安として見てください。</li>
   </ol>
   <p>左右を別々に試すときは、「左耳」「右耳」を切り替えてから「最初から試す」を押してください。病院の聴力検査ではないので、気軽に試してみてください。聞こえないからといって、音量は上げないでください。</p>
   <h2>低い音も試したいときは</h2>
@@ -177,6 +181,8 @@ function play(f) {
 function show() {
   const done = i < 0, f = done ? heard || steps[0] : steps[i];
   $('hz').textContent = f.toLocaleString('en-US');
+  $('age').hidden = $('age-note').hidden = !(done && ran && heard > 0);
+  $('age-value').textContent = heard >= 18000 ? '10代くらい' : heard >= 17000 ? '20代前半くらい' : heard >= 16000 ? '20代後半くらい' : heard >= 15000 ? '30代くらい' : heard >= 14000 ? '40代くらい' : heard >= 12000 ? '50代くらい' : heard >= 10000 ? '50〜60代くらい' : heard >= 8000 ? '60代以上くらい' : '';
   $('note').textContent = done && ran ? (heard ? (heard === steps[steps.length - 1] ? 'テストした上限まで聞こえました' : 'ここまで「聞こえる」と答えました') : '最初の8,000 Hzで「聞こえる」の回答がありませんでした。上限は未判定です') : done ? 'まだ試していません' : '今の音は聞こえますか？';
   const k = done ? steps.indexOf(heard) : i;
   $('fill').style.width = (k < 0 ? 0 : (k + 1) / steps.length * 100) + '%';

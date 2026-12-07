@@ -39,8 +39,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* 音量 */
-.bar{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.vol{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.vol{flex:1 1 180px;min-width:0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
 input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 
 /* 結果 */
@@ -184,6 +184,11 @@ function tap(ts) {
   if (k < 0 || k >= N || taps[k] !== null) return;
   taps[k] = (t - (k + LEAD) * GAP) * 1000;
   $('dots').children[k].className = 'on';
+  const v = taps.filter(x => x !== null).sort((a, b) => a - b), n = v.length;
+  const c = Math.floor(n / 5), m = v.slice(c, n - c);
+  $('ms').textContent = Math.round(m.reduce((s, x) => s + x, 0) / m.length);
+  $('ms').classList.remove('none');
+  $('note').textContent = `途中経過（${n}/${N}回）`;
 }
 
 // 外れたタップに引っぱられないよう、上下2割ずつを除いて平均とばらつき（標準偏差）を出す
@@ -208,8 +213,10 @@ function finish(abort) {
 function show() {
   const r = results[results.length - 1];
   const has = r && !run && !short;
-  $('ms').textContent = has ? r.mean : '–'; $('ms').classList.toggle('none', !has);
-  $('note').textContent = run ? '聞こえるたびに1回ずつタップしてください' : short ? '有効なタップが8回未満でした。もう一度測ってみてください' : r ? 'ばらつき：±' + r.sd + ' ms' : 'まだ結果はありません。画面を離れた回は数えません';
+  if (!run || !taps.some(x => x !== null)) {
+    $('ms').textContent = has ? r.mean : '–'; $('ms').classList.toggle('none', !has);
+    $('note').textContent = run ? '聞こえるたびに1回ずつタップしてください' : short ? '有効なタップが8回未満でした。もう一度測ってみてください' : r ? 'ばらつき：±' + r.sd + ' ms' : 'まだ結果はありません。画面を離れた回は数えません';
+  }
   $('tap').textContent = run ? 'タップ' : results.length || short ? 'もう一度測る' : '測定を始める';
   $('tap').classList.toggle('on', run);
   if (run) [...$('dots').children].forEach(d => d.className = '');

@@ -40,8 +40,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* 音量 */
-.bar{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.vol{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.vol{flex:1 1 180px;min-width:0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
 input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 
 /* いまの周波数 */
@@ -66,6 +66,10 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 .pads button:disabled span{color:var(--sub)}
 .pads button.set:disabled span{color:var(--on-accent)}
 .pads button:not(:disabled):active{transform:scale(.97)}
+.tone{grid-column:1/-1;padding-top:24px;border-top:1px solid var(--line)}
+.tone h2{margin:0;font-size:16px}
+.tone-controls{display:flex;align-items:center;gap:12px}
+.tone-controls button{flex:0 0 44px;height:44px;border-radius:12px;background:var(--fill);font-size:22px}
 
 .foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
 .foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
@@ -121,6 +125,16 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
         <button id="hi" disabled><span>② 聞こえなくなったら記録</span><b>—</b></button>
       </div>
     </section>
+    <section class="tone" aria-labelledby="tone-label">
+      <h2 id="tone-label">好きな高さで鳴らす</h2>
+      <p class="hz"><span id="tone-hz">1,000</span><small>Hz</small></p>
+      <div class="tone-controls">
+        <button id="tone-down" aria-label="半音下げる">−</button>
+        <input id="tone-freq" type="range" min="0" max="1000" step="any" value="566.3233348" aria-label="音の高さ" aria-valuetext="1,000 Hz">
+        <button id="tone-up" aria-label="半音上げる">+</button>
+      </div>
+      <button class="play" id="tone-play" aria-pressed="false">鳴らす</button>
+    </section>
   </main>
 </div>
 <section class="info" id="howto">
@@ -130,6 +144,8 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
     <li>聞こえ始めたら①、聞こえなくなったら②を押します。</li>
     <li>ボタンに残った数字が、今の機器と音量で聞こえた範囲の目安です。もう一度「再生」を押すとやり直せます。</li>
   </ol>
+  <p>「好きな高さで鳴らす」は、スライダーや−/+で高さを選び、「鳴らす」を押します。鳴らしながら高さも変えられます。</p>
+  <p>出せる音の範囲は、スピーカーやイヤホンの性能で変わります。</p>
   <p>聞こえなくても、音量は上げないでください。高い音は大きくしても聞こえないことが多いです。</p>
   <h2>ほかに気になる音があれば</h2>
   <ul class="rel"><li><a href="/rattle/">物がビリビリ鳴ったら：ビビり音チェック</a></li><li><a href="/check/">左右が気になったら：スピーカーチェック</a></li><li><a href="/eq/">音の好みを調整する：スピーカーEQ</a></li></ul>
@@ -144,6 +160,7 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 const F0 = 20, F1 = 20000, DUR = 20;
 const $ = id => document.getElementById(id);
 let ctx, master, osc = null, t0 = 0, raf = 0, now = F0;
+let tone = null, toneGain, toneHz = 1000;
 const marks = { lo: null, hi: null };
 
 // iPhone：マナーモードでも鳴らす（Safari 16.4以降）
@@ -164,6 +181,7 @@ function init() {
 }
 
 function start() {
+  stopTone();
   init(); if (ctx.state !== 'running') ctx.resume();
   const t = ctx.currentTime + 0.05, g = master.gain;
   osc = ctx.createOscillator();
@@ -196,6 +214,44 @@ function stop() {
   $('play').textContent = '再生';
 }
 
+function setTone(f) {
+  toneHz = Math.min(F1, Math.max(F0, f));
+  $('tone-freq').value = Math.log(toneHz / F0) / Math.log(F1 / F0) * 1000;
+  $('tone-hz').textContent = fmt(toneHz);
+  $('tone-freq').setAttribute('aria-valuetext', fmt(toneHz) + ' Hz');
+  if (tone) {
+    const t = ctx.currentTime;
+    tone.frequency.setTargetAtTime(toneHz, t, 0.02);
+    toneGain.gain.setTargetAtTime(level() * safe(toneHz), t, 0.02);
+  }
+}
+
+function startTone() {
+  if (osc) stop();
+  init(); if (ctx.state !== 'running') ctx.resume();
+  const t = ctx.currentTime;
+  tone = ctx.createOscillator(); toneGain = ctx.createGain();
+  tone.frequency.setValueAtTime(toneHz, t);
+  toneGain.gain.setValueAtTime(0, t);
+  toneGain.gain.setTargetAtTime(level() * safe(toneHz), t, 0.02);
+  tone.connect(toneGain); toneGain.connect(ctx.destination);
+  tone.start(t);
+  $('tone-play').textContent = '止める';
+  $('tone-play').setAttribute('aria-pressed', 'true');
+}
+
+function stopTone() {
+  if (tone) {
+    const t = ctx.currentTime, o = tone, g = toneGain;
+    g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + 0.08);
+    o.onended = () => { o.disconnect(); g.disconnect(); };
+    o.stop(t + 0.1);
+    tone = null;
+  }
+  $('tone-play').textContent = '鳴らす';
+  $('tone-play').setAttribute('aria-pressed', 'false');
+}
+
 // 聞こえている音の高さ（出力の遅れの分だけ戻す）
 function tick() {
   const s = ctx.currentTime - t0 - (ctx.outputLatency || ctx.baseLatency || 0);
@@ -221,13 +277,18 @@ function mark(k) {
 $('play').addEventListener('click', () => osc ? stop() : start());
 $('lo').addEventListener('click', () => mark('lo'));
 $('hi').addEventListener('click', () => mark('hi'));
+$('tone-freq').addEventListener('input', () => setTone(F0 * (F1 / F0) ** ($('tone-freq').value / 1000)));
+$('tone-down').addEventListener('click', () => setTone(toneHz / 2 ** (1 / 12)));
+$('tone-up').addEventListener('click', () => setTone(toneHz * 2 ** (1 / 12)));
+$('tone-play').addEventListener('click', () => tone ? stopTone() : startTone());
 $('vol').addEventListener('input', () => {
+  if (tone) toneGain.gain.setTargetAtTime(level() * safe(toneHz), ctx.currentTime, 0.05);
   if (!osc) return;
   const t = ctx.currentTime, g = master.gain;
   g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.setTargetAtTime(level(), t, 0.05);
 });
 // 画面を離れたら止める
-document.addEventListener('visibilitychange', () => { if (document.hidden && osc) stop(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (osc) stop(); stopTone(); } });
 </script>
 </body>
 </html>
