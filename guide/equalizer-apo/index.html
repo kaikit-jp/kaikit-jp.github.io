@@ -77,25 +77,25 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
   <h1>Equalizer APOの使い方</h1>
   <p class="by"><time datetime="2026-12-06">公開日 2026年12月6日</time>　KAIKIT</p>
 
-  <p class="lead">Equalizer APOは、Windowsで使える無料のイコライザーです。選んだ機器から出る音全体にかかるので、ブラウザや音楽アプリの音にまとめて効きます。このページでは、入れ方、出力先の選び方、設定の入れ方、元に戻す方法を書きます。</p>
+  <p class="lead">Equalizer APOは、Windowsで使える無料のイコライザーです。選んだ機器から出る音全体にかかるので、ブラウザや音楽アプリの音にまとめて効きます。インストールから出力先の選択、設定、元に戻す手順までを説明します。</p>
   <p>手順は公式の説明と、2026年12月時点の最新版1.4.2までの更新履歴をもとにしています。画面や名前はバージョンで違うことがあります。</p>
 
   <h2>入れ方</h2>
   <ol class="steps">
-    <li>公式の配布ページ（<a href="https://sourceforge.net/projects/equalizerapo/" target="_blank" rel="noopener">SourceForgeのEqualizer APO</a>）からインストーラーを落とします。多くのPCは、名前に「x64」が入ったものです。Windowsの「設定」→「システム」→「バージョン情報」の「システムの種類」で確かめられます。</li>
-    <li>インストーラーを開いて進めます。インストール先は変えなくてかまいません。このページは標準の <code>C:\Program Files\EqualizerAPO</code> で説明します。</li>
+    <li>公式の配布ページ（<a href="https://sourceforge.net/projects/equalizerapo/" target="_blank" rel="noopener">SourceForgeのEqualizer APO</a>）からインストーラーを落とします。多くのPCでは、名前に「x64」が入ったインストーラーを使います。Windowsの「設定」→「システム」→「バージョン情報」の「システムの種類」で確かめられます。</li>
+    <li>インストーラーを開いて進めます。インストール先は変えなくてかまいません。このページでは、標準のインストール先である <code>C:\Program Files\EqualizerAPO</code> を使って説明します。</li>
     <li>途中で、どの機器に入れるかを選ぶ画面が出ます。1.4からは「Device Selector」、それより前は「Configurator」という名前です。選び方は次の章に書きます。</li>
     <li>再起動をうながされたら、再起動します。Windowsの音のサービスが起動し直すまで効きません。</li>
     <li>音を鳴らして確かめます。入れた直後は見本の設定が入っていて、音量が少し下がり、低音が少し上がります。</li>
   </ol>
 
   <h2>出力先の選び方</h2>
-  <p>Equalizer APOは、選んだ機器にだけかかります。ふだん音を出している機器を選んでください。どれか分からなければ、Windowsの「設定」→「システム」→「サウンド」の「出力」で選ばれている機器です。</p>
+  <p>Equalizer APOは、選んだ機器にだけかかります。ふだん音を出している機器を選んでください。どれか分からなければ、Windowsの「設定」→「システム」→「サウンド」の「出力」で選ばれている機器を確認してください。</p>
   <p>PCのスピーカー、HDMIでつないだモニター、USBやBluetoothの機器は、それぞれ別の機器として並びます。スピーカーとヘッドホンを使い分けるなら、両方を選んでもかまいません。あとから足すときは、インストール先のフォルダにあるDevice Selector（古い版はConfigurator.exe）を開き直します。</p>
 
   <h2>Configuration Editorで設定する</h2>
-  <p>Equalizer APOの設定は、<code>C:\Program Files\EqualizerAPO\config\config.txt</code> という文字のファイルに書かれています。保存した時点で音に反映されるので、設定を変えるたびの再起動は要りません。</p>
-  <p>このファイルを画面で編集するのが、付属の「Configuration Editor」です。スタートメニューで「Configuration Editor」と探すと出てきます。行ごとの設定をつまみや欄で動かせるほか、行を文字のまま書き換えることもできます。「Instant mode」がオンなら、変えたそばから保存されます。</p>
+  <p>Equalizer APOの設定は、<code>C:\Program Files\EqualizerAPO\config\config.txt</code> というテキストファイルに書かれています。保存した時点で音に反映されるので、設定を変えるたびの再起動は要りません。</p>
+  <p>このファイルは、付属の「Configuration Editor」で編集できます。スタートメニューで「Configuration Editor」と探すと出てきます。行ごとの設定はつまみや入力欄で変えられるほか、テキストを直接書き換えることもできます。「Instant mode」がオンなら、変えたそばから保存されます。</p>
   <p>入れた直後の config.txt には、全体の音量を下げる「Preamp:」の行と、見本の設定を読み込む「Include: example.txt」の行があります。自分の値を入れるときは、これを止めてから入れます。</p>
 
   <h2>スピーカーEQの値を貼る</h2>
@@ -109,7 +109,7 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
     <li>前からある行の先頭に「#」を付けます。#で始まる行は読まれません。</li>
     <li>いちばん下にコピーした2行を貼り、上書き保存します。保存したときから音が変わります。</li>
   </ol>
-  <p>Configuration Editorでも、行を文字のまま書き換えて同じように貼れます。出力先を2つ以上選んでいると、同じ設定がすべての機器にかかります。機器ごとに分けたいときは、公式の<a href="https://sourceforge.net/p/equalizerapo/wiki/Configuration%20reference/" target="_blank" rel="noopener">設定の説明（Configuration reference）</a>の「Device」の項を見てください。</p>
+  <p>Configuration Editorでも、テキストを直接編集して同じように貼り付けられます。出力先を2つ以上選んでいると、同じ設定がすべての機器にかかります。機器ごとに分けたいときは、公式の<a href="https://sourceforge.net/p/equalizerapo/wiki/Configuration%20reference/" target="_blank" rel="noopener">設定の説明（Configuration reference）</a>の「Device」の項を見てください。</p>
   <a class="cta" href="/eq/">スピーカーEQで値を決める</a>
 
   <h2>元に戻す・止める</h2>
@@ -122,8 +122,8 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
   <p><b>保存できていない。</b>config.txt を開き直して、貼った行が残っているか確かめます。残っていなければ、管理者として開いたメモ帳で保存し直します。</p>
   <p><b>入れ方が合っていない。</b>1.4以降のDevice Selectorには、正しく動いているかを試す画面があり、必要なら入れ方を切り替えてくれます。</p>
   <p><b>アプリが音を直接出している。</b>ASIOや、WASAPIの排他モードで鳴らすアプリには効きません。音楽アプリの設定で排他モードをオフにします。</p>
-  <p><b>Windowsの音の効果がオフになっている。</b>公式の説明では、その機器の「オーディオの強化（拡張機能）」をオフにしていると効かないことがあります。Windowsのサウンドの設定で確かめてください。名前はWindowsの版で違います。</p>
-  <p><b>Windows 11のBluetooth機器で効かない。</b>1.4.2で、Bluetooth機器でGraphicEQがうまく効かないことがある不具合が直されています。古い版なら、最新版を入れ直します。</p>
+  <p><b>Windowsの音の効果がオフになっている。</b>公式の説明によると、その機器の「オーディオの強化（拡張機能）」をオフにしていると効かないことがあります。Windowsのサウンドの設定で確かめてください。名前はWindowsの版で違います。</p>
+  <p><b>Windows 11のBluetooth機器で効かない。</b>1.4.2では、Bluetooth機器でGraphicEQがうまく効かないことがある不具合が修正されています。古い版なら、最新版を入れ直します。</p>
 
   <p class="more"><a href="/eq/">スピーカーEQで試す</a></p>
   <p>周波数やdBの意味、聴き比べで値を決める手順は、こちらに書いています。</p>
