@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>足音が聞こえるEQ｜FPSのイコライザーを聴き比べで決める | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="robots" content="noindex">
+<meta name="description" content="FPSの足音を聴き比べて、聞きやすいEQを探せます。合成したゲーム風の音で4つの帯域を選び、設定一覧やEqualizer APO用の数値をコピーできます。結果は目安です。">
+<meta property="og:title" content="足音が聞こえるEQ">
+<meta property="og:description" content="FPSの足音を聴き比べて、聞きやすいEQを探せます。合成したゲーム風の音で4つの帯域を選び、設定一覧やEqualizer APO用の数値をコピーできます。結果は目安です。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://kaikit-jp.github.io/footstep/">
+<meta property="og:url" content="https://kaikit-jp.github.io/footstep/">
+<meta property="og:image" content="https://kaikit-jp.github.io/img/eq.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  --num:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#181817; --fg:#fbf9f5; --sub:#a3a39e; --line:#2f2f2c; --fill:#222220; --accent:#aaf80e; --ink:#aaf80e; --on-accent:#161615; --ring:transparent; color-scheme:dark}}
+html,body{background:var(--bg);color:var(--fg)}
+body{margin:0;border-top:4px solid var(--accent);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.app,.main,section{display:flex;flex-direction:column;gap:20px}
+section{gap:12px;min-width:0}
+.app{max-width:460px;margin:0 auto;padding-block:12px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:15px;margin:0;font-weight:700}
+.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em;flex:none}
+.top a img{display:block;width:24px;height:24px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+[hidden]{display:none!important}
+h2{font-size:18px;margin:0;font-weight:700}p{margin:0}
+.note{font-size:14px;color:var(--sub)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.vol{flex:1 1 180px;min-width:0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
+input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:10px 16px;border-radius:10px;background:var(--fill);font-size:14px;font-weight:600}
+.pill[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.prog i{height:4px;border-radius:2px;background:var(--fill)}
+.prog i.on{background:var(--ink)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ab button{min-width:0;height:150px;border-radius:18px;background:var(--fill);font-family:var(--num);font-size:56px;font-weight:600;transition:background .15s,color .15s,transform .1s}
+.ab button small{display:block;font:13px var(--sans);margin-top:4px}
+.ab button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 0 0 2px var(--ring)}
+.ab button:active{transform:scale(.97)}
+.choose{width:100%;padding:16px;border-radius:14px;background:var(--fg);color:var(--bg);font-size:17px;font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.links button{padding:8px 0;font-size:14px;color:var(--sub)}
+.vals{list-style:none;padding:0;margin:0;font-size:14px}
+.vals li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.vals b{font-family:var(--num);font-weight:500;white-space:nowrap}
+.out{display:flex;flex-direction:column;gap:8px}
+.out h3{font-size:13px;color:var(--sub);font-weight:500;margin:8px 0 0}
+textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;background:var(--fill);color:var(--fg);border:0;border-radius:10px;padding:10px;resize:vertical}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 64px);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+@media (min-width:900px){
+  .app{max-width:1000px;padding-top:28px;gap:28px}
+  .top{padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .top h1{font-size:20px}
+  .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;row-gap:28px;align-items:start}
+  .bar{grid-column:1/-1}
+  .vol{max-width:360px;margin-left:auto}
+  .ab button{height:200px}
+  .foot{max-width:1000px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.info{max-width:680px;margin:48px auto 0;padding:32px max(16px,env(safe-area-inset-left,0px)) 8px;border-top:1px solid var(--line);font-size:15px;line-height:1.85}
+.info h2{font-size:17px;margin:32px 0 10px}
+.info h2:first-child{margin-top:0}
+.info p,.info ol,.info ul{margin:0 0 12px}
+.info ol,.info ul{padding-left:1.4em}
+.info a{color:var(--ink)}
+.info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><h1>足音が聞こえるEQ</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <main class="main">
+    <div class="bar">
+      <button class="pill" id="play" aria-pressed="false">再生</button>
+      <button class="pill" id="solo" aria-pressed="false">足音だけ</button>
+      <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="40"></label>
+    </div>
+    <section aria-labelledby="bandName">
+      <p class="note">合成したゲーム風の音が約8秒で繰り返されます。音量は小さめから試してください。</p>
+      <p class="note" id="status" role="status">AかBを押すと音が鳴ります。</p>
+      <div class="prog" id="prog" aria-hidden="true"></div>
+      <p class="note" id="round"></p>
+      <h2 id="bandName">低音を下げる</h2>
+      <p class="note" id="hint"></p>
+      <div class="ab">
+        <button id="bA" aria-pressed="false">A<small id="labelA"></small></button>
+        <button id="bB" aria-pressed="false">B<small id="labelB"></small></button>
+      </div>
+      <button class="choose" id="choose" disabled>こっちが聞きやすい</button>
+      <div class="links"><button id="same">差が分からないので次へ</button><button id="restart">最初からやり直す</button></div>
+    </section>
+    <section id="result" aria-labelledby="resultTitle">
+      <h2 id="resultTitle">選んだ設定</h2>
+      <p class="note" id="resultNote">4つの帯域を選ぶと、ここに設定が出ます。</p>
+      <div id="resultBody" hidden>
+        <ul class="vals" id="vals"></ul>
+        <div class="out">
+          <h3>使うアプリに合わせてコピー</h3>
+          <div class="row"><button class="pill" data-copy="list">設定一覧をコピー</button><button class="pill" data-copy="apo">Equalizer APO用をコピー</button></div>
+          <textarea id="out" rows="6" readonly aria-label="設定値"></textarea>
+          <p class="note">APO用は10帯域に近似した値です。このページの音だけにEQがかかります。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<section class="info">
+  <h2>使い方</h2>
+  <ol>
+    <li>AとBを交互に押して、足音を聴き比べます。「足音だけ」で、聴く音を確かめられます。</li>
+    <li>聞きやすい方を鳴らして「こっちが聞きやすい」を押します。4つ選んだら、EQなしとも比べます。</li>
+    <li>設定一覧かEqualizer APO用の数値をコピーして、使うアプリに移します。</li>
+  </ol>
+  <p>ゲーム内の音量や、使っているヘッドホンでも変わります。決まった値は目安として、実際のゲームで少しずつ調整してください。</p>
+  <p>音量は上げすぎないでください。</p>
+  <h2>関連ツール・記事</h2>
+  <ul class="rel"><li><a href="/eq/">スピーカーEQ</a></li><li><a href="/guide/equalizer-apo/">Equalizer APOの使い方</a></li></ul>
+</section>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const BANDS = [
+  { name:'低音（〜120 Hz）', title:'低音を下げる', hz:120, type:'lowshelf', q:0.7, values:[0,-6], hint:'遠くの爆発音に重なる足音を聴いてみてください。' },
+  { name:'こもり（250–500 Hz）', title:'こもりを減らす', hz:350, type:'peaking', q:0.9, values:[0,-3], hint:'足音の低い響きが、埋もれにくい方を選びます。' },
+  { name:'足音の帯域（2–4 kHz）', title:'足音の帯域を上げる', hz:2800, type:'peaking', q:0.9, values:[3,6], hint:'コツコツした音を聴きます。きつく感じない方で大丈夫です。' },
+  { name:'高音（8 kHz〜）', title:'高音を比べる', hz:8000, type:'highshelf', q:0.7, values:[0,3], hint:'足音の輪郭と、銃声の鋭さを比べてみてください。' }
+];
+const OUT_F = [31,62,125,250,500,1000,2000,4000,8000,16000];
+const fmt = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n).toFixed(1) + ' dB';
+let ctx, filters, pre, master, bedGain, buffers, sources = [], playing = false, starting = false;
+let step = 0, listening = null, solo = false, done = false, gains = [0,0,0,0], out = {}, ticket = 0;
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+const level = () => ($('vol').value / 100) ** 2 * 0.65;
+function filter(b, gain = 0) {
+  const f = ctx.createBiquadFilter();
+  f.type = b.type; f.frequency.value = b.hz; f.Q.value = b.q; f.gain.value = gain;
+  return f;
+}
+function initAudio() {
+  if (ctx) return;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  filters = BANDS.map(b => filter(b));
+  pre = ctx.createGain(); master = ctx.createGain(); bedGain = ctx.createGain();
+  // 最大の組み合わせ（+6と+3 dB）にも余裕を取り、A/Bで音量補正を変えない。
+  pre.gain.value = 10 ** (-10 / 20); master.gain.value = 0;
+  bedGain.connect(pre); pre.connect(filters[0]);
+  filters.reduce((a, f) => (a.connect(f), f)).connect(master); master.connect(ctx.destination);
+  buffers = makeScene();
+}
+function target(param, value, tau = 0.025) {
+  const t = ctx.currentTime;
+  param.cancelScheduledValues(t); param.setTargetAtTime(value, t, tau);
+}
+function currentGains() {
+  if (step >= 4) return listening === 'A' ? [0,0,0,0] : gains;
+  const v = gains.slice();
+  if (listening) v[step] = BANDS[step].values[listening === 'A' ? 0 : 1];
+  return v;
+}
+function apply() {
+  if (!ctx) return;
+  currentGains().forEach((g, i) => target(filters[i].gain, g));
+  target(bedGain.gain, solo ? 0 : 1);
+}
+// 同じ場面を2本のバッファに分け、足音だけにしても再生位置をそろえる。
+function makeScene() {
+  const sr = ctx.sampleRate, n = Math.round(sr * 8);
+  const bed = ctx.createBuffer(2,n,sr), feet = ctx.createBuffer(2,n,sr);
+  let seed = 173;
+  const noise = () => { seed = (Math.imul(seed,1664525) + 1013904223) | 0; return (seed >>> 0) / 2147483648 - 1; };
+  for (let ch = 0; ch < 2; ch++) {
+    const a = bed.getChannelData(ch); let low = 0, dc = 0;
+    for (let i = 0; i < n; i++) {
+      low += 0.045 * (noise() - low); dc += 0.004 * (low - dc);
+      a[i] = (low - dc) * (0.7 + 0.12 * Math.sin(2*Math.PI*i/n));
+    }
+  }
+  function add(buffer, at, dur, pan, sample) {
+    const l = buffer.getChannelData(0), r = buffer.getChannelData(1), start = Math.round(at*sr);
+    const left = Math.cos((pan+1)*Math.PI/4), right = Math.sin((pan+1)*Math.PI/4);
+    for (let j = 0; j < dur*sr && start+j < n; j++) {
+      const t = j/sr, env = Math.min(1,t/0.004) * Math.min(1,(dur-t)/0.02);
+      const v = sample(t) * env; l[start+j] += v*left; r[start+j] += v*right;
+    }
+  }
+  for (const at of [1.35,5.4]) {
+    let low = 0;
+    add(bed,at,1.45,at < 2 ? -0.5 : 0.5,t => {
+      low += 0.012*(noise()-low);
+      return (0.17*Math.sin(2*Math.PI*58*t) + low*1.7)*Math.exp(-t*4.5);
+    });
+  }
+  for (const at of [0.8,3.3,3.55,6.65]) {
+    let low = 0;
+    add(bed,at,0.28,-0.65,t => {
+      low += 0.16*(noise()-low);
+      return low*0.32*(Math.exp(-t*65)+0.12*Math.exp(-t*13));
+    });
+  }
+  for (let k = 0; k < 15; k++) {
+    let lo = 0, hi = 0;
+    add(feet,0.32+k*0.49,0.26,0.75*Math.sin(2*Math.PI*k/15),t => {
+      const w = noise(); hi += 0.53*(w-hi); lo += 0.13*(w-lo);
+      const heel = Math.exp(-t*65), toe = t > 0.085 ? Math.exp(-(t-0.085)*42)*Math.min(1,(t-0.085)/0.004) : 0;
+      return (hi-lo)*0.14*(heel+0.55*toe) + 0.035*Math.sin(2*Math.PI*310*t)*Math.exp(-t*30);
+    });
+  }
+  // ループ端をなだらかにし、2本の和に余裕を残す（足音だけでも増幅しない）。
+  let peak = 0;
+  for (let ch = 0; ch < 2; ch++) {
+    const a = bed.getChannelData(ch), b = feet.getChannelData(ch);
+    for (let i = 0; i < n; i++) {
+      const fade = Math.min(1,i/(sr*0.04),(n-1-i)/(sr*0.04)); a[i] *= fade; b[i] *= fade;
+      peak = Math.max(peak,Math.abs(a[i])+Math.abs(b[i]));
+    }
+  }
+  for (const buf of [bed,feet]) for (let ch = 0; ch < 2; ch++) {
+    const a = buf.getChannelData(ch); for (let i = 0; i < n; i++) a[i] *= 0.6/Math.max(peak,0.6);
+  }
+  return [bed,feet];
+}
+async function start() {
+  if (playing || starting) return;
+  const id = ++ticket; starting = true; render();
+  try {
+    initAudio(); await ctx.resume();
+    if (id !== ticket || document.hidden) return;
+    if (ctx.state !== 'running') throw new Error('suspended');
+    apply(); const at = ctx.currentTime + 0.03;
+    sources = buffers.map((buffer, i) => {
+      const s = ctx.createBufferSource(); s.buffer = buffer; s.loop = true;
+      s.connect(i === 0 ? bedGain : pre); s.start(at); return s;
+    });
+    target(master.gain,level()); playing = true;
+    $('status').textContent = '再生中です。AとBは音を止めずに切り替わります。';
+  } catch (e) { stop(); $('status').textContent = '音を再生できませんでした。対応するブラウザで、もう一度再生してください。'; }
+  finally { if (id === ticket) starting = false; render(); }
+}
+function stop() {
+  ++ticket; starting = false;
+  if (ctx) {
+    target(master.gain,0,0.008);
+    const old = sources; sources = [];
+    old.forEach(s => { s.stop(ctx.currentTime+0.07); s.onended = () => s.disconnect(); });
+  }
+  playing = false; $('status').textContent = '停止中です。再生ボタンで続けられます。'; render();
+}
+function listen(which) {
+  listening = which; apply(); render(); if (!playing) start();
+}
+function pick(same = false) {
+  if (done || (!same && (!playing || !listening))) return;
+  if (step < 4) {
+    // 差がないときは変化の小さい方を残す。
+    gains[step] = BANDS[step].values[same || listening === 'A' ? 0 : 1]; step++;
+    listening = null;
+    if (step === 4) showResult();
+  } else {
+    if (!same && listening === 'A') gains = [0,0,0,0];
+    done = true; listening = same ? 'B' : listening; showResult();
+  }
+  apply(); render();
+}
+function render() {
+  $('play').textContent = starting ? '準備中…' : playing ? '停止' : '再生';
+  $('play').setAttribute('aria-pressed',playing); $('play').disabled = starting;
+  $('solo').setAttribute('aria-pressed',solo);
+  $('prog').innerHTML = Array.from({length:5},(_, i) => '<i class="'+(i < step || done ? 'on' : '')+'"></i>').join('');
+  $('round').textContent = done ? '聴き比べが終わりました' : (step+1)+' / 5';
+  $('bandName').textContent = step < 4 ? BANDS[step].title : 'EQなしと聴き比べる';
+  $('hint').textContent = step < 4 ? BANDS[step].hint : '同じ音量設定で、足音の聞こえ方を比べます。';
+  for (const [i,w] of ['A','B'].entries()) {
+    $('label'+w).textContent = step < 4 ? fmt(BANDS[step].values[i]) : i === 0 ? 'EQなし' : 'できたEQ';
+    $('b'+w).setAttribute('aria-pressed',playing && listening === w);
+  }
+  $('choose').hidden = done; $('same').hidden = done;
+  $('choose').disabled = !playing || !listening;
+  $('choose').textContent = listening ? listening+'：こっちが聞きやすい' : 'こっちが聞きやすい';
+  $('same').textContent = step < 4 ? '差が分からないので次へ' : '差が分からないので結果へ';
+}
+function response(freqs) {
+  const f32 = new Float32Array(freqs), mag = new Float32Array(freqs.length), phase = new Float32Array(freqs.length), total = new Float64Array(freqs.length);
+  BANDS.forEach((b,i) => {
+    const f = filter(b,gains[i]); f.getFrequencyResponse(f32,mag,phase);
+    mag.forEach((v,k) => total[k] += 20*Math.log10(Math.max(v,1e-12)));
+  });
+  return Array.from(total);
+}
+function showResult() {
+  const values = response(OUT_F).map(v => Math.round(v*2)/2);
+  const freqs = Array.from({length:512},(_,i) => 20*1000**(i/511));
+  // 合成特性とAPO用の丸め値の両方から最大値を取り、1 dB余裕を足す。
+  const peak = Math.max(0,...response(freqs.filter(f => f < ctx.sampleRate/2)),...values);
+  const preamp = -Math.ceil((peak+1)*10)/10;
+  $('resultBody').hidden = false;
+  $('resultNote').textContent = done ? '選んだ設定です。数値は目安として使ってください。' : '仮の設定です。最後にEQなしと比べてみてください。';
+  $('vals').innerHTML = BANDS.map((b,i) => '<li><span>'+b.name+'</span><b>'+fmt(gains[i])+'</b></li>').join('') + '<li><span>プリアンプ</span><b>'+fmt(preamp)+'</b></li>';
+  out = {
+    list: '足音が聞こえるEQ（目安）\n'+BANDS.map((b,i) => b.name+' '+fmt(gains[i])).join('\n')+'\nプリアンプ '+preamp.toFixed(1)+' dB\n\n10帯域の近似値\n'+OUT_F.map((f,i) => f+' Hz '+fmt(values[i])).join('\n'),
+    apo: 'Preamp: '+preamp.toFixed(1)+' dB\nGraphicEQ: '+OUT_F.map((f,i) => f+' '+values[i].toFixed(1)).join('; ')
+  };
+  $('out').value = out[$('out').dataset.kind || 'list'];
+}
+$('bA').addEventListener('click',() => listen('A'));
+$('bB').addEventListener('click',() => listen('B'));
+$('choose').addEventListener('click',() => pick());
+$('same').addEventListener('click',() => { if (ctx) pick(true); else toast('AかBで音を聴いてから進めてください'); });
+$('play').addEventListener('click',() => { if (playing) stop(); else { if (!listening) listening = 'A'; start(); } });
+$('solo').addEventListener('click',() => { solo = !solo; apply(); render(); });
+$('vol').addEventListener('input',() => { if (ctx && playing) target(master.gain,level()); });
+$('restart').addEventListener('click',() => {
+  stop(); step = 0; listening = null; done = false; gains = [0,0,0,0]; out = {};
+  $('resultBody').hidden = true; $('out').value = ''; $('resultNote').textContent = '4つの帯域を選ぶと、ここに設定が出ます。'; apply(); render();
+});
+document.querySelector('.out').addEventListener('click',async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const text = out[b.dataset.copy]; $('out').dataset.kind = b.dataset.copy; $('out').value = text;
+  try { await navigator.clipboard.writeText(text); toast('コピーしました'); }
+  catch (e) { $('out').focus(); $('out').select(); $('out').setSelectionRange(0,text.length); toast('数値欄を選んでコピーしてください'); }
+});
+let toastTimer;
+function toast(text) {
+  $('toast').textContent = text; $('toast').classList.add('show'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'),2200);
+}
+document.addEventListener('visibilitychange',() => { if (document.hidden) stop(); });
+window.addEventListener('pagehide',stop);
+render();
+</script>
+</body>
+</html>

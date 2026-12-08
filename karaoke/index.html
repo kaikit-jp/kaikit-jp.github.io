@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>カラオケのキー決め｜歌って何個下げるか分かる | KAIKIT</title>
+<meta name="robots" content="noindex">
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="楽に出せる最高音と曲の最高音を比べて、カラオケで何個キーを下げるかの目安を調べます。マイクの音はサーバーに送りません。">
+<meta property="og:title" content="カラオケのキー決め">
+<meta property="og:description" content="楽に出せる最高音と曲の最高音を比べて、カラオケのキーの目安を調べます。マイクの音はサーバーに送りません。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://kaikit-jp.github.io/karaoke/">
+<meta property="og:url" content="https://kaikit-jp.github.io/karaoke/">
+<meta property="og:image" content="https://kaikit-jp.github.io/img/mic.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615; --warn:#c42a1d;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#181817; --fg:#fbf9f5; --sub:#a3a39e; --line:#2f2f2c; --fill:#222220; --accent:#aaf80e; --ink:#aaf80e; --on-accent:#161615; --ring:transparent; --warn:#ff7a6e; color-scheme:dark}}
+html,body{background:var(--bg);color:var(--fg)}
+body{border-top:4px solid var(--accent);margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.app,.main,section{display:flex;flex-direction:column;gap:20px}
+section{gap:12px;min-width:0}
+.app{max-width:460px;margin:0 auto;padding-block:12px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top h1{font-size:15px;margin:0;font-weight:700}
+.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em;white-space:nowrap}
+.top a img{display:block;width:24px;height:24px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+[hidden]{display:none!important}
+h2{font-size:18px;margin:0;font-weight:700}
+p{margin:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.pill{padding:9px 12px;border-radius:999px;background:var(--fill);font-size:14px}
+.pill[aria-current="step"]{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 0 0 2px var(--ring);font-weight:700}
+.vol{flex:1 1 180px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
+select{font:inherit;font-size:16px;color:var(--fg);background:var(--fill);border:0;border-radius:10px;padding:12px;width:100%;min-width:0}
+.choices,.buttons{display:flex;flex-wrap:wrap;gap:10px}
+.choices label{padding:8px 0;font-size:14px}
+input{accent-color:var(--ink)}
+.buttons button,.next{padding:13px 18px;border-radius:14px;background:var(--fill);font-weight:700}
+.buttons .start,.next{background:var(--fg);color:var(--bg)}
+.next{align-self:flex-start}
+.note{font-size:14px;color:var(--sub)}
+.msg{font-size:14px;color:var(--ink);min-height:42px}
+.msg.error{color:var(--warn)}
+.meter{padding:20px;border-radius:18px;background:var(--fill);display:flex;flex-direction:column;gap:12px}
+.pitch{font-size:32px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.detail{font-size:14px;color:var(--sub);min-height:21px;font-variant-numeric:tabular-nums}
+.track{height:12px;border-radius:8px;background:var(--bg);overflow:hidden}
+.lv{height:100%;background:var(--fg);transform:scaleX(0);transform-origin:left;transition:transform .08s linear}
+.saved{margin:0;display:grid;gap:14px}
+.saved dt{font-size:13px;color:var(--sub)}
+.saved dd{margin:2px 0 0;font-size:20px;font-weight:700;overflow-wrap:anywhere}
+.saved small{font-size:13px;font-weight:400;color:var(--sub)}
+.answer{font-size:28px;line-height:1.5;font-weight:700;overflow-wrap:anywhere}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+@media (min-width:900px){
+  .app{max-width:1000px;padding-top:28px;gap:28px}
+  .top{padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .top h1{font-size:20px}
+  .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;row-gap:28px}
+  .bar{grid-column:1/-1}
+  .meter{padding:28px}
+  .pitch{font-size:44px}
+  .foot{max-width:1000px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.info{max-width:680px;margin:48px auto 0;padding:32px max(16px,env(safe-area-inset-left,0px)) 8px;border-top:1px solid var(--line);font-size:15px;line-height:1.85}
+.info h2{font-size:17px;margin:32px 0 10px}
+.info h2:first-child{margin-top:0}
+.info p,.info ol,.info ul{margin:0 0 12px}
+.info ol,.info ul{padding-left:1.4em}
+.info a{color:var(--ink)}
+.info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><h1>カラオケのキー決め</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <main class="main">
+    <nav class="bar" aria-label="キー決めの手順">
+      <button class="pill" id="step0" aria-current="step">1 自分の最高音</button>
+      <button class="pill" id="step1" disabled>2 曲の最高音</button>
+      <button class="pill" id="step2" disabled>3 結果</button>
+    </nav>
+    <section aria-labelledby="heading">
+      <h2 id="heading" tabindex="-1">楽に出せる一番高い音</h2>
+      <p id="guide">「あー」と少しずつ音を上げて、地声で無理なく出せる高さを探します。同じ音を0.3秒以上伸ばしてください。</p>
+      <div id="method" hidden>
+        <div class="choices" role="group" aria-label="曲の最高音の入力方法">
+          <label><input type="radio" name="method" value="sing" checked>歌って測る</label>
+          <label><input type="radio" name="method" value="select">音名で選ぶ</label>
+        </div>
+        <p class="note">曲の最高音は、曲名と「最高音」でネットで調べられることもあります。</p>
+      </div>
+      <label class="vol" id="picker" hidden>曲の最高音<select id="song"><option value="">音名を選んでください</option></select></label>
+      <div class="buttons" id="controls">
+        <button class="start" id="start">測り始める</button>
+        <button id="stop" disabled>止める</button>
+        <button id="reset">やり直す</button>
+      </div>
+      <p class="msg" id="msg" role="status">マイクはオフです。</p>
+      <div id="result" hidden aria-live="polite">
+        <p class="answer" id="answer"></p>
+        <p id="octave"></p>
+        <p class="note" id="difference"></p>
+        <p class="note">表示するキーは−7〜+7です。変更できる範囲はカラオケ機種によって異なります。</p>
+        <p class="note">測り間違えることもあるので、結果は目安です。実際に1〜2個ずらして歌い比べると決めやすいです。</p>
+      </div>
+      <button class="next" id="next" disabled>曲の最高音へ</button>
+      <p class="note">録音はサーバーに送りません。音はこのページ内で解析し、保存しません。</p>
+    </section>
+    <section aria-label="音の表示">
+      <div class="meter" id="meter">
+        <p class="note">いまの音</p>
+        <p class="pitch" id="pitch">—</p>
+        <p class="detail" id="detail">マイクはオフです</p>
+        <div class="track" aria-hidden="true"><div class="lv" id="lv"></div></div>
+        <p class="note" id="hold">伸ばした音のうち、一番高い音を残します。</p>
+      </div>
+      <dl class="saved">
+        <div><dt>自分の最高音</dt><dd id="mine">まだ測っていません</dd></div>
+        <div><dt>曲の最高音</dt><dd id="songNote">まだ決めていません</dd></div>
+      </dl>
+    </section>
+  </main>
+</div>
+<section class="info">
+  <h2>使い方</h2>
+  <ol>
+    <li>「測り始める」でマイクを許可し、楽に出せる一番高い音を伸ばして「止める」を押します。</li>
+    <li>曲の一番高い部分を原曲キーで歌って測るか、分かっている音名を選びます。</li>
+    <li>結果を見て、カラオケのキーを少しずつ変えながら歌ってみます。</li>
+  </ol>
+  <p>静かな場所で、伴奏を流さず一人で歌ってください。音域全体や歌い方は判定しないため、結果はキーを決める目安です。喉に力を入れず、つらくなったら休んでください。</p>
+  <p>音名はカラオケ表記です。hiAはA4（440 Hz）、mid2CはC4です。測定範囲は70〜1100 Hzで、息の音や短い音は数えません。</p>
+  <h2>音の確認はこちら</h2>
+  <ul class="rel"><li><a href="/mic/">マイクテスト</a></li><li><a href="/sweep/">スピーカー周波数テスト</a></li></ul>
+</section>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const ERR = {
+  NotAllowedError:'マイクが許可されていません', SecurityError:'マイクが許可されていません',
+  NotFoundError:'マイクが見つかりません', OverconstrainedError:'マイクが見つかりません',
+  NotReadableError:'マイクを使えません。ほかのアプリで使用中でないか確認してください'
+};
+const letters = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const hz = n => 440 * 2 ** ((n - 69) / 12);
+function names(n) {
+  const band = Math.floor((n - 33) / 12);
+  const prefix = ['low','mid1','mid2','hi','hihi'][band] || (band < 0 ? '低音域' : 'hihihi');
+  return { karaoke:prefix + letters[n % 12], standard:letters[n % 12] + (Math.floor(n / 12) - 1) };
+}
+function noteHTML(n) {
+  if (n === null) return 'まだ決めていません';
+  const a = names(n);
+  return `${a.karaoke} <small>(${a.standard} / ${Math.round(hz(n))} Hz)</small>`;
+}
+// lowG（G2）からhihiC（C6）まで。音名の区切りはAです。
+for (let n = 43; n <= 84; n++) {
+  const a = names(n);
+  $('song').add(new Option(`${a.karaoke} (${a.standard} / ${Math.round(hz(n))} Hz)`, n));
+}
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+let step = 0, method = 'sing', notes = [null,null], ctx, an, src, stream;
+let running = false, pending = false, token = 0, raf, lastFrame = 0;
+let candidate = null, since = 0, previous = 0, shown = 0;
+const data = new Float32Array(2048), yin = new Float32Array(2048);
+function say(text, error = false) { $('msg').textContent = text; $('msg').classList.toggle('error', error); }
+function render() {
+  const busy = running || pending, selecting = step === 1 && method === 'select';
+  ['楽に出せる一番高い音','曲の一番高い音','結果'].forEach((title,i) => {
+    const b = $('step' + i);
+    b.disabled = busy || (i === 1 && notes[0] === null) || (i === 2 && notes.some(n => n === null));
+    if (i === step) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+    if (i === step) $('heading').textContent = title;
+  });
+  $('guide').hidden = step === 2;
+  $('guide').textContent = step === 0 ? '「あー」と少しずつ音を上げて、地声で無理なく出せる高さを探します。同じ音を0.3秒以上伸ばしてください。' : 'サビなど一番高い部分を、原曲キーで歌ってください。音を0.3秒以上伸ばすと数えます。';
+  $('method').hidden = step !== 1;
+  $('picker').hidden = !selecting;
+  $('controls').hidden = step === 2 || selecting;
+  $('start').disabled = busy;
+  $('stop').disabled = !busy;
+  $('reset').disabled = busy;
+  document.querySelectorAll('input[name="method"]').forEach(el => el.disabled = busy);
+  $('start').textContent = pending ? 'マイクを準備中…' : '測り始める';
+  $('next').disabled = busy || (step < 2 && notes[step] === null);
+  $('next').textContent = ['曲の最高音へ','結果を見る','最初からやり直す'][step];
+  $('result').hidden = step !== 2;
+  $('meter').hidden = step === 2 || selecting;
+  $('mine').innerHTML = noteHTML(notes[0]);
+  $('songNote').innerHTML = noteHTML(notes[1]);
+  if (step === 2) {
+    const diff = notes[0] - notes[1], key = Math.max(-7, Math.min(7, diff));
+    $('answer').textContent = diff >= 0 ? '原曲キーのままで大丈夫そう' : `キーは −${Math.abs(key)} くらいがおすすめ`;
+    $('difference').textContent = `最高音の差：${diff > 0 ? '+' : diff < 0 ? '−' : ''}${Math.abs(diff)} 半音` + (diff < -7 ? '（−7まででは自分の最高音を超えます）' : '');
+    const oct = diff + 12;
+    $('octave').textContent = diff <= -8 ? `1オクターブ下で歌うなら ${oct >= 0 ? '+' : '−'}${Math.abs(oct)}` + (Math.abs(oct) > 7 ? '（表示範囲の外です）' : '') : '';
+  }
+}
+function off() {
+  token++; pending = false; running = false;
+  cancelAnimationFrame(raf);
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (src) src.disconnect();
+  stream = src = null; candidate = null; previous = 0; shown = 0;
+  $('pitch').textContent = '—'; $('detail').textContent = 'マイクはオフです';
+  $('lv').style.transform = 'scaleX(0)';
+  $('hold').textContent = '伸ばした音のうち、一番高い音を残します。';
+  render();
+}
+async function start() {
+  if (running || pending || step === 2 || document.hidden) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
+    return say(window.isSecureContext ? 'このブラウザではマイクを使えません' : 'アドレスがhttpsで始まるページで開いてください', true);
+  off(); const id = token;
+  pending = true; render(); say('マイクの使用を許可してください。');
+  let input;
+  try {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    // 許可待ちの間に画面を離れても、あとからマイクをオンにしません。
+    await ctx.resume();
+    if (id !== token || document.hidden) return;
+    input = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    if (id !== token || document.hidden) { input.getTracks().forEach(t => t.stop()); return; }
+    stream = input;
+    an = ctx.createAnalyser(); an.fftSize = 2048;
+    src = ctx.createMediaStreamSource(stream); src.connect(an);
+    // マイクは出力につなぎません。ハウリングや自分の声の再生を避けます。
+    stream.getAudioTracks()[0].addEventListener('ended', () => {
+      if (id === token) { off(); say('マイクの入力が止まりました。もう一度測り始めてください。', true); }
+    });
+    pending = false; running = true; lastFrame = 0; render();
+    say('測定中です。楽な声で音を伸ばしてください。');
+    raf = requestAnimationFrame(tick);
+  } catch (e) {
+    if (input) input.getTracks().forEach(t => t.stop());
+    if (id !== token) return;
+    off(); say(ERR[e.name] || 'マイクを使えませんでした。このブラウザの音声機能を確認してください。', true);
+  }
+}
+// YIN：差分を正規化し、最初の十分に深い谷を周期として選びます。
+function detect(buf, rate) {
+  let sum = 0, mean = 0;
+  for (const x of buf) mean += x;
+  mean /= buf.length;
+  for (const x of buf) sum += (x - mean) ** 2;
+  const rms = Math.sqrt(sum / buf.length);
+  if (rms < .008) return {rms, frequency:0};
+  const min = Math.max(2, Math.floor(rate / 1100)), max = Math.min(buf.length - 32, Math.ceil(rate / 70));
+  const windowSize = buf.length - max;
+  let total = 0;
+  yin[0] = 1;
+  for (let lag = 1; lag <= max; lag++) {
+    let d = 0;
+    for (let i = 0; i < windowSize; i++) d += (buf[i] - buf[i + lag]) ** 2;
+    total += d; yin[lag] = total ? d * lag / total : 1;
+  }
+  for (let lag = min; lag < max; lag++) {
+    if (yin[lag] >= .12) continue;
+    while (lag + 1 <= max && yin[lag + 1] < yin[lag]) lag++;
+    const left = yin[lag - 1], center = yin[lag], right = yin[Math.min(max, lag + 1)];
+    const denominator = left - 2 * center + right;
+    const offset = denominator && lag < max ? .5 * (left - right) / denominator : 0;
+    const frequency = rate / (lag + Math.max(-.5, Math.min(.5, offset)));
+    // 補間のわずかな誤差を許し、範囲の端では70〜1100 Hzに収めます。
+    return {rms, frequency:frequency >= 69.9 && frequency <= 1102 ? Math.max(70, Math.min(1100, frequency)) : 0};
+  }
+  return {rms, frequency:0};
+}
+function tick(now) {
+  if (!running) return;
+  raf = requestAnimationFrame(tick);
+  if (now - lastFrame < 40) return;
+  lastFrame = now; an.getFloatTimeDomainData(data);
+  const {rms, frequency} = detect(data, ctx.sampleRate);
+  shown = .65 * shown + .35 * Math.min(1, rms * 8);
+  $('lv').style.transform = `scaleX(${shown})`;
+  if (!frequency) {
+    candidate = null; previous = 0;
+    $('pitch').textContent = '—'; $('detail').textContent = '声の音程を探しています';
+    $('hold').textContent = '「あー」と同じ高さで伸ばしてください。';
+    return;
+  }
+  const midi = 69 + 12 * Math.log2(frequency / 440), n = Math.round(midi), a = names(n);
+  $('pitch').textContent = a.karaoke;
+  $('detail').textContent = `(${a.standard} / ${Math.round(frequency)} Hz)`;
+  // 半音の幅に収まる音が、途切れず0.3秒続いたときだけ採用します。
+  if (candidate !== n || now - previous > 120 || Math.abs(midi - candidate) > .5) { candidate = n; since = now; }
+  previous = now;
+  const stable = now - since >= 300;
+  $('hold').textContent = stable ? 'この音を数えました。' : 'その高さでもう少し伸ばしてください。';
+  if (stable && (notes[step] === null || n > notes[step])) { notes[step] = n; render(); }
+}
+function go(n) {
+  off(); step = n; render();
+  say(n === 2 ? 'マイクはオフです。最高音を比べた目安です。' : 'マイクはオフです。');
+  $('heading').focus();
+}
+$('start').addEventListener('click', start);
+$('stop').addEventListener('click', () => {
+  off(); say(notes[step] === null ? '安定した音が見つかりませんでした。静かな場所でもう一度測ってみてください。' : '最高音を残して、マイクをオフにしました。');
+});
+$('reset').addEventListener('click', () => { off(); notes[step] = null; render(); say('この手順の音を消しました。もう一度測れます。'); });
+for (let i = 0; i < 3; i++) $('step' + i).addEventListener('click', () => go(i));
+$('next').addEventListener('click', () => {
+  if (step < 2) go(step + 1);
+  else { notes = [null,null]; $('song').value = ''; go(0); }
+});
+document.querySelectorAll('input[name="method"]').forEach(el => el.addEventListener('change', () => {
+  off(); method = el.value; notes[1] = null; $('song').value = ''; render(); say('曲の最高音を入力してください。');
+}));
+$('song').addEventListener('change', () => { notes[1] = $('song').value === '' ? null : Number($('song').value); render(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { off(); say('画面を離れたので、マイクをオフにしました。'); } });
+window.addEventListener('pagehide', off);
+render();
+</script>
+</body>
+</html>

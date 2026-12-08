@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>カーオーディオ表示チェック｜Bluetoothで曲名や日本語が出るか確かめる | KAIKIT</title>
+<meta name="robots" content="noindex">
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="Bluetoothでつないだ車に、曲名・日本語・ロゴが出るか試せます。車の曲送りボタンの反応も確認できます。停車中にお使いください。">
+<meta property="og:title" content="カーオーディオ表示チェック">
+<meta property="og:description" content="Bluetoothでつないだ車に、曲名・日本語・ロゴが出るか試せます。車の曲送りボタンの反応も確認できます。停車中にお使いください。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://kaikit-jp.github.io/car/">
+<meta property="og:url" content="https://kaikit-jp.github.io/car/">
+<meta property="og:image" content="https://kaikit-jp.github.io/img/logo/logo-512.png">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#181817; --fg:#fbf9f5; --sub:#a3a39e; --line:#2f2f2c; --fill:#222220; --accent:#aaf80e; --ink:#aaf80e; --on-accent:#161615; --ring:transparent; color-scheme:dark}}
+html,body{background:var(--bg);color:var(--fg)}
+body{border-top:4px solid var(--accent);margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.app,.main,section{display:flex;flex-direction:column;gap:20px}
+section{gap:12px;min-width:0}
+.app{max-width:460px;margin:0 auto;padding-block:12px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:15px;margin:0;font-weight:700}
+.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em;flex-shrink:0}
+.top a img{display:block;width:24px;height:24px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+h2{font-size:13px;color:var(--sub);font-weight:500;margin:0}
+p{margin:0;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.note{font-size:14px;color:var(--sub)}
+.start{min-height:108px;border-radius:18px;background:var(--fg);color:var(--bg);font-size:22px;font-weight:700;transition:transform .1s}
+.start:active{transform:scale(.98)}
+.start[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 0 0 2px var(--ring)}
+.buttons,.pills{display:flex;flex-wrap:wrap;gap:8px}
+.buttons button,.pills li{padding:10px 14px;border-radius:999px;background:var(--fill);font-size:14px}
+.buttons button[aria-pressed="true"],.pills .received{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 0 0 2px var(--ring)}
+.pills{list-style:none;margin:0;padding:0}
+.pattern{padding:20px;border-radius:18px;background:var(--fill);display:flex;flex-direction:column;gap:10px}
+.pattern h3{font-size:24px;margin:0;line-height:1.3}
+.song{font-weight:700;font-size:18px}
+.timeline{display:flex;align-items:center;gap:12px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--sub)}
+progress{flex:1;min-width:0;width:100%;height:8px;accent-color:var(--ink)}
+.checks{display:flex;flex-direction:column;gap:0}
+.checks button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;min-height:54px;padding:10px 0;border-bottom:1px solid var(--line)}
+.checks span{padding:5px 10px;border-radius:999px;background:var(--fill);font-size:13px;white-space:nowrap}
+.checks [data-state="1"] span{background:var(--accent);color:var(--on-accent)}
+.checks [data-state="2"] span{box-shadow:inset 0 0 0 1px var(--sub)}
+.result{padding:20px;border-radius:18px;background:var(--fill)}
+.result ul{margin:0;padding-left:1.3em;font-size:14px;line-height:1.8}
+.result li+li{margin-top:10px}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;flex-wrap:wrap;gap:16px;font-size:12px}
+@media (min-width:900px){
+  .app{max-width:1000px;padding-top:28px;gap:28px}
+  .top{padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .top h1{font-size:20px}
+  .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;row-gap:28px;align-items:start}
+  .bar{grid-column:1/-1}
+  .start{min-height:150px}
+  .foot{max-width:1000px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.info{max-width:680px;margin:48px auto 0;padding:32px max(16px,env(safe-area-inset-left,0px)) 8px;border-top:1px solid var(--line);font-size:15px;line-height:1.85}
+.info h2{font-size:17px;margin:32px 0 10px}
+.info h2:first-child{margin-top:0}
+.info p,.info ol,.info ul{margin:0 0 12px}
+.info ol,.info ul{padding-left:1.4em}
+.info a{color:var(--ink)}
+.info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><h1>カーオーディオ表示チェック</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <main class="main">
+    <div class="bar">
+      <p class="note">車につないで、画面に何が出るか試せます。</p>
+    </div>
+    <section aria-labelledby="play-heading">
+      <h2 id="play-heading">テスト音を再生する</h2>
+      <button class="start" id="play" aria-pressed="false">テスト音を流す</button>
+      <div class="buttons"><button id="stop">停止</button></div>
+      <p class="note" id="status" role="status">車の音量を小さめにして始めてください。</p>
+      <p class="note">音量は車の音量つまみで調整してください。</p>
+      <div class="timeline"><progress id="progress" max="30" value="0" aria-label="再生位置"></progress><span id="time">0:00 / 0:30</span></div>
+      <audio id="audio" loop preload="metadata" playsinline></audio>
+      <div class="pattern" aria-live="polite" aria-atomic="true">
+        <h3 id="pattern-name"></h3><p id="look"></p>
+        <p class="song" id="title"></p><p class="note" id="artist"></p><p class="note" id="album"></p>
+      </div>
+      <div class="buttons" id="patterns" aria-label="表示パターン">
+        <button data-pattern="0" aria-pressed="true">1 英数字</button><button data-pattern="1" aria-pressed="false">2 日本語</button>
+        <button data-pattern="2" aria-pressed="false">3 長い曲名</button><button data-pattern="3" aria-pressed="false">4 記号・絵文字</button>
+      </div>
+    </section>
+    <section aria-labelledby="check-heading">
+      <h2 id="check-heading">車の画面に出ましたか？</h2>
+      <p class="note">タップで「未確認 → 出た → 出ない」に変わります。文字化けしたときも「出ない」にしてください。</p>
+      <div class="checks" id="checks"></div>
+      <h2>結果（目安）</h2>
+      <div class="result" aria-live="polite"><ul id="result"></ul></div>
+    </section>
+    <section aria-labelledby="remote-heading">
+      <h2 id="remote-heading">車から届いたボタン</h2>
+      <p class="note">車のボタンを押してみてください。届くと ✓ が付きます。イヤホンやロック画面の操作でも付きます。</p>
+      <ul class="pills" id="remote" aria-live="polite"></ul>
+      <p class="note">次の曲・前の曲で表示パターンが切り替わります。「未対応」はこのブラウザで登録できない操作です。</p>
+      <p class="note">スマホをロックしても音は流れ続けます。止めるときは「停止」か、車の一時停止ボタンで。</p>
+    </section>
+  </main>
+</div>
+<section class="info">
+  <h2>使い方</h2>
+  <p><strong>運転中は操作しないでください。停車中に試してください。</strong></p>
+  <ol>
+    <li>スマホを車にBluetoothでつなぎ、車の入力をBluetoothにして「テスト音を流す」を押します。</li>
+    <li>4つのパターンを切り替え、車の表示や曲送りボタンの反応を確かめます。</li>
+    <li>見えた項目をタップして記録し、結果の目安を読みます。終わったら「停止」を押します。</li>
+  </ol>
+  <p>ブラウザで流した音の情報が車に届くかは、スマホや車によって違います。何も出ないときは、同じスマホでいつもの音楽アプリの曲名が出るかも比べてみてください。</p>
+  <h2>音も確かめたいときは</h2>
+  <ul class="rel"><li><a href="/latency/">Bluetooth遅延テスト</a></li><li><a href="/check/">スピーカーチェック</a></li></ul>
+</section>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const audio = $('audio'), session = navigator.mediaSession, SEC = 30;
+const patterns = [
+  {name:'英数字', title:'KAIKIT Test Song', artist:'KAIKIT', album:'Display Check', look:'曲名とアーティスト名が出るか見てください。'},
+  {name:'日本語', title:'テスト曲 あいうえお 漢字', artist:'カイキット', album:'表示チェック', look:'ひらがな・カタカナ・漢字が読めるか見てください。'},
+  {name:'長い曲名', title:'とても長い曲名のテスト 最後まで表示されるか、流れて表示されるかを確かめます END', artist:'KAIKIT', album:'', look:'最後の END まで出るか、横に流れるか見てください。'},
+  {name:'記号・絵文字', title:'♪★テスト〜♡ 🎵', artist:'KAIKIT ①②③', album:'', look:'音符・星・ハート・絵文字・丸数字が出るか見てください。'}
+];
+const labels = ['曲名','アーティスト名','日本語','長い曲名','記号・絵文字','ジャケット画像（ロゴ）','再生時間・バー'];
+const states = labels.map(() => 0), stateNames = ['未確認','出た','出ない'];
+const actions = {play:'再生', pause:'一時停止', previoustrack:'前の曲', nexttrack:'次の曲', seekbackward:'巻き戻し', seekforward:'早送り', stop:'停止'};
+const received = new Set(), supported = new Set();
+let index = 0, url, request = 0, started = false;
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+
+// 低めの正弦波をゆっくり重ねる。各音とループの端をなめらかにします。
+function makeWav() {
+  const rate = 22050, count = rate * SEC, samples = new Float32Array(count);
+  const notes = [261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,523.25,440,349.23];
+  for (let beat = 0; beat < 36; beat++) {
+    const start = beat * .8, freq = notes[beat % notes.length];
+    for (let n = 0; n < rate * 1.2; n++) {
+      const i = Math.floor(start * rate) + n;
+      if (i >= count) break;
+      const t = n / rate, env = Math.sin(Math.PI * t / 1.2) ** 2;
+      samples[i] += Math.sin(2 * Math.PI * freq * t) * env * .03;
+    }
+  }
+  const buffer = new ArrayBuffer(44 + count * 2), view = new DataView(buffer);
+  const word = (offset, s) => [...s].forEach((c, i) => view.setUint8(offset + i, c.charCodeAt(0)));
+  word(0,'RIFF'); view.setUint32(4,36 + count * 2,true); word(8,'WAVE'); word(12,'fmt ');
+  view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,1,true);
+  view.setUint32(24,rate,true); view.setUint32(28,rate * 2,true); view.setUint16(32,2,true); view.setUint16(34,16,true);
+  word(36,'data'); view.setUint32(40,count * 2,true);
+  for (let i = 0; i < count; i++) {
+    const edge = Math.min(1,i / (rate * .1),(count - 1 - i) / (rate * .1));
+    view.setInt16(44 + i * 2,Math.round(samples[i] * edge * 32767),true);
+  }
+  return new Blob([buffer], {type:'audio/wav'});
+}
+function init() {
+  if (!url) { url = URL.createObjectURL(makeWav()); audio.src = url; }
+}
+function playbackState(value) { try { if (session) session.playbackState = value; } catch (e) {} }
+function position() {
+  const pos = Math.max(0,Math.min(SEC,audio.currentTime || 0));
+  $('progress').value = pos;
+  $('time').textContent = '0:' + String(Math.floor(pos)).padStart(2,'0') + ' / 0:30';
+  try { if (session && session.setPositionState) session.setPositionState({duration:SEC,position:pos,playbackRate:audio.playbackRate}); } catch (e) {}
+}
+function choose(n, rewind = true) {
+  index = (n + patterns.length) % patterns.length;
+  const p = patterns[index];
+  $('pattern-name').textContent = (index + 1) + ' / 4　' + p.name;
+  $('look').textContent = p.look; $('title').textContent = p.title;
+  $('artist').textContent = 'アーティスト：' + p.artist;
+  $('album').textContent = p.album ? 'アルバム：' + p.album : '';
+  $('album').hidden = !p.album;
+  document.querySelectorAll('[data-pattern]').forEach(b => b.setAttribute('aria-pressed',Number(b.dataset.pattern) === index));
+  try {
+    if (session && window.MediaMetadata) session.metadata = new MediaMetadata({title:p.title,artist:p.artist,album:p.album,artwork:[
+      {src:location.origin + '/img/logo/logo-512.png',sizes:'512x512',type:'image/png'},
+      {src:location.origin + '/img/logo/logo-256.png',sizes:'256x256',type:'image/png'}
+    ]});
+  } catch (e) {}
+  if (rewind && audio.readyState) seek(0); else position();
+}
+async function play() {
+  const ticket = ++request;
+  try {
+    init(); choose(index,false);
+    // 再生の呼び出しはタップの直後に行い、iPhoneの再生許可を使います。
+    await audio.play();
+    if (ticket !== request) return;
+    started = true; playbackState('playing');
+    $('play').textContent = '一時停止'; $('play').setAttribute('aria-pressed','true');
+    $('status').textContent = '再生中です。車の画面とボタンを確かめてください。';
+    position(); results();
+  } catch (e) {
+    if (ticket !== request) return;
+    pause(); $('status').textContent = '再生できませんでした。もう一度「テスト音を流す」を押してください。';
+  }
+}
+function pause(reset = false) {
+  ++request;
+  playbackState(reset ? 'none' : 'paused');
+  $('play').textContent = 'テスト音を流す'; $('play').setAttribute('aria-pressed','false');
+  audio.pause();
+  if (reset && audio.readyState) audio.currentTime = 0;
+  position();
+  if (session) $('status').textContent = reset ? '停止しました。' : '一時停止しました。';
+}
+function seek(pos) {
+  if (!audio.readyState) return;
+  const target = Math.max(0,Math.min(SEC - .01,pos));
+  audio.currentTime = target;
+  position();
+}
+function results() {
+  const hints = [];
+  if (states[0] === 2 || states[1] === 2) hints.push('曲名やアーティスト名が出ない場合、車かスマホのAVRCP（Bluetoothで曲を操作する仕組み）が1.3より古い可能性があります。スマホとの登録を削除して登録し直すと直ることもあります。');
+  if (states[2] === 2) hints.push((states[0] === 1 ? '英数字は出るのに日本語だけ出ない・文字化けする場合、' : '日本語が出ない・文字化けする場合、') + '車側が日本語の文字に対応していない可能性があります。');
+  if (states[3] === 2) hints.push('長い曲名は、車の表示できる文字数やスクロールの設定で途中までになる可能性があります。');
+  if (states[4] === 2) hints.push('記号や絵文字は、車側のフォントによって表示できない可能性があります。');
+  if (states[5] === 2) hints.push('ジャケット画像はAVRCP 1.6からの機能で、対応している車は少なめです。Androidは開発者向けオプションでAVRCPのバージョンを変えられる機種もあります。変える場合は自己責任で、元に戻せるように設定をメモしてください。');
+  if (states[6] === 2) hints.push('再生時間やバーは、車・スマホ・ブラウザの組み合わせで届かない可能性があります。');
+  if (started && !received.has('nexttrack')) hints.push('「次の曲」はまだ届いていません。車で押しても ✓ が付かない場合、車の操作がスマホまで届いていない可能性があります。ブラウザ側で受け取れない場合もあります。');
+  if (!hints.length) hints.push(states.some(s => s !== 0) ? '今のチェック内容では、表示できない項目はありません。未確認の項目も試してみてください。' : '車の表示をチェックすると、ここに目安が出ます。車の対応バージョンを判定するものではありません。');
+  $('result').replaceChildren(...hints.map(text => { const li = document.createElement('li'); li.textContent = text; return li; }));
+}
+labels.forEach((label,i) => {
+  const b = document.createElement('button'), name = document.createElement('b'), state = document.createElement('span');
+  name.textContent = label; b.append(name,state);
+  const show = () => { b.dataset.state = states[i]; state.textContent = stateNames[states[i]]; b.setAttribute('aria-label',label + '：' + stateNames[states[i]] + '。タップで変更'); };
+  b.addEventListener('click',() => { states[i] = (states[i] + 1) % 3; show(); results(); });
+  show(); $('checks').append(b);
+});
+const handlers = {play, pause:() => pause(), stop:() => pause(true), nexttrack:() => choose(index + 1), previoustrack:() => choose(index - 1),
+  seekbackward:d => seek(audio.currentTime - (d.seekOffset || 10)), seekforward:d => seek(audio.currentTime + (d.seekOffset || 10))};
+Object.entries(actions).forEach(([action,label]) => {
+  const li = document.createElement('li'); li.textContent = label + '：未確認'; $('remote').append(li);
+  try {
+    if (!session) throw new Error();
+    session.setActionHandler(action,details => {
+      received.add(action); li.className = 'received'; li.textContent = '✓ ' + label;
+      handlers[action](details || {}); results();
+    });
+    supported.add(action);
+  } catch (e) { li.textContent = label + '：未対応'; }
+});
+$('play').addEventListener('click',() => $('play').getAttribute('aria-pressed') === 'true' ? pause() : play());
+$('stop').addEventListener('click',() => pause(true));
+document.querySelectorAll('[data-pattern]').forEach(b => b.addEventListener('click',() => choose(Number(b.dataset.pattern))));
+audio.addEventListener('timeupdate',position); audio.addEventListener('loadedmetadata',position);
+audio.addEventListener('pause',() => { if ($('play').getAttribute('aria-pressed') === 'true') pause(); });
+audio.addEventListener('error',() => { pause(true); $('status').textContent = '音を読み込めませんでした。ページを開き直して試してください。'; });
+choose(0,false); results();
+if (!session) {
+  $('status').textContent = 'このブラウザでは表示テストができません。ChromeかSafariで開いてください。';
+  $('play').disabled = true; $('stop').disabled = true;
+}
+</script>
+</body>
+</html>
