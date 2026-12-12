@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>異音の見える化（周波数を見て対策前後を比べる）｜KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="車や家のビビり音・こもり音をマイクで拾って周波数を見える化。対策前と対策後を録って重ねて比べられるので、デッドニングや防振の効果確認に使えます。">
+<link rel="canonical" href="https://kaikit.net/spectrum/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="異音の見える化（周波数を見て対策前後を比べる）｜KAIKIT">
+<meta property="og:description" content="車や家のビビり音・こもり音をマイクで拾って周波数を見える化。対策前と対策後を録って重ねて比べられるので、デッドニングや防振の効果確認に使えます。">
+<meta property="og:url" content="https://kaikit.net/spectrum/">
+<meta property="og:site_name" content="KAIKIT">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#181817; --fg:#fbf9f5; --sub:#a3a39e; --line:#2f2f2c; --fill:#222220; --accent:#aaf80e; --ink:#aaf80e; --on-accent:#161615; --ring:transparent; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{border-top:4px solid var(--accent)}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:15px;margin:0;font-weight:700}
+.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em}
+.top a img{display:block;width:24px;height:24px}
+body>.top{max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px));gap:12px}
+.top h1{min-width:0}
+.top .home{flex-shrink:0}
+main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+.lead{color:var(--sub);margin:0 0 1em}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+.card h2{font-size:1.1rem;margin:0 0 .6em}
+label{display:block;font-size:.85rem;color:var(--sub);margin:.4em 0 .2em}
+input,select{width:100%;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg);font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+button{font-size:1rem;padding:12px 16px;border-radius:10px;border:1px solid var(--ring);background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:inherit;touch-action:manipulation}
+button.sub{background:transparent;color:var(--fg);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;min-width:0;padding:10px;background:transparent;color:var(--fg);border-color:var(--line)}
+.tabs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--ring)}
+.big{font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.big small{font-size:1rem;font-weight:600;color:var(--sub);margin-left:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--fill);border-radius:12px;padding:10px 12px}
+.stat .k{font-size:.8rem;color:var(--sub)}
+.stat .v{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+th{font-size:.82rem;color:var(--sub);font-weight:600}
+td.num,th.num{text-align:right}
+.note{font-size:.85rem;color:var(--sub)}
+.msg{padding:10px 12px;border-radius:10px;background:var(--fill);color:var(--ink);border:1px solid var(--line);font-size:.9rem;margin-top:12px}
+.msg:empty{display:none}
+canvas{width:100%;max-width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+ul.howto{padding-left:1.2em;margin:.3em 0}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+.row>*,.stats>*{min-width:0}
+input,select{min-width:0;max-width:100%}
+.stat .v{overflow-wrap:anywhere}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (min-width:900px){
+  body>.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .top h1{font-size:20px}
+  .foot{max-width:720px}
+}
+
+#wf{background:#0f172a}
+</style>
+</head>
+<body>
+<header class="top"><h1>異音の見える化</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<main>
+<p class="lead">ビビり音やこもり音をマイクで拾って、どの周波数が鳴っているかを色で見せます。対策の前と後を録って重ねれば、効いたかどうかがひと目でわかります。</p>
+
+<section class="card">
+  <h2>リアルタイム表示</h2>
+  <div class="row">
+    <div><label for="range">表示する範囲</label>
+      <select id="range"><option value="20,500">低音（20〜500Hz）</option><option value="20,2000">中低音（20〜2000Hz）</option><option value="20,20000">全体（20Hz〜20kHz）</option></select></div>
+    <div><label>いちばん大きい音</label><input id="peak" type="text" readonly value="—"></div>
+  </div>
+  <canvas id="wf" height="240" style="margin-top:10px" aria-label="周波数の時間変化"></canvas>
+  <p class="note">右から左へ流れます。縦が周波数（上ほど高い音）、明るいほど大きい音です。</p>
+  <div class="btns">
+    <button id="start" type="button">マイクをオンにする</button>
+    <button id="stop" class="sub" type="button" disabled>止める</button>
+  </div>
+  <div class="msg" id="msg"></div>
+</section>
+
+<section class="card">
+  <h2>対策の前と後を比べる</h2>
+  <p class="note">同じ場所・同じ音量・同じスマホの位置で、それぞれ5秒ずつ録ります。</p>
+  <div class="btns">
+    <button id="recA" class="sub" type="button" disabled>対策前を録る（5秒）</button>
+    <button id="recB" class="sub" type="button" disabled>対策後を録る（5秒）</button>
+    <button id="save" class="sub" type="button" disabled>画像で保存</button>
+  </div>
+  <canvas id="cmp" height="280" style="margin-top:10px;background:var(--bg);border:1px solid var(--line)" aria-label="対策前と対策後の比較"></canvas>
+  <div id="peaks" class="note" style="margin-top:8px"></div>
+</section>
+
+<section class="card">
+  <h2>使い方のコツ</h2>
+  <ul class="howto">
+    <li>車なら、気になる音が出る曲や周波数（スイープ音）を流して、音が鳴る場所の近くにスマホを置きます。</li>
+    <li>ビビり音は特定の周波数で急に明るい線が出ます。その周波数を覚えておくと、対策後の確認が楽です。</li>
+    <li>スマホのマイクは低い音（50Hz以下）を拾いにくいので、低音側は目安として見てください。</li>
+    <li>録った音はこの端末の中だけで処理していて、どこにも送っていません。</li>
+  </ul>
+</section>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+let ctx,an,stream,buf,raf=0,fmin=20,fmax=500,rec=null,specA=null,specB=null;
+const MIN_DB=-110,MAX_DB=-20;
+function msg(t){$('msg').textContent=t||''}
+function fitCanvas(c){const r=window.devicePixelRatio||1;const w=c.clientWidth;const h=+c.getAttribute('height');c.width=Math.round(w*r);c.height=Math.round(h*r);c.style.height=h+'px'}
+function color(v){ // v 0..1
+  v=Math.max(0,Math.min(1,v));
+  const h=240-240*v, l=10+v*55;
+  return 'hsl('+h+',90%,'+l+'%)';
+}
+function binOf(f){return Math.round(f/(ctx.sampleRate/2)*buf.length)}
+function freqAtY(y,H){const t=1-y/H;return fmin*Math.pow(fmax/fmin,t)}
+function fmtHz(f){return f>=1000?(f/1000).toFixed(f>=10000?0:1)+'kHz':Math.round(f)+'Hz'}
+function draw(){
+  raf=requestAnimationFrame(draw);
+  an.getFloatFrequencyData(buf);
+  const c=$('wf'),g=c.getContext('2d'),W=c.width,H=c.height,step=Math.max(2,Math.round(2*(window.devicePixelRatio||1)));
+  g.drawImage(c,step,0,W-step,H,0,0,W-step,H);
+  for(let y=0;y<H;y++){
+    const f=freqAtY(y+.5,H);const b=Math.min(buf.length-1,Math.max(1,binOf(f)));
+    const v=(buf[b]-MIN_DB)/(MAX_DB-MIN_DB);
+    g.fillStyle=color(v);g.fillRect(W-step,y,step,1);
+  }
+  // peak
+  let pb=-1,pv=-Infinity;const b0=Math.max(1,binOf(fmin)),b1=Math.min(buf.length-1,binOf(fmax));
+  for(let b=b0;b<=b1;b++)if(buf[b]>pv){pv=buf[b];pb=b}
+  $('peak').value=pv>-90?fmtHz(pb*ctx.sampleRate/2/buf.length):'静か';
+  // labels
+  g.fillStyle='rgba(255,255,255,.75)';g.font=(11*(window.devicePixelRatio||1))+'px sans-serif';
+  ticks().forEach(f=>{const y=H*(1-Math.log(f/fmin)/Math.log(fmax/fmin));if(y>8&&y<H-2)g.fillText(fmtHz(f),4,y)});
+  if(rec){
+    for(let i=0;i<buf.length;i++)rec.sum[i]+=Math.pow(10,buf[i]/10);
+    rec.n++;
+    if(performance.now()-rec.t0>=5000)finishRec();
+  }
+}
+function ticks(){return[20,50,100,200,500,1000,2000,5000,10000,20000].filter(f=>f>=fmin&&f<=fmax)}
+async function start(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('このブラウザはマイクに対応していません。アドレスが https か確認してください。');return}
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  }catch(e){msg('マイクを使えませんでした。ブラウザの設定でマイクを許可してから、もう一度押してください。');return}
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  await ctx.resume();
+  an=ctx.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=0.4;an.minDecibels=MIN_DB;an.maxDecibels=MAX_DB;
+  ctx.createMediaStreamSource(stream).connect(an);
+  buf=new Float32Array(an.frequencyBinCount);
+  fitCanvas($('wf'));const g=$('wf').getContext('2d');g.fillStyle='#0f172a';g.fillRect(0,0,$('wf').width,$('wf').height);
+  msg('');$('start').disabled=true;$('stop').disabled=false;$('recA').disabled=false;$('recB').disabled=false;
+  draw();
+}
+function stop(){
+  cancelAnimationFrame(raf);raf=0;
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  if(ctx)ctx.close();ctx=null;rec=null;
+  $('start').disabled=false;$('stop').disabled=true;$('recA').disabled=true;$('recB').disabled=true;
+  $('recA').textContent='対策前を録る（5秒）';$('recB').textContent='対策後を録る（5秒）';
+}
+function startRec(which){
+  if(!ctx||rec)return;
+  rec={which,t0:performance.now(),n:0,sum:new Float64Array(buf.length)};
+  $(which==='A'?'recA':'recB').textContent='録音中…';
+}
+function finishRec(){
+  const s=new Float32Array(rec.sum.length);
+  for(let i=0;i<s.length;i++)s[i]=10*Math.log10(rec.sum[i]/Math.max(1,rec.n)+1e-20);
+  const meta={spec:s,sr:ctx.sampleRate};
+  if(rec.which==='A'){specA=meta;$('recA').textContent='対策前を録り直す'}else{specB=meta;$('recB').textContent='対策後を録り直す'}
+  rec=null;drawCmp();
+}
+function drawCmp(){
+  const styles=getComputedStyle(document.documentElement),theme=name=>styles.getPropertyValue('--'+name).trim();
+  const c=$('cmp');fitCanvas(c);const g=c.getContext('2d'),W=c.width,H=c.height,r=window.devicePixelRatio||1;
+  const L=40*r,B=22*r,T=10*r,Rm=10*r,pw=W-L-Rm,ph=H-T-B;
+  const lo=-110,hi=-20;
+  g.fillStyle=theme('bg');g.fillRect(0,0,W,H);
+  g.strokeStyle=theme('line');g.fillStyle=theme('sub');g.font=(11*r)+'px sans-serif';g.lineWidth=1;
+  ticks().forEach(f=>{const x=L+pw*Math.log(f/fmin)/Math.log(fmax/fmin);g.beginPath();g.moveTo(x,T);g.lineTo(x,T+ph);g.stroke();g.fillText(fmtHz(f),x-12*r,H-6*r)});
+  for(let d=-100;d<=-20;d+=20){const y=T+ph*(1-(d-lo)/(hi-lo));g.beginPath();g.moveTo(L,y);g.lineTo(L+pw,y);g.stroke();g.fillText(d+'dB',2*r,y+4*r)}
+  function line(m,col,w){if(!m)return;const s=m.spec,n=s.length;g.strokeStyle=col;g.lineWidth=w*r;g.beginPath();let first=true;
+    for(let x=0;x<=pw;x+=1){const f=fmin*Math.pow(fmax/fmin,x/pw);const b=Math.round(f/(m.sr/2)*n);if(b<1||b>=n)continue;
+      const v=Math.max(lo,Math.min(hi,s[b]));const y=T+ph*(1-(v-lo)/(hi-lo));if(first){g.moveTo(L+x,y);first=false}else g.lineTo(L+x,y)}
+    g.stroke()}
+  line(specA,theme('sub'),1.5);line(specB,theme('ink'),2);
+  g.fillStyle=theme('sub');g.fillRect(L+8*r,T+6*r,14*r,3*r);g.fillStyle=theme('fg');g.fillText('対策前',L+26*r,T+11*r);
+  g.fillStyle=theme('ink');g.fillRect(L+80*r,T+6*r,14*r,3*r);g.fillStyle=theme('fg');g.fillText('対策後',L+98*r,T+11*r);
+  $('save').disabled=!(specA||specB);
+  $('peaks').innerHTML=[['対策前',specA],['対策後',specB]].filter(x=>x[1]).map(([n,m])=>n+'の大きい音：'+peaks(m).map(p=>fmtHz(p.f)+'（'+p.v.toFixed(0)+'dB）').join('、')).join('<br>')+(specA&&specB?'<br>'+diffText():'');
+}
+function peaks(m){
+  const s=m.spec,n=s.length,hz=m.sr/2/n;const b0=Math.max(2,Math.round(fmin/hz)),b1=Math.min(n-2,Math.round(fmax/hz));
+  const cand=[];for(let b=b0;b<=b1;b++)if(s[b]>s[b-1]&&s[b]>=s[b+1])cand.push({f:b*hz,v:s[b]});
+  cand.sort((a,b)=>b.v-a.v);const out=[];
+  for(const p of cand){if(out.every(q=>Math.abs(Math.log(p.f/q.f))>0.15))out.push(p);if(out.length===3)break}
+  return out;
+}
+function diffText(){
+  const p=peaks(specA)[0];if(!p)return'';
+  const nb=specB.spec.length,b=Math.round(p.f/(specB.sr/2)*nb);let v=-Infinity;
+  for(let i=Math.max(1,b-2);i<=Math.min(nb-1,b+2);i++)v=Math.max(v,specB.spec[i]);
+  const d=v-p.v;
+  return '対策前に一番大きかった '+fmtHz(p.f)+' は、'+(Math.abs(d)<0.5?'対策後もほぼ変わっていません。':'対策後に '+(d<0?Math.abs(d).toFixed(1)+'dB 下がりました。':d.toFixed(1)+'dB 上がっています。'));
+}
+$('start').onclick=start;$('stop').onclick=stop;
+$('recA').onclick=()=>startRec('A');$('recB').onclick=()=>startRec('B');
+$('range').addEventListener('change',()=>{[fmin,fmax]=$('range').value.split(',').map(Number);if(specA||specB)drawCmp()});
+$('save').onclick=()=>{const a=document.createElement('a');a.download='kaikit-spectrum.png';a.href=$('cmp').toDataURL('image/png');a.click()};
+window.addEventListener('resize',()=>{if(specA||specB)drawCmp()});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',drawCmp);
+drawCmp();
+})();
+</script>
+</main>
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+</body>
+</html>

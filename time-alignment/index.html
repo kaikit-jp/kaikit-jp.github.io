@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>タイムアライメント計算（車のスピーカー遅延ms）｜KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="運転席から各スピーカーまでの距離を入れるだけで、DSPやナビに入れる遅延時間（ms）と距離補正値を計算。気温による音速の違いも反映します。">
+<link rel="canonical" href="https://kaikit.net/time-alignment/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="タイムアライメント計算（車のスピーカー遅延ms）｜KAIKIT">
+<meta property="og:description" content="運転席から各スピーカーまでの距離を入れるだけで、DSPやナビに入れる遅延時間（ms）と距離補正値を計算。気温による音速の違いも反映します。">
+<meta property="og:url" content="https://kaikit.net/time-alignment/">
+<meta property="og:site_name" content="KAIKIT">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#181817; --fg:#fbf9f5; --sub:#a3a39e; --line:#2f2f2c; --fill:#222220; --accent:#aaf80e; --ink:#aaf80e; --on-accent:#161615; --ring:transparent; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{border-top:4px solid var(--accent)}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:15px;margin:0;font-weight:700}
+.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em}
+.top a img{display:block;width:24px;height:24px}
+body>.top{max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px));gap:12px}
+.top h1{min-width:0}
+.top .home{flex-shrink:0}
+main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+.lead{color:var(--sub);margin:0 0 1em}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+.card h2{font-size:1.1rem;margin:0 0 .6em}
+label{display:block;font-size:.85rem;color:var(--sub);margin:.4em 0 .2em}
+input,select{width:100%;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg);font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+button{font-size:1rem;padding:12px 16px;border-radius:10px;border:1px solid var(--ring);background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:inherit;touch-action:manipulation}
+button.sub{background:transparent;color:var(--fg);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;min-width:0;padding:10px;background:transparent;color:var(--fg);border-color:var(--line)}
+.tabs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--ring)}
+.big{font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.big small{font-size:1rem;font-weight:600;color:var(--sub);margin-left:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--fill);border-radius:12px;padding:10px 12px}
+.stat .k{font-size:.8rem;color:var(--sub)}
+.stat .v{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+th{font-size:.82rem;color:var(--sub);font-weight:600}
+td.num,th.num{text-align:right}
+td.num b,td.num .note{white-space:nowrap}
+.note{font-size:.85rem;color:var(--sub)}
+.msg{padding:10px 12px;border-radius:10px;background:var(--fill);color:var(--ink);border:1px solid var(--line);font-size:.9rem;margin-top:12px}
+.msg:empty{display:none}
+canvas{width:100%;max-width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+ul.howto{padding-left:1.2em;margin:.3em 0}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+.row>*,.stats>*{min-width:0}
+input,select{min-width:0;max-width:100%}
+.stat .v{overflow-wrap:anywhere}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (min-width:900px){
+  body>.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .top h1{font-size:20px}
+  .foot{max-width:720px}
+}
+
+.table-scroll{max-width:100%;overflow-x:auto}
+.table-scroll table{min-width:0}
+#rows input{min-width:0;padding:8px 6px}
+#rows button{padding:6px 8px!important}
+#rows td:first-child input{width:6em}
+#rows td:nth-child(2) input{width:3.8em}
+@media (max-width:400px){.table-scroll th,.table-scroll td{padding:8px 3px}#rows td:first-child input{width:4.6em}#rows td:nth-child(2) input{width:3.4em}.table-scroll th{font-size:.75rem}}
+</style>
+</head>
+<body>
+<header class="top"><h1>タイムアライメント計算</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<main>
+<p class="lead">聴く位置から各スピーカーまでの距離を入れると、DSPやナビに入れる遅延時間（ms）と距離の補正値を出します。</p>
+
+<section class="card">
+  <h2>測り方</h2>
+  <ul class="howto">
+    <li>運転席に座ったときの頭の位置（だいたい両耳の真ん中）から、各スピーカーの中心までをメジャーで測ります。</li>
+    <li>ヘッドレストの前あたりにメジャーの端を固定すると測りやすいです。</li>
+    <li>一番遠いスピーカーを基準にして、近いスピーカーほど音を遅らせます。</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>距離を入れる</h2>
+  <div class="row">
+    <div><label for="temp">車内の気温（℃）</label><input id="temp" type="number" inputmode="decimal" step="any" value="20"></div>
+    <div><label for="fs">サンプリング周波数</label>
+      <select id="fs"><option value="48000">48kHz</option><option value="44100">44.1kHz</option><option value="96000">96kHz</option></select></div>
+    <div><label>音速</label><input id="c" type="text" readonly></div>
+  </div>
+  <div class="table-scroll" style="margin-top:14px">
+  <table>
+    <thead><tr><th>スピーカー</th><th class="num">距離（cm）</th><th class="num">遅延</th><th class="num">補正距離</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  </div>
+  <div class="btns">
+    <button id="add" class="sub" type="button">スピーカーを追加</button>
+    <button id="reset" class="sub" type="button">最初の状態に戻す</button>
+  </div>
+  <div class="msg" id="msg"></div>
+</section>
+
+<section class="card">
+  <h2>入れ方のメモ</h2>
+  <ul class="howto">
+    <li><b>遅延（ms）を入れる機種：</b>表の「遅延」の数字をそのまま入れます。</li>
+    <li><b>距離（cm）を入れる機種：</b>測った距離をそのまま入れる機種と、「補正距離」を入れる機種があります。説明書で確認してください。</li>
+    <li><b>サンプル数で入れる機種：</b>遅延の下に出ている「◯smp」を使います。</li>
+    <li>計算値はスタート地点です。最後は耳で聴いて、ボーカルが真ん中に来るよう少しずつ調整してください。</li>
+  </ul>
+</section>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const KEY='kaikit_ta';
+const DEF=[['左ツイーター',95],['右ツイーター',125],['左ドア',85],['右ドア',130],['サブウーファー',160]];
+let list=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(s)&&s.length)return s}catch(e){}return DEF.map(r=>r.slice())}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function build(){
+  $('rows').innerHTML=list.map((r,i)=>'<tr><td><input data-i="'+i+'" data-k="0" value="'+esc(r[0])+'" aria-label="スピーカー名"></td><td class="num"><input data-i="'+i+'" data-k="1" type="number" inputmode="decimal" step="any" value="'+r[1]+'" style="text-align:right" aria-label="距離"></td><td class="num" id="ms'+i+'"></td><td class="num" id="cm'+i+'"></td><td><button type="button" class="sub" data-del="'+i+'" style="padding:6px 10px" aria-label="削除">×</button></td></tr>').join('');
+  calc();
+}
+function calc(){
+  const T=parseFloat($('temp').value);const c=331.5+0.61*(Number.isFinite(T)?T:20);
+  const fs=+$('fs').value;
+  $('c').value=c.toFixed(1)+' m/s';
+  const ds=list.map(r=>parseFloat(r[1])).filter(Number.isFinite);
+  if(!ds.length){$('msg').textContent='距離を入れてください。';return}
+  const max=Math.max(...ds);
+  list.forEach((r,i)=>{const d=parseFloat(r[1]);const ms=$('ms'+i),cm=$('cm'+i);if(!ms)return;
+    if(!Number.isFinite(d)){ms.textContent='—';cm.textContent='—';return}
+    const t=(max-d)/100/c*1000;
+    ms.innerHTML='<b>'+t.toFixed(2)+' ms</b><br><span class="note">'+Math.round(t/1000*fs)+'smp</span>';
+    cm.textContent=(max-d).toFixed(1)+' cm';
+  });
+  const far=list.find(r=>parseFloat(r[1])===max);
+  $('msg').textContent='一番遠いのは「'+(far?far[0]:'')+'」（'+max+'cm）なので、ここを0msにして、ほかを遅らせています。';
+  save();
+}
+$('rows').addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)return;list[+t.dataset.i][+t.dataset.k]=t.value;calc()});
+$('rows').addEventListener('click',e=>{const i=e.target.dataset.del;if(i==null)return;list.splice(+i,1);save();build()});
+$('add').onclick=()=>{list.push(['スピーカー'+(list.length+1),100]);save();build()};
+$('reset').onclick=()=>{list=DEF.map(r=>r.slice());save();build()};
+$('temp').addEventListener('input',calc);$('fs').addEventListener('change',calc);
+build();
+})();
+</script>
+</main>
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+</body>
+</html>

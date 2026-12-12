@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>寸勾配の水平器（スマホで角度・勾配を測る）｜KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="スマホを当てるだけで角度・寸勾配・％・1/◯をまとめて表示。屋根の勾配やスロープ、外構の水勾配の確認に使える水平器です。">
+<link rel="canonical" href="https://kaikit.net/slope/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="寸勾配の水平器（スマホで角度・勾配を測る）｜KAIKIT">
+<meta property="og:description" content="スマホを当てるだけで角度・寸勾配・％・1/◯をまとめて表示。屋根の勾配やスロープ、外構の水勾配の確認に使える水平器です。">
+<meta property="og:url" content="https://kaikit.net/slope/">
+<meta property="og:site_name" content="KAIKIT">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#181817; --fg:#fbf9f5; --sub:#a3a39e; --line:#2f2f2c; --fill:#222220; --accent:#aaf80e; --ink:#aaf80e; --on-accent:#161615; --ring:transparent; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{border-top:4px solid var(--accent)}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:15px;margin:0;font-weight:700}
+.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em}
+.top a img{display:block;width:24px;height:24px}
+body>.top{max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px));gap:12px}
+.top h1{min-width:0}
+.top .home{flex-shrink:0}
+main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+.lead{color:var(--sub);margin:0 0 1em}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+.card h2{font-size:1.1rem;margin:0 0 .6em}
+label{display:block;font-size:.85rem;color:var(--sub);margin:.4em 0 .2em}
+input,select{width:100%;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg);font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+button{font-size:1rem;padding:12px 16px;border-radius:10px;border:1px solid var(--ring);background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:inherit;touch-action:manipulation}
+button.sub{background:transparent;color:var(--fg);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;min-width:0;padding:10px;background:transparent;color:var(--fg);border-color:var(--line)}
+.tabs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--ring)}
+.big{font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.big small{font-size:1rem;font-weight:600;color:var(--sub);margin-left:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--fill);border-radius:12px;padding:10px 12px}
+.stat .k{font-size:.8rem;color:var(--sub)}
+.stat .v{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+th{font-size:.82rem;color:var(--sub);font-weight:600}
+td.num,th.num{text-align:right}
+.note{font-size:.85rem;color:var(--sub)}
+.msg{padding:10px 12px;border-radius:10px;background:var(--fill);color:var(--ink);border:1px solid var(--line);font-size:.9rem;margin-top:12px}
+.msg:empty{display:none}
+canvas{width:100%;max-width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+ul.howto{padding-left:1.2em;margin:.3em 0}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+.row>*,.stats>*{min-width:0}
+input,select{min-width:0;max-width:100%}
+.stat .v{overflow-wrap:anywhere}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (min-width:900px){
+  body>.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .top h1{font-size:20px}
+  .foot{max-width:720px}
+}
+
+.level{position:relative;margin:4px auto 0;background:var(--fill);border:2px solid var(--line)}
+.level.edge{height:56px;border-radius:28px;width:100%}
+.level.flat{width:220px;height:220px;border-radius:50%}
+.level .mark{position:absolute;background:var(--ink)}
+.level.edge .mark{top:6px;bottom:6px;width:2px;left:50%;margin-left:-1px}
+.level.edge .mark.l{left:calc(50% - 28px)}.level.edge .mark.r{left:calc(50% + 28px)}
+.level.flat .mark{left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:none;border:2px solid var(--ink)}
+.bubble{position:absolute;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--bg),var(--accent) 55%,var(--ink));box-shadow:0 1px 3px rgba(0,0,0,.25);left:50%;top:50%;margin:-22px 0 0 -22px;transition:transform .08s linear}
+.status{text-align:center;margin-top:8px;font-weight:700}
+.status.lv{color:var(--ink)}
+.readout{text-align:center;margin-top:10px}
+
+</style>
+</head>
+<body>
+<header class="top"><h1>寸勾配の水平器</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<main>
+<p class="lead">スマホを当てるだけで、角度・寸勾配・％・1/◯をまとめて表示します。屋根の勾配、スロープ、外構の水勾配の確認に。</p>
+
+<section class="card">
+  <div class="tabs">
+    <button id="tabEdge" class="on" type="button">側面を当てる</button>
+    <button id="tabFlat" type="button">背面を置く</button>
+  </div>
+  <p class="note" id="modeNote">スマホを立てて、長い辺か短い辺を測りたい面に当ててください。</p>
+  <div id="level" class="level edge"><span class="mark l"></span><span class="mark"></span><span class="mark r"></span><span id="bubble" class="bubble"></span></div>
+  <div id="status" class="status">「測定スタート」を押してください</div>
+  <div class="readout"><span class="big" id="sun">—</span><small>寸勾配</small></div>
+  <div class="stats">
+    <div class="stat"><div class="k">角度</div><div class="v" id="deg">—</div></div>
+    <div class="stat"><div class="k">勾配（％）</div><div class="v" id="pct">—</div></div>
+    <div class="stat"><div class="k">1/◯</div><div class="v" id="inv">—</div></div>
+  </div>
+  <div class="btns">
+    <button id="start" type="button">測定スタート</button>
+    <button id="hold" class="sub" type="button" disabled>ホールド</button>
+    <button id="zero" class="sub" type="button" disabled>ゼロ合わせ</button>
+    <button id="unzero" class="sub" type="button">ゼロ解除</button>
+  </div>
+  <div class="msg" id="msg"></div>
+  <p class="note">ゼロ合わせ：水平だとわかっている面（定盤や水平器で確認した面）に当てて押すと、スマホのクセを打ち消せます。ケースの出っ張りがあると誤差が出るので、外すかケースごと合わせてください。</p>
+</section>
+
+<section class="card">
+  <h2>勾配の換算</h2>
+  <p class="note">どれか1つを入れると、ほかの単位に換算します。</p>
+  <div class="row">
+    <div><label for="cSun">寸勾配（寸）</label><input id="cSun" type="number" inputmode="decimal" step="any" placeholder="例 4"></div>
+    <div><label for="cDeg">角度（°）</label><input id="cDeg" type="number" inputmode="decimal" step="any"></div>
+    <div><label for="cPct">勾配（％）</label><input id="cPct" type="number" inputmode="decimal" step="any"></div>
+    <div><label for="cInv">1/◯</label><input id="cInv" type="number" inputmode="decimal" step="any"></div>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <div><label for="cRun">水平距離（mm）</label><input id="cRun" type="number" inputmode="decimal" step="any" placeholder="例 910"></div>
+    <div><label>立ち上がり（mm）</label><input id="cRise" type="text" readonly></div>
+    <div><label>斜辺の長さ（mm）</label><input id="cHyp" type="text" readonly></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>早見表</h2>
+  <table>
+    <thead><tr><th>勾配</th><th class="num">角度</th><th class="num">％</th><th class="num">伸び率</th></tr></thead>
+    <tbody id="table"></tbody>
+  </table>
+  <p class="note">伸び率＝斜辺÷水平距離。屋根の伏図面積に掛けると実際の屋根面積の目安になります。</p>
+</section>
+
+<section class="card">
+  <h2>使い方のコツ</h2>
+  <ul class="howto">
+    <li>垂木や野地板など、まっすぐな面に当てて測ると安定します。</li>
+    <li>値がふらつくときは数秒止めてから「ホールド」で数値を固定できます。</li>
+    <li>スマホのセンサー精度はおおむね0.1〜0.5°程度です。仕上がりの検査は専用の測定器で行ってください。</li>
+    <li>iPhoneは最初にセンサーの使用許可を求められます。「許可」を押してください。</li>
+  </ul>
+</section>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const R=180/Math.PI;
+let mode='edge',running=false,hold=false,got=false;
+let g={x:0,y:0,z:0};
+let off=loadOff();
+function loadOff(){try{return Object.assign({edge:0,fx:0,fy:0},JSON.parse(localStorage.getItem('kaikit_slope_off')||'{}'))}catch(e){return{edge:0,fx:0,fy:0}}}
+function saveOff(){try{localStorage.setItem('kaikit_slope_off',JSON.stringify(off))}catch(e){}}
+function conv(deg){const a=Math.abs(deg);const t=Math.tan(a/R);return{deg:a,sun:t*10,pct:t*100,inv:t>1e-9?1/t:Infinity,stretch:1/Math.cos(a/R)}}
+function f(n,d){return Number.isFinite(n)?n.toFixed(d):'—'}
+function msg(t){$('msg').textContent=t||''}
+
+function measure(){
+  if(mode==='edge'){
+    const th=Math.atan2(g.x,g.y)*R;
+    let tilt=th-Math.round(th/90)*90;
+    tilt-=off.edge;
+    return{deg:tilt,bx:Math.max(-1,Math.min(1,tilt/10)),by:0};
+  }
+  let ax=Math.atan2(g.x,g.z)*R-off.fx, ay=Math.atan2(g.y,g.z)*R-off.fy;
+  const tot=Math.atan(Math.hypot(Math.tan(ax/R),Math.tan(ay/R)))*R;
+  return{deg:tot,bx:Math.max(-1,Math.min(1,-ax/10)),by:Math.max(-1,Math.min(1,ay/10))};
+}
+function render(){
+  const m=measure();const c=conv(m.deg);
+  $('sun').textContent=f(c.sun,2);
+  $('deg').textContent=f(c.deg,1)+'°';
+  $('pct').textContent=f(c.pct,1)+'%';
+  $('inv').textContent=Number.isFinite(c.inv)?(c.inv>=1000?'水平':'1/'+f(c.inv,1)):'水平';
+  const lvl=$('level');
+  if(mode==='edge'){$('bubble').style.transform='translateX('+(-m.bx*(lvl.clientWidth/2-28))+'px)'}
+  else{const r=lvl.clientWidth/2-26;$('bubble').style.transform='translate('+(m.bx*r)+'px,'+(m.by*r)+'px)'}
+  const st=$('status');
+  if(hold){st.textContent='ホールド中';st.className='status'}
+  else if(c.deg<0.1){st.textContent='水平（0.1°以内）';st.className='status lv'}
+  else{st.textContent='傾き '+f(c.deg,1)+'°';st.className='status'}
+}
+function onMotion(e){
+  const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+  let x=a.x,y=a.y,z=a.z;if(isIOS){x=-x;y=-y;z=-z}
+  const k=0.12;
+  if(!got){g={x,y,z};got=true;msg('');$('hold').disabled=false;$('zero').disabled=false}
+  else{g.x+=k*(x-g.x);g.y+=k*(y-g.y);g.z+=k*(z-g.z)}
+  if(!hold)render();
+}
+async function start(){
+  if(running)return;
+  try{
+    if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
+      const r=await DeviceMotionEvent.requestPermission();
+      if(r!=='granted'){msg('センサーの使用が許可されませんでした。ページを開き直して「許可」を選んでください。');return}
+    }
+  }catch(err){msg('センサーの許可を取れませんでした。ページを開き直してもう一度お試しください。');return}
+  if(typeof DeviceMotionEvent==='undefined'){msg('このブラウザは傾きセンサーに対応していません。スマホのブラウザで開いてください。');return}
+  window.addEventListener('devicemotion',onMotion);
+  running=true;$('start').textContent='測定中';$('start').disabled=true;
+  setTimeout(()=>{if(!got)msg('センサーの値が届いていません。スマホで開いているか、アドレスが https になっているか確認してください。パソコンでは測れません。')},1500);
+}
+function setMode(m){
+  mode=m;$('tabEdge').classList.toggle('on',m==='edge');$('tabFlat').classList.toggle('on',m==='flat');
+  $('level').className='level '+m;
+  $('modeNote').textContent=m==='edge'?'スマホを立てて、長い辺か短い辺を測りたい面に当ててください。':'スマホの背面を測りたい面に置いてください。どの向きに傾いていても、一番きつい傾きを表示します。';
+  if(got)render();
+}
+$('tabEdge').onclick=()=>setMode('edge');
+$('tabFlat').onclick=()=>setMode('flat');
+$('start').onclick=start;
+$('hold').onclick=()=>{hold=!hold;$('hold').textContent=hold?'ホールド解除':'ホールド';render()};
+$('zero').onclick=()=>{
+  if(mode==='edge'){const th=Math.atan2(g.x,g.y)*R;off.edge=th-Math.round(th/90)*90}
+  else{off.fx=Math.atan2(g.x,g.z)*R;off.fy=Math.atan2(g.y,g.z)*R}
+  saveOff();render();msg('ゼロ合わせしました。今の面を水平として表示します。');
+};
+$('unzero').onclick=()=>{off={edge:0,fx:0,fy:0};saveOff();if(got)render();msg('ゼロ合わせを解除しました。')};
+
+// 換算
+const ids=['cSun','cDeg','cPct','cInv'];
+function fill(src){
+  const v=parseFloat($(src).value);
+  let deg=NaN;
+  if(Number.isFinite(v)){
+    if(src==='cSun')deg=Math.atan(v/10)*R;
+    if(src==='cDeg')deg=v;
+    if(src==='cPct')deg=Math.atan(v/100)*R;
+    if(src==='cInv')deg=v>0?Math.atan(1/v)*R:NaN;
+  }
+  ids.forEach(id=>{if(id===src)return;
+    if(!Number.isFinite(deg)||deg<0||deg>=90){$(id).value='';return}
+    const c=conv(deg);
+    $(id).value=id==='cSun'?+c.sun.toFixed(3):id==='cDeg'?+c.deg.toFixed(3):id==='cPct'?+c.pct.toFixed(2):(Number.isFinite(c.inv)?+c.inv.toFixed(2):'');
+  });
+  calcRun();
+}
+function curDeg(){const s=parseFloat($('cSun').value);return Number.isFinite(s)?Math.atan(s/10)*R:NaN}
+function calcRun(){
+  const run=parseFloat($('cRun').value),d=curDeg();
+  if(!Number.isFinite(run)||!Number.isFinite(d)){$('cRise').value='';$('cHyp').value='';return}
+  $('cRise').value=(run*Math.tan(d/R)).toFixed(1);
+  $('cHyp').value=(run/Math.cos(d/R)).toFixed(1);
+}
+ids.forEach(id=>$(id).addEventListener('input',()=>fill(id)));
+$('cRun').addEventListener('input',calcRun);
+
+// 早見表
+const rows=[];
+for(let s=1;s<=10;s++){rows.push([s===10?'10寸（矩勾配）':s+'寸',Math.atan(s/10)*R])}
+rows.push(['1/8',Math.atan(1/8)*R],['1/12',Math.atan(1/12)*R],['1/15',Math.atan(1/15)*R],['1/50（2%）',Math.atan(1/50)*R],['1/100（1%）',Math.atan(1/100)*R]);
+$('table').innerHTML=rows.map(([n,d])=>{const c=conv(d);return'<tr><td>'+n+'</td><td class="num">'+c.deg.toFixed(2)+'°</td><td class="num">'+c.pct.toFixed(1)+'%</td><td class="num">'+c.stretch.toFixed(3)+'</td></tr>'}).join('');
+})();
+</script>
+</main>
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+</body>
+</html>

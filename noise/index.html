@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>騒音の目安（スマホで今の音の大きさをdBで見る）｜KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="スマホのマイクで今の音の大きさをdBの目安で表示。最大・平均・最小とグラフも出ます。工事やDIYの音が近所にどれくらい届いているかの確認に。">
+<link rel="canonical" href="https://kaikit.net/noise/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="騒音の目安（スマホで今の音の大きさをdBで見る）｜KAIKIT">
+<meta property="og:description" content="スマホのマイクで今の音の大きさをdBの目安で表示。最大・平均・最小とグラフも出ます。工事やDIYの音が近所にどれくらい届いているかの確認に。">
+<meta property="og:url" content="https://kaikit.net/noise/">
+<meta property="og:site_name" content="KAIKIT">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#181817; --fg:#fbf9f5; --sub:#a3a39e; --line:#2f2f2c; --fill:#222220; --accent:#aaf80e; --ink:#aaf80e; --on-accent:#161615; --ring:transparent; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{border-top:4px solid var(--accent)}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:15px;margin:0;font-weight:700}
+.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em}
+.top a img{display:block;width:24px;height:24px}
+body>.top{max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px));gap:12px}
+.top h1{min-width:0}
+.top .home{flex-shrink:0}
+main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+.lead{color:var(--sub);margin:0 0 1em}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+.card h2{font-size:1.1rem;margin:0 0 .6em}
+label{display:block;font-size:.85rem;color:var(--sub);margin:.4em 0 .2em}
+input,select{width:100%;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg);font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+button{font-size:1rem;padding:12px 16px;border-radius:10px;border:1px solid var(--ring);background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:inherit;touch-action:manipulation}
+button.sub{background:transparent;color:var(--fg);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;min-width:0;padding:10px;background:transparent;color:var(--fg);border-color:var(--line)}
+.tabs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--ring)}
+.big{font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.big small{font-size:1rem;font-weight:600;color:var(--sub);margin-left:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--fill);border-radius:12px;padding:10px 12px}
+.stat .k{font-size:.8rem;color:var(--sub)}
+.stat .v{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+th{font-size:.82rem;color:var(--sub);font-weight:600}
+td.num,th.num{text-align:right}
+.note{font-size:.85rem;color:var(--sub)}
+.msg{padding:10px 12px;border-radius:10px;background:var(--fill);color:var(--ink);border:1px solid var(--line);font-size:.9rem;margin-top:12px}
+.msg:empty{display:none}
+canvas{width:100%;max-width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+ul.howto{padding-left:1.2em;margin:.3em 0}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+.row>*,.stats>*{min-width:0}
+input,select{min-width:0;max-width:100%}
+.stat .v{overflow-wrap:anywhere}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (min-width:900px){
+  body>.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .top h1{font-size:20px}
+  .foot{max-width:720px}
+}
+
+:root{--warn:#9a5700;--ng:#dc2626}
+@media (prefers-color-scheme:dark){:root{--warn:#ffc16b;--ng:#ff7a6e}}
+</style>
+</head>
+<body>
+<header class="top"><h1>騒音の目安</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<main>
+<p class="lead">スマホのマイクで、今の音の大きさをdB（A特性）の目安で表示します。工事やDIYの音が、近所にどれくらい届いているかの確認に。</p>
+
+<section class="card">
+  <div class="readout" style="text-align:center"><span class="big" id="now">—</span><small>dB</small></div>
+  <div id="level" style="text-align:center;font-weight:700;margin-top:4px">「測定スタート」を押してください</div>
+  <div class="stats">
+    <div class="stat"><div class="k">最大</div><div class="v" id="max">—</div></div>
+    <div class="stat"><div class="k">平均（Leq）</div><div class="v" id="leq">—</div></div>
+    <div class="stat"><div class="k">最小</div><div class="v" id="min">—</div></div>
+    <div class="stat"><div class="k">測った時間</div><div class="v" id="dur">—</div></div>
+  </div>
+  <canvas id="graph" height="160" style="margin-top:12px;background:var(--bg);border:1px solid var(--line)" aria-label="直近60秒の音の大きさ"></canvas>
+  <p class="note">直近60秒の変化です。赤い線は85dBです。</p>
+  <div class="btns">
+    <button id="start" type="button">測定スタート</button>
+    <button id="stop" class="sub" type="button" disabled>止める</button>
+    <button id="reset" class="sub" type="button">記録をリセット</button>
+  </div>
+  <div class="msg" id="msg"></div>
+</section>
+
+<section class="card">
+  <h2>補正</h2>
+  <p class="note">スマホによってマイクの感度が違うため、表示はあくまで目安です。騒音計があれば並べて測り、表示が同じになるよう補正値を合わせると精度が上がります。補正値はこの端末に保存されます。</p>
+  <div class="row">
+    <div><label for="off">補正値（dB）</label><input id="off" type="number" inputmode="decimal" step="0.5" value="100"></div>
+    <div style="display:flex;align-items:flex-end"><button id="offReset" class="sub" type="button" style="width:100%">初期値に戻す</button></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>音の大きさのめやす</h2>
+  <table>
+    <thead><tr><th class="num">dB</th><th>身近な例</th></tr></thead>
+    <tbody>
+      <tr><td class="num">40</td><td>図書館、静かな住宅地の昼</td></tr>
+      <tr><td class="num">50</td><td>静かな事務所、エアコンの室外機</td></tr>
+      <tr><td class="num">60</td><td>普通の会話、洗濯機</td></tr>
+      <tr><td class="num">70</td><td>掃除機、騒がしい街の中</td></tr>
+      <tr><td class="num">80</td><td>電車の車内、インパクトドライバーの近く</td></tr>
+      <tr><td class="num">85</td><td>騒音規制法の特定建設作業の規制基準（敷地の境界で）</td></tr>
+      <tr><td class="num">90〜100</td><td>丸ノコ・ディスクグラインダーの近く、電車のガード下</td></tr>
+    </tbody>
+  </table>
+  <p class="note">くい打ちやさく岩機など「特定建設作業」は、敷地の境界で85dBを超えないことが法律で決められています。作業時間や曜日の決まりは自治体によって違います。正式な測定には計量法に合った騒音計を使ってください。</p>
+</section>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+let ctx,an,stream,buf,timer=0,aw=null;
+let hist=[],maxV=-Infinity,minV=Infinity,sumP=0,cnt=0,t0=0;
+const offKey='kaikit_noise_off',DEF_OFF=100;
+try{const s=localStorage.getItem(offKey);if(s!=null)$('off').value=s}catch(e){}
+function off(){const v=parseFloat($('off').value);return Number.isFinite(v)?v:DEF_OFF}
+function msg(t){$('msg').textContent=t||''}
+function aWeight(f){const f2=f*f;const ra=(12194*12194*f2*f2)/((f2+20.6*20.6)*Math.sqrt((f2+107.7*107.7)*(f2+737.9*737.9))*(f2+12194*12194));return 20*Math.log10(ra)+2.0}
+function label(v){if(v<45)return'静か';if(v<60)return'普通';if(v<75)return'やや大きい';if(v<85)return'大きい';return'とても大きい（85dB超え）'}
+function fmtT(s){const m=Math.floor(s/60),r=Math.floor(s%60);return m?m+'分'+r+'秒':r+'秒'}
+function tick(){
+  an.getFloatFrequencyData(buf);
+  const hz=ctx.sampleRate/2/buf.length;let p=0;
+  for(let i=1;i<buf.length;i++){const f=i*hz;if(f<20)continue;p+=Math.pow(10,(buf[i]+aw[i])/10)}
+  const v=10*Math.log10(p+1e-20)+off();
+  const shown=Math.max(0,v);
+  $('now').textContent=shown.toFixed(1);
+  $('level').textContent=label(shown);
+  $('level').style.color=shown>=85?'var(--ng)':shown>=75?'var(--warn)':'var(--fg)';
+  maxV=Math.max(maxV,shown);minV=Math.min(minV,shown);sumP+=Math.pow(10,shown/10);cnt++;
+  $('max').textContent=maxV.toFixed(1);$('min').textContent=minV.toFixed(1);
+  $('leq').textContent=(10*Math.log10(sumP/cnt)).toFixed(1);
+  $('dur').textContent=fmtT((performance.now()-t0)/1000);
+  hist.push(shown);if(hist.length>600)hist.shift();
+  graph();
+}
+function graph(){
+  const styles=getComputedStyle(document.documentElement),theme=name=>styles.getPropertyValue('--'+name).trim();
+  const c=$('graph'),r=window.devicePixelRatio||1,Hc=+c.getAttribute('height');
+  if(c.width!==Math.round(c.clientWidth*r)){c.width=Math.round(c.clientWidth*r);c.height=Math.round(Hc*r);c.style.height=Hc+'px'}
+  const g=c.getContext('2d'),W=c.width,H=c.height,L=30*r,lo=20,hi=110;
+  g.fillStyle=theme('bg');g.fillRect(0,0,W,H);g.font=(11*r)+'px sans-serif';
+  for(let d=30;d<=110;d+=20){const y=H*(1-(d-lo)/(hi-lo));g.strokeStyle=theme('line');g.lineWidth=1;g.beginPath();g.moveTo(L,y);g.lineTo(W,y);g.stroke();g.fillStyle=theme('sub');g.fillText(d,2*r,y+4*r)}
+  const y85=H*(1-(85-lo)/(hi-lo));g.strokeStyle=theme('ng');g.setLineDash([4*r,4*r]);g.beginPath();g.moveTo(L,y85);g.lineTo(W,y85);g.stroke();g.setLineDash([]);
+  g.strokeStyle=theme('ink');g.lineWidth=2*r;g.beginPath();
+  hist.forEach((v,i)=>{const x=L+(W-L)*(i+600-hist.length)/600;const y=H*(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo));i?g.lineTo(x,y):g.moveTo(x,y)});
+  g.stroke();
+}
+async function start(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('このブラウザはマイクに対応していません。アドレスが https か確認してください。');return}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch(e){msg('マイクを使えませんでした。ブラウザの設定でマイクを許可してから、もう一度押してください。');return}
+  ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+  an=ctx.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0.6;
+  ctx.createMediaStreamSource(stream).connect(an);
+  buf=new Float32Array(an.frequencyBinCount);
+  const hz=ctx.sampleRate/2/buf.length;aw=new Float32Array(buf.length);for(let i=1;i<buf.length;i++)aw[i]=aWeight(i*hz);
+  if(!cnt)t0=performance.now();
+  timer=setInterval(tick,100);
+  msg('');$('start').disabled=true;$('stop').disabled=false;
+}
+function stop(){clearInterval(timer);timer=0;if(stream)stream.getTracks().forEach(t=>t.stop());if(ctx)ctx.close();ctx=null;$('start').disabled=false;$('stop').disabled=true}
+function reset(){hist=[];maxV=-Infinity;minV=Infinity;sumP=0;cnt=0;t0=performance.now();['max','min','leq','dur'].forEach(i=>$(i).textContent='—');graph()}
+$('start').onclick=start;$('stop').onclick=stop;$('reset').onclick=reset;
+$('off').addEventListener('input',()=>{try{localStorage.setItem(offKey,$('off').value)}catch(e){}});
+$('offReset').onclick=()=>{$('off').value=DEF_OFF;try{localStorage.removeItem(offKey)}catch(e){}};
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',graph);
+graph();
+})();
+</script>
+</main>
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+</body>
+</html>
