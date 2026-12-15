@@ -88,9 +88,32 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <body>
 <header class="top"><h1>内装材料の拾い出し</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
 <main>
-<p class="lead">部屋の寸法を入れると、クロス・石膏ボード・フローリング・巾木の必要量をロス込みでまとめて出します。</p>
+<p class="lead">部屋の寸法を入れると、クロス・石膏ボード・フローリング・巾木の必要量をロス込みでまとめて出します。家全体なら、床面積と部屋の数からざっくり出せます。</p>
 
-<section class="card">
+<div class="tabs">
+  <button id="tabRoom" class="on" type="button">1部屋ずつ</button>
+  <button id="tabHouse" type="button">家全体をざっくり</button>
+</div>
+
+<section class="card" id="houseCard" hidden>
+  <h2>家全体</h2>
+  <div class="row">
+    <div><label for="area">床面積の合計</label><input id="area" type="number" inputmode="decimal" step="any" value="30"></div>
+    <div><label for="unit">単位</label>
+      <select id="unit">
+        <option value="3.3058">坪</option>
+        <option value="1">㎡</option>
+        <option value="1.62">畳</option>
+      </select></div>
+    <div><label for="rooms">部屋の数</label><input id="rooms" type="number" inputmode="numeric" min="1" step="1" value="8"></div>
+    <div><label for="hh">天井高（m）</label><input id="hh" type="number" inputmode="decimal" step="any" value="2.4"></div>
+    <div><label for="hDoors">ドアの数（空欄なら部屋の数）</label><input id="hDoors" type="number" inputmode="numeric" min="0" step="1" placeholder="自動"></div>
+    <div><label for="hWin">窓の面積の合計（㎡・空欄なら床面積の1/7）</label><input id="hWin" type="number" inputmode="decimal" step="any" placeholder="自動"></div>
+  </div>
+  <p class="note">廊下・トイレ・洗面所なども1部屋として数えてください。部屋はすべて同じ広さの正方形として計算します。ドアは1枚78×200cmとしています。</p>
+</section>
+
+<section class="card" id="roomCard">
   <h2>部屋の寸法</h2>
   <div class="row">
     <div><label for="w">幅（m）</label><input id="w" type="number" inputmode="decimal" step="any" value="3.64"></div>
@@ -144,16 +167,27 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const ids=['w','d','h','doors','doorW','doorH','win','clothW','clothLoss','board','boardLoss','caseA','floorLoss'];
+const ids=['w','d','h','doors','doorW','doorH','win','clothW','clothLoss','board','boardLoss','caseA','floorLoss','area','unit','rooms','hh','hDoors','hWin'];
+let mode='room';
 const n=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:0};
 function load(){try{const s=JSON.parse(localStorage.getItem('kaikit_material')||'{}');ids.forEach(id=>{if(s[id]!=null)$(id).value=s[id]})}catch(e){}}
 function save(){const s={};ids.forEach(id=>s[id]=$(id).value);try{localStorage.setItem('kaikit_material',JSON.stringify(s))}catch(e){}}
 function calc(){
-  const w=n('w'),d=n('d'),h=n('h');
-  if(w<=0||d<=0||h<=0){$('msg').textContent='幅・奥行き・天井高を入れてください。';$('res').innerHTML='';return}
-  const floor=w*d,peri=2*(w+d);
-  const doors=Math.max(0,Math.round(n('doors')));
-  const open=doors*n('doorW')*n('doorH')+n('win');
+  let floor,peri,h,doors,doorW,open,rooms=1;
+  if(mode==='house'){
+    floor=n('area')*parseFloat($('unit').value);rooms=Math.max(1,Math.round(n('rooms')));h=n('hh');
+    if(floor<=0||h<=0){$('msg').textContent='床面積と天井高を入れてください。';$('res').innerHTML='';return}
+    // 同じ広さの正方形の部屋がrooms個あるとして、壁の長さの合計を出す
+    peri=4*Math.sqrt(floor*rooms);
+    doors=$('hDoors').value===''?rooms:Math.max(0,Math.round(n('hDoors')));doorW=0.78;
+    open=doors*doorW*2.0+($('hWin').value===''?floor/7:n('hWin'));
+  }else{
+    const w=n('w'),d=n('d');h=n('h');
+    if(w<=0||d<=0||h<=0){$('msg').textContent='幅・奥行き・天井高を入れてください。';$('res').innerHTML='';return}
+    floor=w*d;peri=2*(w+d);
+    doors=Math.max(0,Math.round(n('doors')));doorW=n('doorW');
+    open=doors*doorW*n('doorH')+n('win');
+  }
   const wall=Math.max(0,peri*h-open);
   const cw=n('clothW')||0.92,cl=1+n('clothLoss')/100;
   const [bw,bh]=$('board').value.split('x').map(Number);const ba=bw*bh,bl=1+n('boardLoss')/100;
@@ -165,18 +199,27 @@ function calc(){
     ['壁の石膏ボード',wall.toFixed(2)+'㎡',Math.ceil(wall/ba*bl)+' 枚'],
     ['天井の石膏ボード',floor.toFixed(2)+'㎡',Math.ceil(floor/ba*bl)+' 枚'],
     ['フローリング',floor.toFixed(2)+'㎡',ca>0?Math.ceil(floor*fl/ca)+' ケース':'—'],
-    ['巾木',Math.max(0,peri-doors*n('doorW')).toFixed(2)+' m',(Math.max(0,peri-doors*n('doorW'))*1.05).toFixed(1)+' m'],
+    ['巾木',Math.max(0,peri-doors*doorW).toFixed(2)+' m',(Math.max(0,peri-doors*doorW)*1.05).toFixed(1)+' m'],
     ['廻り縁',peri.toFixed(2)+' m',(peri*1.05).toFixed(1)+' m'],
   ];
   $('res').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td><td class="num"><b>'+r[2]+'</b></td></tr>').join('');
   $('rFloor').textContent=floor.toFixed(2)+'㎡';
   $('rJo').textContent=(floor/1.62).toFixed(1)+'畳';
   $('rTsubo').textContent=(floor/3.3058).toFixed(2)+'坪';
-  $('msg').textContent=open>peri*h?'開口部の面積が壁の面積より大きくなっています。数字を確認してください。':'壁クロスを1枚ずつ縦に貼ると '+strips+' 枚（1枚あたり約'+(h+0.1).toFixed(2)+'m）。柄物はこちらで考えると安心です。';
+  $('msg').textContent=open>peri*h?'開口部の面積が壁の面積より大きくなっています。数字を確認してください。':mode==='house'?'1部屋あたり約'+(floor/rooms).toFixed(1)+'㎡（'+(floor/rooms/1.62).toFixed(1)+'畳）、壁の長さの合計 約'+peri.toFixed(1)+'mで計算しました。浴室など床材を貼らない所があれば、その分は多めに出ています。':'壁クロスを1枚ずつ縦に貼ると '+strips+' 枚（1枚あたり約'+(h+0.1).toFixed(2)+'m）。柄物はこちらで考えると安心です。';
   save();
 }
+function setMode(m){
+  mode=m;$('tabRoom').classList.toggle('on',m==='room');$('tabHouse').classList.toggle('on',m==='house');
+  $('roomCard').hidden=m!=='room';$('houseCard').hidden=m!=='house';
+  try{localStorage.setItem('kaikit_material_mode',m)}catch(e){}
+  calc();
+}
+$('tabRoom').onclick=()=>setMode('room');
+$('tabHouse').onclick=()=>setMode('house');
 load();
 ids.forEach(id=>$(id).addEventListener('input',calc));
+try{if(localStorage.getItem('kaikit_material_mode')==='house'){setMode('house')}}catch(e){}
 calc();
 })();
 </script>
