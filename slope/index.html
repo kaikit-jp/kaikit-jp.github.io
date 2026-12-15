@@ -207,16 +207,22 @@ function onMotion(e){
 }
 async function start(){
   if(running)return;
+  let denied=false;
   try{
     if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
       const r=await DeviceMotionEvent.requestPermission();
-      if(r!=='granted'){msg('センサーの使用が許可されませんでした。ページを開き直して「許可」を選んでください。');return}
+      if(r!=='granted')denied=true;
     }
-  }catch(err){msg('センサーの許可を取れませんでした。ページを開き直してもう一度お試しください。');return}
+  }catch(err){denied=true}
+  // iPhoneは一度断ると、Safariを閉じるまで聞き直さない
+  if(denied&&isIOS){msg('センサーの使用が許可されていません。Safariを完全に閉じて（アプリ切り替え画面で上にスワイプ）、開き直してから「許可」を選んでください。');return}
   if(typeof DeviceMotionEvent==='undefined'){msg('このブラウザは傾きセンサーに対応していません。スマホのブラウザで開いてください。');return}
+  // Androidは断られても実際は値が来ることがあるので、まず聞いてみる
   window.addEventListener('devicemotion',onMotion);
   running=true;$('start').textContent='測定中';$('start').disabled=true;
-  setTimeout(()=>{if(!got)msg('センサーの値が届いていません。スマホで開いているか、アドレスが https になっているか確認してください。パソコンでは測れません。')},1500);
+  setTimeout(()=>{if(!got)msg(denied
+    ?'ブラウザがセンサーを止めています。アドレスバー左のアイコン（またはブラウザの設定 →「サイトの設定」）で「モーションセンサー」を許可して、ページを開き直してください。'
+    :'センサーの値が届いていません。スマホで開いているか、アドレスが https になっているか確認してください。パソコンでは測れません。')},1500);
 }
 function setMode(m){
   mode=m;$('tabEdge').classList.toggle('on',m==='edge');$('tabFlat').classList.toggle('on',m==='flat');
