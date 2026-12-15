@@ -47,7 +47,7 @@ button.sub{background:transparent;color:var(--fg);border-color:var(--line)}
 button:disabled{opacity:.5;cursor:default}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:1;min-width:0;padding:10px;background:transparent;color:var(--fg);border-color:var(--line)}
+.tabs button{flex:1;min-width:0;padding:10px 4px;font-size:.88rem;background:transparent;color:var(--fg);border-color:var(--line)}
 .tabs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--ring)}
 .big{font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
 .big small{font-size:1rem;font-weight:600;color:var(--sub);margin-left:4px}
@@ -91,6 +91,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .status{text-align:center;margin-top:8px;font-weight:700}
 .status.lv{color:var(--ink)}
 .readout{text-align:center;margin-top:10px}
+.cam{position:relative;width:100%;aspect-ratio:3/4;max-height:65vh;margin:4px auto 0;border-radius:12px;overflow:hidden;background:#000}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .line{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--accent);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.cam .vline{position:absolute;top:calc(50% - 24px);height:48px;left:50%;width:2px;margin-left:-1px;background:var(--accent);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.cam .ov{position:absolute;left:8px;top:8px;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
 
 </style>
 </head>
@@ -103,9 +108,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="tabs">
     <button id="tabEdge" class="on" type="button">側面を当てる</button>
     <button id="tabFlat" type="button">背面を置く</button>
+    <button id="tabCam" type="button">カメラで測る</button>
   </div>
   <p class="note" id="modeNote">スマホを立てて、長い辺か短い辺を測りたい面に当ててください。</p>
   <div id="level" class="level edge"><span class="mark l"></span><span class="mark"></span><span class="mark r"></span><span id="bubble" class="bubble"></span></div>
+  <div id="cam" class="cam" hidden><video id="video" playsinline muted></video><span class="line"></span><span class="vline"></span><span id="camOv" class="ov">—</span></div>
   <div id="status" class="status">「測定スタート」を押してください</div>
   <div class="readout"><span class="big" id="sun">—</span><small>寸勾配</small></div>
   <div class="stats">
@@ -152,6 +159,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h2>使い方のコツ</h2>
   <ul class="howto">
     <li>垂木や野地板など、まっすぐな面に当てて測ると安定します。</li>
+    <li>10寸を超える急な面は、ゆるい角度から少しずつ傾けていくと、そのまま続けて測れます。</li>
+    <li>カメラで合わせるときは、屋根を真横（妻側）から見ると正しい角度になります。斜めから見ると、実際と違う角度に写ります。</li>
     <li>値がふらつくときは数秒止めてから「ホールド」で数値を固定できます。</li>
     <li>スマホのセンサー精度はおおむね0.1〜0.5°程度です。仕上がりの検査は専用の測定器で行ってください。</li>
     <li>iPhoneは最初にセンサーの使用許可を求められます。「許可」を押してください。</li>
@@ -163,7 +172,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 const $=id=>document.getElementById(id);
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const R=180/Math.PI;
-let mode='edge',running=false,hold=false,got=false;
+let mode='edge',running=false,hold=false,got=false,base=null,stream=null;
 let g={x:0,y:0,z:0};
 let off=loadOff();
 function loadOff(){try{return Object.assign({edge:0,fx:0,fy:0},JSON.parse(localStorage.getItem('kaikit_slope_off')||'{}'))}catch(e){return{edge:0,fx:0,fy:0}}}
@@ -172,11 +181,17 @@ function conv(deg){const a=Math.abs(deg);const t=Math.tan(a/R);return{deg:a,sun:
 function f(n,d){return Number.isFinite(n)?n.toFixed(d):'—'}
 function msg(t){$('msg').textContent=t||''}
 
+const wrap=d=>((d%360)+540)%360-180;
+// 当てている辺を覚えておき、85°を超えるまで切り替えない（10寸を超えても角度が増え続けるように）
+function edgeRaw(){
+  const th=Math.atan2(g.x,g.y)*R;
+  if(mode==='cam')base=0;
+  else if(base===null||Math.hypot(g.x,g.y)<0.5*Math.hypot(g.x,g.y,g.z)||Math.abs(wrap(th-base*90))>85)base=Math.round(th/90);
+  return wrap(th-base*90);
+}
 function measure(){
-  if(mode==='edge'){
-    const th=Math.atan2(g.x,g.y)*R;
-    let tilt=th-Math.round(th/90)*90;
-    tilt-=off.edge;
+  if(mode!=='flat'){
+    const tilt=edgeRaw()-off.edge;
     return{deg:tilt,bx:Math.max(-1,Math.min(1,tilt/10)),by:0};
   }
   let ax=Math.atan2(g.x,g.z)*R-off.fx, ay=Math.atan2(g.y,g.z)*R-off.fy;
@@ -190,8 +205,9 @@ function render(){
   $('pct').textContent=f(c.pct,1)+'%';
   $('inv').textContent=Number.isFinite(c.inv)?(c.inv>=1000?'水平':'1/'+f(c.inv,1)):'水平';
   const lvl=$('level');
-  if(mode==='edge'){$('bubble').style.transform='translateX('+(-m.bx*(lvl.clientWidth/2-28))+'px)'}
+  if(mode!=='flat'){$('bubble').style.transform='translateX('+(-m.bx*(lvl.clientWidth/2-28))+'px)'}
   else{const r=lvl.clientWidth/2-26;$('bubble').style.transform='translate('+(m.bx*r)+'px,'+(m.by*r)+'px)'}
+  if(mode==='cam')$('camOv').textContent=f(c.sun,2)+'寸 ／ '+f(c.deg,1)+'°';
   const st=$('status');
   if(hold){st.textContent='ホールド中';st.className='status'}
   else if(c.deg<0.1){st.textContent='水平（0.1°以内）';st.className='status lv'}
@@ -224,18 +240,33 @@ async function start(){
     ?'ブラウザがセンサーを止めています。アドレスバー左のアイコン（またはブラウザの設定 →「サイトの設定」）で「モーションセンサー」を許可して、ページを開き直してください。'
     :'センサーの値が届いていません。スマホで開いているか、アドレスが https になっているか確認してください。パソコンでは測れません。')},1500);
 }
+const notes={edge:'スマホを立てて、長い辺か短い辺を測りたい面に当ててください。',flat:'スマホの背面を測りたい面に置いてください。どの向きに傾いていても、一番きつい傾きを表示します。',cam:'スマホを縦に持って、屋根を真横から映します。画面の線が屋根の線と重なるようにスマホを傾けて、「ホールド」を押してください。'};
+async function camOn(){
+  if(stream)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('このブラウザではカメラを使えません。');return}
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+    if(mode!=='cam'){s.getTracks().forEach(t=>t.stop());return}
+    stream=s;$('video').srcObject=s;$('video').play().catch(()=>{});
+  }catch(e){msg('カメラを使えませんでした。アドレスバー左のアイコン（またはブラウザの設定）で、カメラを許可してください。')}
+}
+function camOff(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('video').srcObject=null}
 function setMode(m){
-  mode=m;$('tabEdge').classList.toggle('on',m==='edge');$('tabFlat').classList.toggle('on',m==='flat');
-  $('level').className='level '+m;
-  $('modeNote').textContent=m==='edge'?'スマホを立てて、長い辺か短い辺を測りたい面に当ててください。':'スマホの背面を測りたい面に置いてください。どの向きに傾いていても、一番きつい傾きを表示します。';
+  mode=m;base=null;
+  ['Edge','Flat','Cam'].forEach(k=>$('tab'+k).classList.toggle('on',m===k.toLowerCase()));
+  $('level').className='level '+(m==='flat'?'flat':'edge');
+  $('level').hidden=m==='cam';$('cam').hidden=m!=='cam';
+  $('modeNote').textContent=notes[m];
+  if(m==='cam'){camOn();start()}else camOff();
   if(got)render();
 }
 $('tabEdge').onclick=()=>setMode('edge');
 $('tabFlat').onclick=()=>setMode('flat');
+$('tabCam').onclick=()=>setMode('cam');
 $('start').onclick=start;
 $('hold').onclick=()=>{hold=!hold;$('hold').textContent=hold?'ホールド解除':'ホールド';render()};
 $('zero').onclick=()=>{
-  if(mode==='edge'){const th=Math.atan2(g.x,g.y)*R;off.edge=th-Math.round(th/90)*90}
+  if(mode!=='flat')off.edge=edgeRaw();
   else{off.fx=Math.atan2(g.x,g.z)*R;off.fy=Math.atan2(g.y,g.z)*R}
   saveOff();render();msg('ゼロ合わせしました。今の面を水平として表示します。');
 };
