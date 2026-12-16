@@ -99,9 +99,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
     <div class="stats"><div class="stat"><div class="k">次の法要（当日を含む）</div><div class="v" id="next-name">—</div></div><div class="stat"><div class="k">その日まで</div><div class="v" id="next-days">—</div></div></div>
     <p class="note" id="today-note"></p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="法要の日付一覧（横にスクロールできます）">
-      <table id="results"><thead><tr><th scope="col">法要名</th><th scope="col">日付（西暦・和暦・曜日）</th><th scope="col">あと何日・済み</th></tr></thead><tbody id="result-body"></tbody></table>
+      <table id="results"><thead><tr><th scope="col">法要名</th><th scope="col">日付（西暦・和暦・曜日）</th><th scope="col">今日から</th></tr></thead><tbody id="result-body"></tbody></table>
     </div>
-    <p class="note">「済み」は暦の上で日付が過ぎたという意味です。法要を行ったかどうかは記録していません。表が見切れるときは横にスクロールできます。</p>
+    
   </div>
   <noscript><p class="msg">自動計算にはJavaScriptを有効にしてください。下の早見表はそのまま確認できます。</p></noscript>
 </section>
@@ -191,7 +191,7 @@ function calculate(){
   if(death>today){$('message').textContent='亡くなった日は、今日以前の日付を入れてください。';return;}
   const rows=schedule(death,$('count').value==='previous');
   const next=rows.find(row=>row.date>=today);
-  $('next-name').textContent=next?next.name:'表の法要はすべて済み';
+  $('next-name').textContent=next?next.name:'表の法要の日付はすべて過ぎています';
   $('next-days').textContent=next?(next.date.getTime()===today.getTime()?'今日':'あと'+Math.round((next.date-today)/DAY).toLocaleString('ja-JP')+'日'):'—';
   $('today-note').textContent='今日：'+western(today)+'。当日の法要も「次」に含めます。';
   rows.forEach(row=>{
@@ -200,7 +200,7 @@ function calculate(){
     const japanese=era(row.date);
     if(japanese){const small=document.createElement('span');small.className='era';small.textContent=japanese+(row.date.getUTCMonth()+1)+'月'+row.date.getUTCDate()+'日';date.append(small);}
     const days=Math.round((row.date-today)/DAY);
-    status.textContent=days<0?'済み':days===0?'今日':'あと'+days.toLocaleString('ja-JP')+'日';
+    status.textContent=days<0?(-days).toLocaleString('ja-JP')+'日前':days===0?'今日':'あと'+days.toLocaleString('ja-JP')+'日';
     if(row===next){tr.className='next';const badge=document.createElement('span');badge.className='next-label';badge.textContent='次の法要';name.append(badge);}
     tr.append(name,date,status);$('result-body').append(tr);
   });
