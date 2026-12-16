@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>履歴書の学歴 年号 自動計算｜入学・卒業の年を和暦・西暦で一覧 | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="生年月日と最終学歴から、小学校から大学院までの入学・卒業年を西暦・和暦で一覧にします。4月1日生まれなどの早生まれに対応し、浪人・留年の年数も反映。今の年齢や生まれ年別の早見表を確認でき、結果は学校名を「○○」にしたテキストでコピーできます。">
+<link rel="canonical" href="https://kaikit.net/school-years/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="履歴書の学歴 年号 自動計算｜入学・卒業の年を和暦・西暦で一覧 | KAIKIT">
+<meta property="og:description" content="生年月日と最終学歴から、小学校から大学院までの入学・卒業年を西暦・和暦で一覧にします。4月1日生まれなどの早生まれに対応し、浪人・留年の年数も反映。今の年齢や生まれ年別の早見表を確認でき、結果は学校名を「○○」にしたテキストでコピーできます。">
+<meta property="og:url" content="https://kaikit.net/school-years/">
+<meta property="og:site_name" content="KAIKIT">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<meta property="og:image" content="https://kaikit.net/img/school-years.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#181817; --fg:#fbf9f5; --sub:#a3a39e; --line:#2f2f2c; --fill:#222220; --accent:#aaf80e; --ink:#aaf80e; --on-accent:#161615; --ring:transparent; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{border-top:4px solid var(--accent)}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:15px;margin:0;font-weight:700}
+.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em}
+.top a img{display:block;width:24px;height:24px}
+body>.top{max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px));gap:12px}
+.top h1{min-width:0}
+.top .home{flex-shrink:0}
+main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+.lead{color:var(--sub);margin:0 0 1em}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+.card h2{font-size:1.1rem;margin:0 0 .6em}
+label{display:block;font-size:.85rem;color:var(--sub);margin:.4em 0 .2em}
+input,select{width:100%;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg);font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+button{font-size:1rem;padding:12px 16px;border-radius:10px;border:1px solid var(--ring);background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:inherit;touch-action:manipulation}
+button.sub{background:transparent;color:var(--fg);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;min-width:0;padding:10px;background:transparent;color:var(--fg);border-color:var(--line)}
+.tabs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--ring)}
+.big{font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.big small{font-size:1rem;font-weight:600;color:var(--sub);margin-left:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--fill);border-radius:12px;padding:10px 12px}
+.stat .k{font-size:.8rem;color:var(--sub)}
+.stat .v{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+th{font-size:.82rem;color:var(--sub);font-weight:600}
+td.num,th.num{text-align:right}
+.note{font-size:.85rem;color:var(--sub)}
+.msg{padding:10px 12px;border-radius:10px;background:var(--fill);color:var(--ink);border:1px solid var(--line);font-size:.9rem;margin-top:12px}
+.msg:empty{display:none}
+canvas{width:100%;max-width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+ul.howto{padding-left:1.2em;margin:.3em 0}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+.row>*,.stats>*{min-width:0}
+input,select{min-width:0;max-width:100%}
+.stat .v{overflow-wrap:anywhere}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (min-width:900px){
+  body>.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .top h1{font-size:20px}
+  .foot{max-width:720px}
+}
+.readout{text-align:center}
+
+.table-scroll{max-width:100%;overflow-x:auto}
+.quick-table{min-width:1120px}
+.quick-table th,.quick-table td{white-space:nowrap}
+.quick-table th:first-child{min-width:280px}
+.history{min-width:0;table-layout:fixed}
+.history th:first-child{width:34%}
+.history th:nth-child(2){width:14%}
+.history td{overflow-wrap:anywhere}
+.copy-text{display:block;width:100%;min-height:210px;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg);font:inherit}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-bottom:0}
+a{color:var(--ink)}
+section p:last-child{margin-bottom:0}
+@media(max-width:400px){.history th,.history td{padding:8px 3px;font-size:.85rem}.history th:first-child{width:35%}}
+
+</style>
+</head>
+<body>
+<header class="top"><h1>履歴書の学歴 年号計算</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<main>
+<section class="card" aria-labelledby="input-heading">
+  <h2 id="input-heading">生年月日と学歴を入力</h2>
+  <div class="row">
+    <div><label for="birth">生年月日</label><input id="birth" type="date" required></div>
+    <div><label for="education">最終学歴</label><select id="education">
+      <option value="junior">中学</option><option value="high">高校</option>
+      <option value="two">短大・専門2年</option><option value="three">専門3年</option>
+      <option value="four" selected>大学4年</option><option value="six">大学6年（医・歯・薬など）</option>
+      <option value="master">大学院修士</option><option value="doctor">大学院博士</option>
+    </select></div>
+  </div>
+  <div class="row">
+    <div><label for="ronin">浪人の年数</label><input id="ronin" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+    <div><label for="repeat">留年の年数</label><input id="repeat" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+    <div><label for="notation">表記</label><select id="notation"><option value="western">西暦</option><option value="japanese">和暦</option></select></div>
+  </div>
+  <p class="note">浪人は高校卒業後の進学に、留年は最終の学校の卒業・修了に反映します。最終学歴が中学・高校の場合、浪人の年数は使いません。</p>
+  <div class="msg" id="message" role="status"></div>
+</section>
+<section class="card" aria-labelledby="result-heading">
+  <h2 id="result-heading">入学・卒業年の一覧</h2>
+  <p id="age" class="note">生年月日を入力すると、今の年齢と学歴を表示します。</p>
+  <table class="history">
+    <thead><tr><th scope="col">年</th><th scope="col">月</th><th scope="col">学歴</th></tr></thead>
+    <tbody id="history"></tbody>
+  </table>
+  <div class="btns"><button type="button" id="copy" disabled>コピー</button></div>
+  <label for="copy-text" id="copy-label" hidden>下の全文を選択しています。端末のコピー操作でコピーしてください。</label>
+  <textarea id="copy-text" class="copy-text" readonly hidden spellcheck="false"></textarea>
+  <div class="msg" id="copy-message" role="status"></div>
+  <noscript><p class="note">計算とコピーにはJavaScriptを有効にしてください。下の早見表はそのまま確認できます。</p></noscript>
+</section>
+<section class="card">
+  <h2>使い方</h2>
+  <ul class="howto">
+    <li>生年月日を入力します。</li>
+    <li>最終学歴と、浪人・留年の年数を選びます。</li>
+    <li>西暦か和暦を選び、入学・卒業年を確認します。</li>
+    <li>「コピー」で一覧を写し、「○○」を実際の学校の正式名称に直します。</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>結果の見方・注意</h2>
+  <p>4月2日から翌年4月1日までに生まれた人を同じ学年として計算します。1月1日〜4月1日生まれは生まれ年に6を足した年、4月2日〜12月31日生まれは7を足した年の4月が、小学校入学の目安です。</p>
+  <p>小学校6年、中学校3年、高校3年を目安に、入学を4月、卒業を3月として計算します。大学院は大学4年・修士2年・博士3年として、直前の課程を卒業・修了する年の4月に進学します。大学院の終わりは「修了」と表示します。</p>
+  <p>浪人は高校卒業後の最初の進学を遅らせます。留年は最終の学校にまとめて加えます。高校での留年後に大学へ進学した場合や、休学・編入・秋入学などは、実際の在籍期間に合わせて直してください。学校や課程によって年数・入学時期が違うことがあります。</p>
+  <p>和暦は各年月の1日時点で判定します。2019年3月・4月は平成31年、2020年3月は令和2年、1989年3月・4月は平成元年です。昭和より前の年月は西暦で表示します。将来の年月は現在の元号が続く前提の目安です。</p>
+  <p>今の年齢は端末の日付と誕生日で計算します。未来の卒業・修了年も通常の一覧として出るため、在学中なら「卒業見込み」「修了見込み」など、状況に合わせて直してください。入力内容はこのブラウザに保存します。</p>
+</section>
+<section class="card">
+  <h2>生まれ年別 入学・卒業年 早見表</h2>
+  <p class="note" id="quick-note">1965年度生まれ〜2012年度生まれの目安です。浪人・留年なし、大学は4年制で計算しています。入学は4月、卒業は3月です。横にスクロールして確認できます。</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="生まれ年別の早見表" aria-describedby="quick-note">
+    <table class="quick-table">
+      <thead><tr><th scope="col">学年（生年月日の範囲）</th><th scope="col">小学校入学</th><th scope="col">中学校入学</th><th scope="col">高校入学</th><th scope="col">高校卒業</th><th scope="col">大学入学（現役）</th><th scope="col">大学卒業（現役）</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1965年4月2日〜1966年4月1日生まれ</th><td>1972年（昭和47年）</td><td>1978年（昭和53年）</td><td>1981年（昭和56年）</td><td>1984年（昭和59年）</td><td>1984年（昭和59年）</td><td>1988年（昭和63年）</td></tr>
+        <tr><th scope="row">1966年4月2日〜1967年4月1日生まれ</th><td>1973年（昭和48年）</td><td>1979年（昭和54年）</td><td>1982年（昭和57年）</td><td>1985年（昭和60年）</td><td>1985年（昭和60年）</td><td>1989年（平成元年）</td></tr>
+        <tr><th scope="row">1967年4月2日〜1968年4月1日生まれ</th><td>1974年（昭和49年）</td><td>1980年（昭和55年）</td><td>1983年（昭和58年）</td><td>1986年（昭和61年）</td><td>1986年（昭和61年）</td><td>1990年（平成2年）</td></tr>
+        <tr><th scope="row">1968年4月2日〜1969年4月1日生まれ</th><td>1975年（昭和50年）</td><td>1981年（昭和56年）</td><td>1984年（昭和59年）</td><td>1987年（昭和62年）</td><td>1987年（昭和62年）</td><td>1991年（平成3年）</td></tr>
+        <tr><th scope="row">1969年4月2日〜1970年4月1日生まれ</th><td>1976年（昭和51年）</td><td>1982年（昭和57年）</td><td>1985年（昭和60年）</td><td>1988年（昭和63年）</td><td>1988年（昭和63年）</td><td>1992年（平成4年）</td></tr>
+        <tr><th scope="row">1970年4月2日〜1971年4月1日生まれ</th><td>1977年（昭和52年）</td><td>1983年（昭和58年）</td><td>1986年（昭和61年）</td><td>1989年（平成元年）</td><td>1989年（平成元年）</td><td>1993年（平成5年）</td></tr>
+        <tr><th scope="row">1971年4月2日〜1972年4月1日生まれ</th><td>1978年（昭和53年）</td><td>1984年（昭和59年）</td><td>1987年（昭和62年）</td><td>1990年（平成2年）</td><td>1990年（平成2年）</td><td>1994年（平成6年）</td></tr>
+        <tr><th scope="row">1972年4月2日〜1973年4月1日生まれ</th><td>1979年（昭和54年）</td><td>1985年（昭和60年）</td><td>1988年（昭和63年）</td><td>1991年（平成3年）</td><td>1991年（平成3年）</td><td>1995年（平成7年）</td></tr>
+        <tr><th scope="row">1973年4月2日〜1974年4月1日生まれ</th><td>1980年（昭和55年）</td><td>1986年（昭和61年）</td><td>1989年（平成元年）</td><td>1992年（平成4年）</td><td>1992年（平成4年）</td><td>1996年（平成8年）</td></tr>
+        <tr><th scope="row">1974年4月2日〜1975年4月1日生まれ</th><td>1981年（昭和56年）</td><td>1987年（昭和62年）</td><td>1990年（平成2年）</td><td>1993年（平成5年）</td><td>1993年（平成5年）</td><td>1997年（平成9年）</td></tr>
+        <tr><th scope="row">1975年4月2日〜1976年4月1日生まれ</th><td>1982年（昭和57年）</td><td>1988年（昭和63年）</td><td>1991年（平成3年）</td><td>1994年（平成6年）</td><td>1994年（平成6年）</td><td>1998年（平成10年）</td></tr>
+        <tr><th scope="row">1976年4月2日〜1977年4月1日生まれ</th><td>1983年（昭和58年）</td><td>1989年（平成元年）</td><td>1992年（平成4年）</td><td>1995年（平成7年）</td><td>1995年（平成7年）</td><td>1999年（平成11年）</td></tr>
+        <tr><th scope="row">1977年4月2日〜1978年4月1日生まれ</th><td>1984年（昭和59年）</td><td>1990年（平成2年）</td><td>1993年（平成5年）</td><td>1996年（平成8年）</td><td>1996年（平成8年）</td><td>2000年（平成12年）</td></tr>
+        <tr><th scope="row">1978年4月2日〜1979年4月1日生まれ</th><td>1985年（昭和60年）</td><td>1991年（平成3年）</td><td>1994年（平成6年）</td><td>1997年（平成9年）</td><td>1997年（平成9年）</td><td>2001年（平成13年）</td></tr>
+        <tr><th scope="row">1979年4月2日〜1980年4月1日生まれ</th><td>1986年（昭和61年）</td><td>1992年（平成4年）</td><td>1995年（平成7年）</td><td>1998年（平成10年）</td><td>1998年（平成10年）</td><td>2002年（平成14年）</td></tr>
+        <tr><th scope="row">1980年4月2日〜1981年4月1日生まれ</th><td>1987年（昭和62年）</td><td>1993年（平成5年）</td><td>1996年（平成8年）</td><td>1999年（平成11年）</td><td>1999年（平成11年）</td><td>2003年（平成15年）</td></tr>
+        <tr><th scope="row">1981年4月2日〜1982年4月1日生まれ</th><td>1988年（昭和63年）</td><td>1994年（平成6年）</td><td>1997年（平成9年）</td><td>2000年（平成12年）</td><td>2000年（平成12年）</td><td>2004年（平成16年）</td></tr>
+        <tr><th scope="row">1982年4月2日〜1983年4月1日生まれ</th><td>1989年（平成元年）</td><td>1995年（平成7年）</td><td>1998年（平成10年）</td><td>2001年（平成13年）</td><td>2001年（平成13年）</td><td>2005年（平成17年）</td></tr>
+        <tr><th scope="row">1983年4月2日〜1984年4月1日生まれ</th><td>1990年（平成2年）</td><td>1996年（平成8年）</td><td>1999年（平成11年）</td><td>2002年（平成14年）</td><td>2002年（平成14年）</td><td>2006年（平成18年）</td></tr>
+        <tr><th scope="row">1984年4月2日〜1985年4月1日生まれ</th><td>1991年（平成3年）</td><td>1997年（平成9年）</td><td>2000年（平成12年）</td><td>2003年（平成15年）</td><td>2003年（平成15年）</td><td>2007年（平成19年）</td></tr>
+        <tr><th scope="row">1985年4月2日〜1986年4月1日生まれ</th><td>1992年（平成4年）</td><td>1998年（平成10年）</td><td>2001年（平成13年）</td><td>2004年（平成16年）</td><td>2004年（平成16年）</td><td>2008年（平成20年）</td></tr>
+        <tr><th scope="row">1986年4月2日〜1987年4月1日生まれ</th><td>1993年（平成5年）</td><td>1999年（平成11年）</td><td>2002年（平成14年）</td><td>2005年（平成17年）</td><td>2005年（平成17年）</td><td>2009年（平成21年）</td></tr>
+        <tr><th scope="row">1987年4月2日〜1988年4月1日生まれ</th><td>1994年（平成6年）</td><td>2000年（平成12年）</td><td>2003年（平成15年）</td><td>2006年（平成18年）</td><td>2006年（平成18年）</td><td>2010年（平成22年）</td></tr>
+        <tr><th scope="row">1988年4月2日〜1989年4月1日生まれ</th><td>1995年（平成7年）</td><td>2001年（平成13年）</td><td>2004年（平成16年）</td><td>2007年（平成19年）</td><td>2007年（平成19年）</td><td>2011年（平成23年）</td></tr>
+        <tr><th scope="row">1989年4月2日〜1990年4月1日生まれ</th><td>1996年（平成8年）</td><td>2002年（平成14年）</td><td>2005年（平成17年）</td><td>2008年（平成20年）</td><td>2008年（平成20年）</td><td>2012年（平成24年）</td></tr>
+        <tr><th scope="row">1990年4月2日〜1991年4月1日生まれ</th><td>1997年（平成9年）</td><td>2003年（平成15年）</td><td>2006年（平成18年）</td><td>2009年（平成21年）</td><td>2009年（平成21年）</td><td>2013年（平成25年）</td></tr>
+        <tr><th scope="row">1991年4月2日〜1992年4月1日生まれ</th><td>1998年（平成10年）</td><td>2004年（平成16年）</td><td>2007年（平成19年）</td><td>2010年（平成22年）</td><td>2010年（平成22年）</td><td>2014年（平成26年）</td></tr>
+        <tr><th scope="row">1992年4月2日〜1993年4月1日生まれ</th><td>1999年（平成11年）</td><td>2005年（平成17年）</td><td>2008年（平成20年）</td><td>2011年（平成23年）</td><td>2011年（平成23年）</td><td>2015年（平成27年）</td></tr>
+        <tr><th scope="row">1993年4月2日〜1994年4月1日生まれ</th><td>2000年（平成12年）</td><td>2006年（平成18年）</td><td>2009年（平成21年）</td><td>2012年（平成24年）</td><td>2012年（平成24年）</td><td>2016年（平成28年）</td></tr>
+        <tr><th scope="row">1994年4月2日〜1995年4月1日生まれ</th><td>2001年（平成13年）</td><td>2007年（平成19年）</td><td>2010年（平成22年）</td><td>2013年（平成25年）</td><td>2013年（平成25年）</td><td>2017年（平成29年）</td></tr>
+        <tr><th scope="row">1995年4月2日〜1996年4月1日生まれ</th><td>2002年（平成14年）</td><td>2008年（平成20年）</td><td>2011年（平成23年）</td><td>2014年（平成26年）</td><td>2014年（平成26年）</td><td>2018年（平成30年）</td></tr>
+        <tr><th scope="row">1996年4月2日〜1997年4月1日生まれ</th><td>2003年（平成15年）</td><td>2009年（平成21年）</td><td>2012年（平成24年）</td><td>2015年（平成27年）</td><td>2015年（平成27年）</td><td>2019年（平成31年）</td></tr>
+        <tr><th scope="row">1997年4月2日〜1998年4月1日生まれ</th><td>2004年（平成16年）</td><td>2010年（平成22年）</td><td>2013年（平成25年）</td><td>2016年（平成28年）</td><td>2016年（平成28年）</td><td>2020年（令和2年）</td></tr>
+        <tr><th scope="row">1998年4月2日〜1999年4月1日生まれ</th><td>2005年（平成17年）</td><td>2011年（平成23年）</td><td>2014年（平成26年）</td><td>2017年（平成29年）</td><td>2017年（平成29年）</td><td>2021年（令和3年）</td></tr>
+        <tr><th scope="row">1999年4月2日〜2000年4月1日生まれ</th><td>2006年（平成18年）</td><td>2012年（平成24年）</td><td>2015年（平成27年）</td><td>2018年（平成30年）</td><td>2018年（平成30年）</td><td>2022年（令和4年）</td></tr>
+        <tr><th scope="row">2000年4月2日〜2001年4月1日生まれ</th><td>2007年（平成19年）</td><td>2013年（平成25年）</td><td>2016年（平成28年）</td><td>2019年（平成31年）</td><td>2019年（平成31年）</td><td>2023年（令和5年）</td></tr>
+        <tr><th scope="row">2001年4月2日〜2002年4月1日生まれ</th><td>2008年（平成20年）</td><td>2014年（平成26年）</td><td>2017年（平成29年）</td><td>2020年（令和2年）</td><td>2020年（令和2年）</td><td>2024年（令和6年）</td></tr>
+        <tr><th scope="row">2002年4月2日〜2003年4月1日生まれ</th><td>2009年（平成21年）</td><td>2015年（平成27年）</td><td>2018年（平成30年）</td><td>2021年（令和3年）</td><td>2021年（令和3年）</td><td>2025年（令和7年）</td></tr>
+        <tr><th scope="row">2003年4月2日〜2004年4月1日生まれ</th><td>2010年（平成22年）</td><td>2016年（平成28年）</td><td>2019年（平成31年）</td><td>2022年（令和4年）</td><td>2022年（令和4年）</td><td>2026年（令和8年）</td></tr>
+        <tr><th scope="row">2004年4月2日〜2005年4月1日生まれ</th><td>2011年（平成23年）</td><td>2017年（平成29年）</td><td>2020年（令和2年）</td><td>2023年（令和5年）</td><td>2023年（令和5年）</td><td>2027年（令和9年）</td></tr>
+        <tr><th scope="row">2005年4月2日〜2006年4月1日生まれ</th><td>2012年（平成24年）</td><td>2018年（平成30年）</td><td>2021年（令和3年）</td><td>2024年（令和6年）</td><td>2024年（令和6年）</td><td>2028年（令和10年）</td></tr>
+        <tr><th scope="row">2006年4月2日〜2007年4月1日生まれ</th><td>2013年（平成25年）</td><td>2019年（平成31年）</td><td>2022年（令和4年）</td><td>2025年（令和7年）</td><td>2025年（令和7年）</td><td>2029年（令和11年）</td></tr>
+        <tr><th scope="row">2007年4月2日〜2008年4月1日生まれ</th><td>2014年（平成26年）</td><td>2020年（令和2年）</td><td>2023年（令和5年）</td><td>2026年（令和8年）</td><td>2026年（令和8年）</td><td>2030年（令和12年）</td></tr>
+        <tr><th scope="row">2008年4月2日〜2009年4月1日生まれ</th><td>2015年（平成27年）</td><td>2021年（令和3年）</td><td>2024年（令和6年）</td><td>2027年（令和9年）</td><td>2027年（令和9年）</td><td>2031年（令和13年）</td></tr>
+        <tr><th scope="row">2009年4月2日〜2010年4月1日生まれ</th><td>2016年（平成28年）</td><td>2022年（令和4年）</td><td>2025年（令和7年）</td><td>2028年（令和10年）</td><td>2028年（令和10年）</td><td>2032年（令和14年）</td></tr>
+        <tr><th scope="row">2010年4月2日〜2011年4月1日生まれ</th><td>2017年（平成29年）</td><td>2023年（令和5年）</td><td>2026年（令和8年）</td><td>2029年（令和11年）</td><td>2029年（令和11年）</td><td>2033年（令和15年）</td></tr>
+        <tr><th scope="row">2011年4月2日〜2012年4月1日生まれ</th><td>2018年（平成30年）</td><td>2024年（令和6年）</td><td>2027年（令和9年）</td><td>2030年（令和12年）</td><td>2030年（令和12年）</td><td>2034年（令和16年）</td></tr>
+        <tr><th scope="row">2012年4月2日〜2013年4月1日生まれ</th><td>2019年（平成31年）</td><td>2025年（令和7年）</td><td>2028年（令和10年）</td><td>2031年（令和13年）</td><td>2031年（令和13年）</td><td>2035年（令和17年）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">2019年の欄は3月・4月とも平成31年です。将来の和暦は令和が続く前提の目安です。</p>
+</section>
+<section class="card">
+  <h2>よくある質問</h2>
+  <details><summary>早生まれの場合は？</summary><p>1月1日〜4月1日生まれは、前年の4月2日以降に生まれた人と同じ学年です。4月1日生まれも早生まれとして、この計算に反映しています。</p></details>
+  <details><summary>浪人・留年がある場合は？</summary><p>浪人の年数は高校卒業後の入学に、留年の年数は選んだ最終の学校の卒業・修了に加えます。複数の学校で留年した場合や大学院の入学前に間がある場合は、結果を実際の年月に直してください。</p></details>
+  <details><summary>和暦と西暦どちらで書く？</summary><p>一般的には、履歴書全体で統一すればどちらでもよいとされています。提出先や用紙に指定があれば、その指定に合わせてください。</p></details>
+  <details><summary>中退の書き方は？</summary><p>一般的には、実際に退学した年月に学校の正式名称と「中途退学」を記入します。このツールは卒業する前提の計算なので、中退の年月は学校の記録を確認して直してください。</p></details>
+  <details><summary>卒業見込みの書き方は？</summary><p>在学中で卒業を予定している場合は、予定の年月に学校名と「卒業見込み」を記入するのが一般的です。大学院は「修了見込み」など、学校の案内や提出先の指定に合わせてください。</p></details>
+</section>
+<section class="card">
+  <h2>関連ツール</h2>
+  <ul class="howto"><li><a href="/houyou/">法要の年 早見表</a></li><li><a href="/heic-to-jpg/">HEICをJPGに変換</a></li></ul>
+</section>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const fields=['birth','education','ronin','repeat','notation'];
+const plans={
+  junior:[['小学校',6],['中学校',3]],
+  high:[['小学校',6],['中学校',3],['高等学校',3]],
+  two:[['小学校',6],['中学校',3],['高等学校',3],['短大・専門学校',2]],
+  three:[['小学校',6],['中学校',3],['高等学校',3],['専門学校',3]],
+  four:[['小学校',6],['中学校',3],['高等学校',3],['大学',4]],
+  six:[['小学校',6],['中学校',3],['高等学校',3],['大学',6]],
+  master:[['小学校',6],['中学校',3],['高等学校',3],['大学',4],['大学大学院 修士課程',2]],
+  doctor:[['小学校',6],['中学校',3],['高等学校',3],['大学',4],['大学大学院 修士課程',2],['大学大学院 博士課程',3]]
+};
+function localDate(date){
+  return String(date.getFullYear()).padStart(4,'0')+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+}
+function formatYear(year,month,notation){
+  if(notation!=='japanese')return year+'年';
+  const date=year*10000+month*100+1;
+  let name,offset;
+  if(date>=20190501){name='令和';offset=2018;}
+  else if(date>=19890108){name='平成';offset=1988;}
+  else if(date>=19261225){name='昭和';offset=1925;}
+  else return year+'年';
+  return name+(year-offset===1?'元':year-offset)+'年';
+}
+function schoolHistory(year,month,day,education,ronin,repeat){
+  let start=year+((month<4||(month===4&&day===1))?6:7);
+  const plan=plans[education];
+  const rows=[];
+  plan.forEach(([name,duration],index)=>{
+    if(index===3)start+=ronin;
+    const end=start+duration+(index===plan.length-1?repeat:0);
+    rows.push({year:start,month:4,name:'○○'+name,action:'入学'});
+    rows.push({year:end,month:3,name:'○○'+name,action:index>=4?'修了':'卒業'});
+    start=end;
+  });
+  return rows;
+}
+function currentAge(year,month,day,today){
+  return today.getFullYear()-year-((today.getMonth()+1<month||(today.getMonth()+1===month&&today.getDate()<day))?1:0);
+}
+function save(){
+  try{localStorage.setItem('kaikit_school-years',JSON.stringify(Object.fromEntries(fields.map(id=>[id,$(id).value]))));}catch{}
+}
+function clearCopy(){
+  $('copy-text').hidden=true;
+  $('copy-label').hidden=true;
+  $('copy-text').value='';
+  $('copy-message').textContent='';
+}
+function calc(){
+  const today=new Date();
+  $('birth').max=localDate(today);
+  $('ronin').disabled=['junior','high'].includes($('education').value);
+  save();
+  clearCopy();
+  $('history').replaceChildren();
+  $('copy').disabled=true;
+  $('age').textContent='生年月日を入力すると、今の年齢と学歴を表示します。';
+  $('message').textContent='';
+  if(!$('birth').value)return;
+  const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec($('birth').value);
+  if(!match){$('message').textContent='生年月日を確認してください。';return;}
+  const [year,month,day]=match.slice(1).map(Number);
+  const parsed=new Date($('birth').value+'T00:00:00');
+  if(year<1||!Number.isFinite(parsed.getTime())||parsed.getFullYear()!==year||parsed.getMonth()+1!==month||parsed.getDate()!==day||$('birth').value>localDate(today)){
+    $('message').textContent='今日までの生年月日を入力してください。';return;
+  }
+  const ronin=$('ronin').disabled?0:Number($('ronin').value);
+  const repeat=Number($('repeat').value);
+  if((!$('ronin').disabled&&$('ronin').value.trim()==='')||$('repeat').value.trim()===''||![ronin,repeat].every(n=>Number.isSafeInteger(n)&&n>=0)){
+    $('message').textContent='浪人・留年の年数は0以上の整数で入力してください。';return;
+  }
+  const rows=schoolHistory(year,month,day,$('education').value,ronin,repeat);
+  if(rows.some(row=>!Number.isSafeInteger(row.year)||row.year>9999)){
+    $('message').textContent='計算結果が9999年以内になるように、年数を確認してください。';return;
+  }
+  const lines=[];
+  for(const row of rows){
+    const y=formatYear(row.year,row.month,$('notation').value);
+    const tr=document.createElement('tr');
+    [y,row.month+'月',row.name+' '+row.action].forEach(text=>{
+      const td=document.createElement('td');td.textContent=text;tr.appendChild(td);
+    });
+    $('history').appendChild(tr);
+    lines.push(y+' '+row.month+'月 '+row.name+' '+row.action);
+  }
+  $('age').textContent=year+'年'+month+'月'+day+'日生まれ・今の年齢'+currentAge(year,month,day,today)+'歳';
+  $('copy-text').value=lines.join('\n');
+  $('copy').disabled=false;
+}
+try{
+  const saved=JSON.parse(localStorage.getItem('kaikit_school-years')||'null');
+  if(saved&&typeof saved==='object'){
+    fields.forEach(id=>{
+      if(typeof saved[id]!=='string')return;
+      if($(id).tagName==='SELECT'&&!Array.from($(id).options).some(o=>o.value===saved[id]))return;
+      $(id).value=saved[id];
+    });
+  }
+}catch{}
+fields.forEach(id=>$(id).addEventListener('input',calc));
+$('copy').addEventListener('click',async()=>{
+  const text=$('copy-text').value;
+  try{
+    await navigator.clipboard.writeText(text);
+    $('copy-message').textContent='学歴の一覧をコピーしました。学校名を直してお使いください。';
+  }catch{
+    if($('copy-text').value!==text||!text)return;
+    $('copy-text').hidden=false;
+    $('copy-label').hidden=false;
+    $('copy-text').focus();
+    $('copy-text').select();
+    $('copy-text').setSelectionRange(0,text.length);
+    $('copy-message').textContent='コピーできなかったため、全文を選択しました。端末のコピー操作をお使いください。';
+  }
+});
+window.addEventListener('pageshow',calc);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)calc();});
+calc();
+})();
+</script>
+</main>
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+</body>
+</html>

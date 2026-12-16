@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HEICをJPGに変換｜iPhoneの写真をアップロードせずに変換 | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="iPhoneで撮ったHEIC・HEIFの写真を、アップロードせずブラウザの中でJPGに変換。複数枚の選択やドラッグ＆ドロップに対応し、画質や長い辺の最大サイズを選べます。小さなプレビューで確認して1枚ずつ保存でき、位置情報などの付加情報も取り除きます。">
+<link rel="canonical" href="https://kaikit.net/heic-to-jpg/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HEICをJPGに変換｜iPhoneの写真をアップロードせずに変換 | KAIKIT">
+<meta property="og:description" content="HEIC・HEIFの写真を端末内でJPGに変換。複数枚の選択、画質と最大サイズの調整、プレビューと保存に対応します。">
+<meta property="og:url" content="https://kaikit.net/heic-to-jpg/">
+<meta property="og:image" content="https://kaikit.net/img/heic-to-jpg.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<script id="heicLibrary" src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" defer></script>
+<style>
+:root{
+  --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#181817; --fg:#fbf9f5; --sub:#a3a39e; --line:#2f2f2c; --fill:#222220; --accent:#aaf80e; --ink:#aaf80e; --on-accent:#161615; --ring:transparent; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{border-top:4px solid var(--accent);margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:15px;margin:0;font-weight:700;min-width:0}
+.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em}
+.top a img{display:block;width:24px;height:24px}
+body>.top{max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px));gap:12px}
+.top .home{flex-shrink:0}
+main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+.card h2{font-size:1.1rem;margin:0 0 .6em}
+label{display:block;font-size:.85rem;color:var(--sub);margin:.4em 0 .2em}
+input,select{width:100%;min-width:0;max-width:100%;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg);font-family:inherit}
+input[type=range]{padding:10px 0;accent-color:var(--ink)}
+input[type=file]{font-size:.85rem;padding:10px 6px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.row>*,.stats>*{min-width:0}
+button,.save{font-size:1rem;padding:12px 16px;border-radius:10px;border:1px solid var(--ring);background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:inherit;touch-action:manipulation}
+.save{display:inline-block;text-decoration:none;padding:8px 14px}
+button.sub{background:transparent;color:var(--fg);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--fill);border-radius:12px;padding:10px 12px}
+.stat .k{font-size:.8rem;color:var(--sub)}
+.stat .v{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.note{font-size:.85rem;color:var(--sub)}
+.msg{padding:10px 12px;border-radius:10px;background:var(--fill);color:var(--ink);border:1px solid var(--line);font-size:.9rem;margin-top:12px;overflow-wrap:anywhere}
+.msg:empty{display:none}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:12px;text-align:center}
+.drop.drag{border-color:var(--ink);background:var(--fill)}
+.drop p{margin:0 0 8px}
+.results{list-style:none;padding:0;margin:12px 0 0}
+.result{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:10px;border-top:1px solid var(--line);padding:12px 0}
+.preview{width:64px;height:64px;object-fit:contain;border-radius:8px;background:var(--fill)}
+.filename{overflow-wrap:anywhere;font-size:.9rem}
+.result .note{margin:4px 0 0}
+.result.issue{grid-template-columns:minmax(0,1fr)}
+ul.howto{padding-left:1.2em;margin:.3em 0}
+.card p{overflow-wrap:anywhere}
+.card a:not(.save){color:var(--ink)}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (min-width:900px){body>.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}.top h1{font-size:20px}.foot{max-width:720px}}
+</style>
+</head>
+<body>
+<header class="top"><h1>HEIC→JPG 変換</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<main>
+<section class="card" aria-labelledby="toolTitle">
+  <h2 id="toolTitle">写真を選んでJPGに変換</h2>
+  <p class="note">写真はこの端末の外に送りません。変換用のプログラムだけを読み込みます。</p>
+  <div class="row">
+    <div><label for="quality">画質：<output id="qualityValue" for="quality">90</output></label><input id="quality" type="range" min="50" max="100" step="1" value="90"></div>
+    <div><label for="maxSize">長い辺の最大サイズ</label><select id="maxSize"><option value="0">元のまま</option><option value="4000">4000px</option><option value="2000">2000px</option><option value="1200">1200px</option></select></div>
+  </div>
+  <div class="drop" id="dropZone">
+    <p class="note">ここにHEIC・HEIFの写真をドロップ</p>
+    <label for="files">または写真を選ぶ（複数可）</label>
+    <input id="files" type="file" accept=".heic,.heif,image/heic,image/heif" multiple>
+  </div>
+  <p class="note">設定を選んでから写真を入れてください。大きいファイルは時間がかかります。変換中はこのページを開いたままお待ちください。</p>
+  <div class="msg" id="libraryMsg" role="status"></div>
+  <div class="msg" id="progress" role="status" aria-live="polite">写真を選ぶと変換を始めます。</div>
+  <div class="btns"><button id="saveAll" type="button" disabled>すべて保存</button><button id="clear" class="sub" type="button" disabled>結果を消す</button></div>
+  <p class="note">「すべて保存」は1枚ずつ順番に保存します。ブラウザで複数ファイルの保存を許可する必要がある場合があります。保存されないときは各写真の「保存」を使ってください。</p>
+  <div id="resultArea" hidden>
+    <h2>変換結果</h2>
+    <div class="stats"><div class="stat"><div class="k">変換できた写真</div><div class="v" id="successCount">0枚</div></div><div class="stat"><div class="k">変換後の合計サイズ</div><div class="v" id="totalSize">0 B</div></div></div>
+    <ul class="results" id="results"></ul>
+  </div>
+  <noscript><p class="msg">変換にはJavaScriptを有効にしてください。</p></noscript>
+</section>
+
+<section class="card"><h2>使い方</h2>
+<ul class="howto">
+  <li>画質と、長い辺の最大サイズを選びます。初期の画質は90です。</li>
+  <li>HEIC・HEIFの写真を選ぶか、枠の中にドラッグ＆ドロップします。複数枚も選べます。</li>
+  <li>変換の進み具合を見ながら待ち、プレビューと変換後のサイズを確認します。</li>
+  <li>各写真の「保存」か「すべて保存」を押します。設定を変えてやり直すときは、写真をもう一度選びます。</li>
+</ul>
+</section>
+<section class="card"><h2>結果の見方・注意</h2>
+<p>ファイル名の拡張子を.jpgにして、変換後の容量と縦横の大きさを表示します。最大サイズは縦と横のうち長い方の上限です。比率は保ち、小さい写真は拡大しません。JPGにすると元のHEICより容量が増えることもあります。</p>
+<p>写真はこの端末の外に送りません。変換用のプログラムだけを読み込みます。写真を読み取る処理とJPGを作る処理はブラウザの中で行います。変換後は画像を描き直すため、位置情報・撮影日時・カメラの機種などの付加情報は引き継ぎません。写真に写っている文字や場所の目印はそのまま残ります。元のファイルは変更しません。</p>
+<p>HEICはiPhoneなどで使われる写真の形式です。Windowsや画像を開くソフトがHEICに対応していないと、写真を開けないことがあります。JPGに変換すると、多くの機器やソフトで扱いやすくなります。</p>
+<p>iPhoneで今後の写真をJPGにしたい場合は、「設定 → カメラ → フォーマット → 互換性優先」を選びます。表示や選べる項目は機種や設定によって違うことがあります。メールなどで送る際に、相手の機器に合わせてJPGに変わる場合もあります。詳しくは<a href="https://support.apple.com/ja-jp/116944" target="_blank" rel="noopener">Appleの写真形式の案内</a>をご覧ください。</p>
+<p class="note">1ファイルにつき代表の静止画1枚を変換します。Live Photosの動画部分や連写の全コマは対象にしていません。写真の形式や端末の空きメモリによっては変換できない場合があります。枚数を減らして試してください。色や明るさが元の表示と変わることもあるため、保存前に確認してください。変換処理には<a href="https://alexcorvi.github.io/heic2any/" target="_blank" rel="noopener">heic2any</a>も使用します。</p>
+</section>
+<section class="card"><h2>よくある質問</h2>
+<details><summary>HEICとは？</summary><p>iPhoneなどで使われる写真の形式で、拡張子が.heicのファイルです。一般的に、写真の見た目を保ちながら容量を小さくしやすい形式です。このページでは.heifのファイルも選べます。</p></details>
+<details><summary>Windowsで開けないのはなぜ？</summary><p>使っているWindowsや写真を開くソフトが、HEICの読み取りに対応していないことがあります。JPGに変換すると、多くの画像ソフトで開けるようになります。</p></details>
+<details><summary>画質は落ちる？</summary><p>JPGとして圧縮し直すため、少し変わります。画質90なら見た目はほぼ同じに感じられることが多い、という目安です。写真によって差があるのでプレビューや保存した画像で確認してください。最大サイズを小さくすると、画素数も減ります。</p></details>
+<details><summary>位置情報は残る？</summary><p>変換後のJPGには残りません。画像をcanvasに描き直して保存するので、元の写真の位置情報や撮影日時などの付加情報は引き継ぎません。元のHEICファイルには、そのまま残ります。</p></details>
+<details><summary>iPhoneで最初からJPGにするには？</summary><p>「設定 → カメラ → フォーマット → 互換性優先」を選びます。通常の写真をJPGで撮るための設定で、すでに撮ったHEICは変わりません。機種や撮影設定によって使える形式が異なることがあります。</p></details>
+<details><summary>スマホでも使える？</summary><p>スマホのブラウザでも使えます。「写真を選ぶ」からファイルを指定してください。写真の選択画面で見つからない場合は、ファイルとして保存してから選んでみてください。大きい写真や枚数の多い変換では、端末のメモリが足りなくなる場合があります。少ない枚数からお試しください。</p></details>
+</section>
+<section class="card"><h2>関連ツール</h2><ul class="howto"><li><a href="/school-years/">履歴書の学歴 年号計算</a></li><li><a href="/houyou/">法要の年 早見表</a></li></ul></section>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const storageKey = 'kaikit_heic-to-jpg';
+  const libraryWarning = '変換用のプログラムを読み込めませんでした。ブラウザだけで読める写真は変換できます。変換できない場合は通信環境を確認してページを開き直してください。';
+  let busy = false, saving = false, outputs = [], totalBytes = 0;
+  let libraryState = typeof window.heic2any === 'function' ? 'ready' : 'loading';
+  let resolveLibrary;
+  const libraryReady = new Promise(resolve => { resolveLibrary = resolve; });
+  function settleLibrary(ok) {
+    libraryState = ok ? 'ready' : 'failed';
+    $('libraryMsg').textContent = ok ? '' : libraryWarning;
+    resolveLibrary(ok);
+  }
+  $('heicLibrary').addEventListener('load', () => settleLibrary(typeof window.heic2any === 'function'));
+  $('heicLibrary').addEventListener('error', () => settleLibrary(false));
+  if (libraryState === 'ready') resolveLibrary(true);
+  const libraryTimer = setTimeout(() => { if (libraryState === 'loading') settleLibrary(false); }, 30000);
+  libraryReady.then(() => clearTimeout(libraryTimer));
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved && Number.isInteger(saved.quality) && saved.quality >= 50 && saved.quality <= 100) $('quality').value = saved.quality;
+    if (saved && [0,4000,2000,1200].includes(saved.maxSize)) $('maxSize').value = saved.maxSize;
+  } catch (_) { /* 保存できないブラウザでも変換は続ける */ }
+  function saveSettings() {
+    $('qualityValue').textContent = $('quality').value;
+    try { localStorage.setItem(storageKey, JSON.stringify({quality:Number($('quality').value),maxSize:Number($('maxSize').value)})); } catch (_) {}
+  }
+  $('qualityValue').textContent = $('quality').value;
+  $('quality').addEventListener('input', saveSettings);
+  $('maxSize').addEventListener('change', saveSettings);
+  function updateControls() {
+    ['files','quality','maxSize'].forEach(id => { $(id).disabled = busy || saving; });
+    $('saveAll').disabled = busy || saving || outputs.length === 0;
+    $('clear').disabled = busy || saving || !$('results').children.length;
+    $('resultArea').setAttribute('aria-busy', String(busy));
+  }
+  function clearResults() {
+    $('results').replaceChildren();
+    outputs.forEach(item => URL.revokeObjectURL(item.url));
+    outputs = []; totalBytes = 0;
+    $('successCount').textContent = '0枚'; $('totalSize').textContent = '0 B';
+    $('resultArea').hidden = true;
+  }
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+  function fitSize(width, height, max) {
+    const scale = max ? Math.min(1, max / Math.max(width, height)) : 1;
+    return [Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale))];
+  }
+  function loadImage(blob) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(blob), img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('decode')); };
+      img.src = url;
+    });
+  }
+  async function decode(file) {
+    if (typeof createImageBitmap === 'function') {
+      try { return await createImageBitmap(file); } catch (_) { /* HEIC非対応なら変換用プログラムへ */ }
+    }
+    if (libraryState === 'loading') await libraryReady;
+    if (typeof window.heic2any !== 'function') throw new Error('library');
+    const converted = await window.heic2any({blob:file, toType:'image/png', multiple:false});
+    const blob = Array.isArray(converted) ? converted[0] : converted;
+    if (!(blob instanceof Blob)) throw new Error('decode');
+    return loadImage(blob);
+  }
+  async function convert(file, quality, max) {
+    const image = await decode(file);
+    const canvas = document.createElement('canvas');
+    try {
+      const width = image.naturalWidth || image.width, height = image.naturalHeight || image.height;
+      if (!width || !height) throw new Error('decode');
+      const [w,h] = fitSize(width,height,max);
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('canvas');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h); ctx.drawImage(image,0,0,w,h);
+      const blob = await new Promise((resolve,reject) => {
+        canvas.toBlob(value => value && value.type === 'image/jpeg' ? resolve(value) : reject(new Error('canvas')), 'image/jpeg', quality / 100);
+      });
+      return {blob,width:w,height:h};
+    } finally {
+      if (typeof image.close === 'function') image.close();
+      if (image instanceof HTMLImageElement) image.removeAttribute('src');
+      canvas.width = 0; canvas.height = 0;
+    }
+  }
+  function addIssue(file, message) {
+    const li = document.createElement('li'); li.className = 'result issue';
+    const name = document.createElement('div'); name.className = 'filename'; name.textContent = file.name;
+    const note = document.createElement('p'); note.className = 'note'; note.textContent = message;
+    li.append(name,note); $('results').append(li);
+  }
+  function addResult(file, result, usedNames) {
+    const base = file.name.replace(/\.(heic|heif)$/i, '') || 'photo';
+    let name = base + '.jpg', suffix = 2;
+    while (usedNames.has(name.toLowerCase())) name = base + ' (' + suffix++ + ').jpg';
+    usedNames.add(name.toLowerCase());
+    const url = URL.createObjectURL(result.blob);
+    const li = document.createElement('li'); li.className = 'result';
+    const img = document.createElement('img'); img.className = 'preview'; img.src = url; img.alt = name + ' のプレビュー'; img.width = 64; img.height = 64;
+    const info = document.createElement('div'), title = document.createElement('div'), note = document.createElement('p');
+    title.className = 'filename'; title.textContent = name;
+    note.className = 'note'; note.textContent = formatBytes(result.blob.size) + ' / ' + result.width + ' × ' + result.height + 'px';
+    info.append(title,note);
+    const link = document.createElement('a'); link.className = 'save'; link.href = url; link.download = name; link.textContent = '保存'; link.setAttribute('aria-label', name + ' を保存');
+    li.append(img,info,link); $('results').append(li);
+    outputs.push({url,link}); totalBytes += result.blob.size;
+    $('successCount').textContent = outputs.length + '枚'; $('totalSize').textContent = formatBytes(totalBytes);
+  }
+  async function run(fileList) {
+    if (busy || saving) return;
+    const files = Array.from(fileList);
+    if (!files.length) return;
+    busy = true; clearResults(); $('resultArea').hidden = false; updateControls();
+    const quality = Number($('quality').value), max = Number($('maxSize').value), usedNames = new Set();
+    let processed = 0, skipped = 0, failed = 0;
+    try {
+      for (const file of files) {
+        $('progress').textContent = (processed + 1) + '/' + files.length + '枚を確認・変換中です。大きいファイルは時間がかかります。';
+        if (!/\.(heic|heif)$/i.test(file.name) && !/^image\/hei[cf](?:-sequence)?$/i.test(file.type)) {
+          skipped++; addIssue(file, 'HEICではないのでそのままです。変換・保存の対象から外しました。');
+        } else {
+          try { addResult(file, await convert(file,quality,max), usedNames); }
+          catch (error) {
+            failed++;
+            addIssue(file, error.message === 'library' ? '変換用のプログラムを読み込めませんでした。通信環境を確認してページを開き直してください。' : '変換できませんでした。写真の形式に対応していないか、端末のメモリが足りない可能性があります。枚数を減らして試してください。');
+          }
+        }
+        processed++;
+      }
+      $('progress').textContent = processed + '/' + files.length + '枚の処理が終わりました。変換 ' + outputs.length + '枚・対象外 ' + skipped + '枚・変換できなかった写真 ' + failed + '枚。';
+    } finally { busy = false; $('files').value = ''; updateControls(); }
+  }
+  $('files').addEventListener('change', event => { run(event.target.files); });
+  const drop = $('dropZone');
+  ['dragenter','dragover'].forEach(type => drop.addEventListener(type, event => { event.preventDefault(); if (!busy && !saving) drop.classList.add('drag'); }));
+  drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
+  drop.addEventListener('drop', event => { event.preventDefault(); drop.classList.remove('drag'); run(event.dataTransfer.files); });
+  // 枠の外へのドロップで、表示中のページが写真に置き換わるのを防ぐ。
+  window.addEventListener('dragover', event => event.preventDefault());
+  window.addEventListener('drop', event => event.preventDefault());
+  $('clear').addEventListener('click', () => { if (busy || saving) return; clearResults(); $('progress').textContent = '写真を選ぶと変換を始めます。'; updateControls(); });
+  $('saveAll').addEventListener('click', async () => {
+    if (busy || saving || !outputs.length) return;
+    saving = true; updateControls();
+    try {
+      for (let i = 0; i < outputs.length; i++) {
+        outputs[i].link.click();
+        $('progress').textContent = (i + 1) + '/' + outputs.length + '枚の保存をブラウザに依頼しました。';
+        await new Promise(resolve => setTimeout(resolve, 600));
+      }
+      $('progress').textContent = '保存をブラウザに依頼しました。保存先を確認してください。保存されない写真は各写真の「保存」を押してください。';
+    } finally { saving = false; updateControls(); }
+  });
+  window.addEventListener('pagehide', event => { if (!event.persisted) outputs.forEach(item => URL.revokeObjectURL(item.url)); });
+})();
+</script>
+</main>
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+</body>
+</html>

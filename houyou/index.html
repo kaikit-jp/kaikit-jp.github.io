@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>法要の年 早見表・自動計算｜一周忌・三回忌・七回忌はいつ？ | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="亡くなった日から、初七日・四十九日・百か日と、一周忌から五十回忌までの法要の日付を自動計算。西暦・和暦・曜日、あと何日かを一覧にし、次の法要を強調します。地域による数え方の切り替えにも対応。2026年・2027年の年忌法要の早見表も確認できます。">
+<link rel="canonical" href="https://kaikit.net/houyou/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="法要の年 早見表・自動計算｜一周忌・三回忌・七回忌はいつ？ | KAIKIT">
+<meta property="og:description" content="亡くなった日から初七日・四十九日・百か日と年忌法要の日付を計算。西暦・和暦・曜日、あと何日かと、2026年・2027年の早見表を確認できます。">
+<meta property="og:url" content="https://kaikit.net/houyou/">
+<meta property="og:image" content="https://kaikit.net/img/houyou.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#181817; --fg:#fbf9f5; --sub:#a3a39e; --line:#2f2f2c; --fill:#222220; --accent:#aaf80e; --ink:#aaf80e; --on-accent:#161615; --ring:transparent; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{border-top:4px solid var(--accent);margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:15px;margin:0;font-weight:700;min-width:0}
+.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em}
+.top a img{display:block;width:24px;height:24px}
+body>.top{max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px));gap:12px}
+.top .home{flex-shrink:0}
+main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px;min-width:0}
+.card h2{font-size:1.1rem;margin:0 0 .6em}
+label{display:block;font-size:.85rem;color:var(--sub);margin:.4em 0 .2em}
+input,select{width:100%;min-width:0;max-width:100%;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg);font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.row>*,.stats>*{min-width:0}
+.count-field{grid-column:1/-1}
+button{font-size:1rem;padding:12px 16px;border-radius:10px;border:1px solid var(--ring);background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:inherit;touch-action:manipulation}
+button.sub{background:transparent;color:var(--fg);border-color:var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--fill);border-radius:12px;padding:10px 12px}
+.stat .k{font-size:.8rem;color:var(--sub)}
+.stat .v{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.table-scroll{overflow-x:auto;max-width:100%;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+th{font-size:.82rem;color:var(--sub);font-weight:600}
+tbody th{color:var(--fg);font-size:.9rem}
+#results{min-width:440px}
+.year-table{min-width:510px}
+.era{display:block;font-size:.82rem;color:var(--sub)}
+tr.next{background:var(--fill);box-shadow:inset 4px 0 var(--ink)}
+.next-label{display:block;color:var(--ink);font-size:.78rem;font-weight:700}
+.note{font-size:.85rem;color:var(--sub)}
+.msg{padding:10px 12px;border-radius:10px;background:var(--fill);color:var(--ink);border:1px solid var(--line);font-size:.9rem;margin-top:12px}
+.msg:empty{display:none}
+ul.howto{padding-left:1.2em;margin:.3em 0}
+li+li{margin-top:.4em}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:.7em 0 0}
+a{color:var(--ink);overflow-wrap:anywhere}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (max-width:480px){select{font-size:.85rem;padding-left:6px;padding-right:6px}}
+@media (min-width:900px){body>.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}.top h1{font-size:20px}.foot{max-width:720px}}
+</style>
+</head>
+<body>
+<header class="top"><h1>法要の年 計算</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<main>
+<section class="card" aria-labelledby="tool-title">
+  <h2 id="tool-title">亡くなった日から法要を調べる</h2>
+  <div class="row">
+    <div><label for="death">亡くなった日</label><input id="death" type="date" aria-describedby="input-note"></div>
+    <div class="count-field"><label for="count">数え方</label><select id="count">
+      <option value="same">亡くなった日を1日目として数える（一般的）</option>
+      <option value="previous">亡くなった前日から数える（関西の一部）</option>
+    </select></div>
+  </div>
+  <p class="note" id="input-note">日付を入れると自動で計算します。数え方の変更は初七日から百か日までに反映し、年忌の日付は変わりません。</p>
+  <div class="btns"><button class="sub" id="reset" type="button">入力を消す</button></div>
+  <div class="msg" id="message" role="status" aria-live="polite">亡くなった日を入れてください。</div>
+  <div id="output" hidden>
+    <div class="stats"><div class="stat"><div class="k">次の法要（当日を含む）</div><div class="v" id="next-name">—</div></div><div class="stat"><div class="k">その日まで</div><div class="v" id="next-days">—</div></div></div>
+    <p class="note" id="today-note"></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="法要の日付一覧（横にスクロールできます）">
+      <table id="results"><thead><tr><th scope="col">法要名</th><th scope="col">日付（西暦・和暦・曜日）</th><th scope="col">あと何日・済み</th></tr></thead><tbody id="result-body"></tbody></table>
+    </div>
+    <p class="note">「済み」は暦の上で日付が過ぎたという意味です。法要を行ったかどうかは記録していません。表が見切れるときは横にスクロールできます。</p>
+  </div>
+  <noscript><p class="msg">自動計算にはJavaScriptを有効にしてください。下の早見表はそのまま確認できます。</p></noscript>
+</section>
+
+<section class="card"><h2>使い方</h2>
+  <ul class="howto">
+    <li>「亡くなった日」に故人の命日を入れます。</li>
+    <li>お住まいの地域やお寺の慣習に合わせて、数え方を選びます。</li>
+    <li>一覧で法要の日付と、今日からあと何日かを確認します。「次の法要」の行が強調されます。</li>
+    <li>実際の日取りは、お寺やご家族と相談して決めてください。</li>
+  </ul>
+</section>
+<section class="card"><h2>結果の見方・注意</h2>
+  <p>表示するのは暦の上の法要日です。一般的に、年忌法要は命日より前の土日など、集まりやすい日に行うことが多いとされています。地域や宗派によって数え方や行う回忌が違うことがあります。</p>
+  <p>亡くなった日を1日目とする場合、初七日は命日の6日後、四十九日は48日後、百か日は99日後です。前日から数える場合は、それぞれさらに1日前になります。</p>
+  <p>一周忌は満1年後、三回忌は満2年後です。それ以降も「回忌の数から1を引いた年数」後の同じ月日を表示します。2月29日の命日は、その年に2月29日がなければ2月28日として計算します。実際の扱いはお寺にご確認ください。</p>
+  <p>和暦は日付に合わせて昭和・平成・令和を表示します。昭和より前の日付は西暦のみ、将来の日付は現在の元号が続くものとして表示します。「あと何日」は端末の今日の日付から数えます。</p>
+  <p class="note">入力内容はこの端末のブラウザーに保存します。共用の端末では、使い終わったら「入力を消す」を押してください。</p>
+  <p class="note">慣習の参考：<a href="https://www.icho.gr.jp/yomu/faq/q_a_019" target="_blank" rel="noopener">真宗大谷派大阪教区「法事の心得」</a>、<a href="https://kurokamizan.com/nenki/" target="_blank" rel="noopener">黒髪山大智院「年忌早見」</a></p>
+</section>
+<section class="card"><h2>2026年・2027年の年忌法要 早見表</h2>
+  <p>それぞれの年に年忌を迎える方の、亡くなった年をまとめました。例えば、2026年の三回忌は2024年（令和6年）に亡くなった方に当たります。</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="2026年・2027年の年忌法要早見表（横にスクロールできます）">
+    <table class="year-table"><thead><tr><th scope="col">回忌</th><th scope="col">2026年に当たる人<br>（亡くなった年）</th><th scope="col">2027年に当たる人<br>（亡くなった年）</th></tr></thead><tbody>
+      <tr><th scope="row">一周忌</th><td>2025年（令和7年）</td><td>2026年（令和8年）</td></tr>
+      <tr><th scope="row">三回忌</th><td>2024年（令和6年）</td><td>2025年（令和7年）</td></tr>
+      <tr><th scope="row">七回忌</th><td>2020年（令和2年）</td><td>2021年（令和3年）</td></tr>
+      <tr><th scope="row">十三回忌</th><td>2014年（平成26年）</td><td>2015年（平成27年）</td></tr>
+      <tr><th scope="row">十七回忌</th><td>2010年（平成22年）</td><td>2011年（平成23年）</td></tr>
+      <tr><th scope="row">二十三回忌</th><td>2004年（平成16年）</td><td>2005年（平成17年）</td></tr>
+      <tr><th scope="row">二十七回忌</th><td>2000年（平成12年）</td><td>2001年（平成13年）</td></tr>
+      <tr><th scope="row">三十三回忌</th><td>1994年（平成6年）</td><td>1995年（平成7年）</td></tr>
+      <tr><th scope="row">三十七回忌</th><td>1990年（平成2年）</td><td>1991年（平成3年）</td></tr>
+      <tr><th scope="row">五十回忌</th><td>1977年（昭和52年）</td><td>1978年（昭和53年）</td></tr>
+    </tbody></table>
+  </div>
+  <p class="note">年忌の日付は、その年の命日が目安です。地域や宗派によって、ここにない回忌を行うことや、一部の回忌を行わないことがあります。</p>
+</section>
+<section class="card"><h2>よくある質問</h2>
+  <details><summary>三回忌はなぜ2年後なのですか？</summary><p>回忌は、亡くなったときを1回目として数えるためです。満2年後の命日が三回忌に当たります。一周忌は「亡くなってから1年」という数え方なので、満1年後です。</p></details>
+  <details><summary>四十九日はどのように数えますか？</summary><p>一般的には亡くなった日を1日目として数え、48日後が四十九日です。関西の一部など、前日から数えて47日後とする地域もあります。地域や宗派によって違うことがあるため、お寺に確認して数え方を選んでください。</p></details>
+  <details><summary>法要は命日の前と後、どちらにしますか？</summary><p>一般的には命日当日、または命日より前の土日などに行うことが多いとされています。都合が合わない場合の扱いも地域や宗派によって違うことがありますので、お寺やご家族と相談して決めてください。</p></details>
+  <details><summary>何回忌まで行うものですか？</summary><p>地域や宗派によって違うことがあります。一般的には三十三回忌や五十回忌で、個別の年忌法要の区切りとなる「弔い上げ」にすることが多いとされていますが、その後も法要を続ける宗派やご家庭もあります。お寺にご確認ください。</p></details>
+  <details><summary>家族の年忌が重なったら、まとめて行えますか？</summary><p>複数の方の年忌法要を合わせて行う「併修（へいしゅう）」という方法があります。まとめられる回忌や日取りの考え方は地域や宗派によって違うことがあるため、お寺やご家族と相談してください。</p></details>
+</section>
+<section class="card"><h2>関連ツール</h2>
+  <ul class="howto"><li><a href="/school-years/">履歴書の学歴 年号計算</a></li><li><a href="/hannyu/">家具・家電の搬入チェック</a></li></ul>
+</section>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const DAY=86400000, KEY='kaikit_houyou';
+const daily=[['初七日',6],['二七日',13],['三七日',20],['四七日',27],['五七日（三十五日）',34],['六七日',41],['七七日（四十九日）',48],['百か日',99]];
+const yearly=[['一周忌',1],['三回忌',2],['七回忌',6],['十三回忌',12],['十七回忌',16],['二十三回忌',22],['二十七回忌',26],['三十三回忌',32],['三十七回忌',36],['五十回忌',49]];
+function dateUTC(y,m,d){const date=new Date(0);date.setUTCFullYear(y,m-1,d);date.setUTCHours(0,0,0,0);return date;}
+function todayUTC(){const now=new Date();return dateUTC(now.getFullYear(),now.getMonth()+1,now.getDate());}
+function iso(date){return String(date.getUTCFullYear()).padStart(4,'0')+'-'+String(date.getUTCMonth()+1).padStart(2,'0')+'-'+String(date.getUTCDate()).padStart(2,'0');}
+function parseDate(value){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
+  const [y,m,d]=value.split('-').map(Number), date=dateUTC(y,m,d);
+  return y>=1&&date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d?date:null;
+}
+function era(date){
+  const y=date.getUTCFullYear();
+  for(const [start,name,base] of [['2019-05-01','令和',2018],['1989-01-08','平成',1988],['1926-12-25','昭和',1925]]){
+    if(date>=parseDate(start)){const n=y-base;return name+(n===1?'元':n)+'年';}
+  }
+  return '';
+}
+function western(date){return date.getUTCFullYear()+'年'+(date.getUTCMonth()+1)+'月'+date.getUTCDate()+'日（'+'日月火水木金土'[date.getUTCDay()]+'）';}
+function anniversary(death,years){
+  const y=death.getUTCFullYear()+years,m=death.getUTCMonth()+1,d=death.getUTCDate();
+  const last=dateUTC(y,m+1,0).getUTCDate();
+  return dateUTC(y,m,Math.min(d,last));
+}
+function schedule(death,previous){
+  return daily.map(([name,days])=>({name,date:new Date(death.getTime()+(days-(previous?1:0))*DAY)}))
+    .concat(yearly.map(([name,years])=>({name,date:anniversary(death,years)})));
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({death:$('death').value,count:$('count').value}));}catch(_){}}
+function calculate(){
+  const today=todayUTC();$('death').max=iso(today);
+  const death=parseDate($('death').value);
+  $('output').hidden=true;$('result-body').replaceChildren();
+  if(!death){$('message').textContent='亡くなった日を入れてください。';return;}
+  if(death>today){$('message').textContent='亡くなった日は、今日以前の日付を入れてください。';return;}
+  const rows=schedule(death,$('count').value==='previous');
+  const next=rows.find(row=>row.date>=today);
+  $('next-name').textContent=next?next.name:'表の法要はすべて済み';
+  $('next-days').textContent=next?(next.date.getTime()===today.getTime()?'今日':'あと'+Math.round((next.date-today)/DAY).toLocaleString('ja-JP')+'日'):'—';
+  $('today-note').textContent='今日：'+western(today)+'。当日の法要も「次」に含めます。';
+  rows.forEach(row=>{
+    const tr=document.createElement('tr'),name=document.createElement('th'),date=document.createElement('td'),status=document.createElement('td');
+    name.scope='row';name.textContent=row.name;date.textContent=western(row.date);
+    const japanese=era(row.date);
+    if(japanese){const small=document.createElement('span');small.className='era';small.textContent=japanese+(row.date.getUTCMonth()+1)+'月'+row.date.getUTCDate()+'日';date.append(small);}
+    const days=Math.round((row.date-today)/DAY);
+    status.textContent=days<0?'済み':days===0?'今日':'あと'+days.toLocaleString('ja-JP')+'日';
+    if(row===next){tr.className='next';const badge=document.createElement('span');badge.className='next-label';badge.textContent='次の法要';name.append(badge);}
+    tr.append(name,date,status);$('result-body').append(tr);
+  });
+  $('message').textContent='';$('output').hidden=false;
+}
+try{const stored=JSON.parse(localStorage.getItem(KEY));if(stored&&typeof stored.death==='string')$('death').value=stored.death;if(stored&&['same','previous'].includes(stored.count))$('count').value=stored.count;}catch(_){}
+$('death').addEventListener('input',()=>{save();calculate();});
+$('count').addEventListener('change',()=>{save();calculate();});
+$('reset').addEventListener('click',()=>{$('death').value='';$('count').value='same';try{localStorage.removeItem(KEY);}catch(_){}calculate();$('death').focus();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)calculate();});
+setInterval(calculate,60000);
+calculate();
+})();
+</script>
+</main>
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+</body>
+</html>

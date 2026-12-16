@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ソファが搬入できるか計算｜ドア・廊下の曲がり角を通るかチェック | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="ソファの幅・奥行き・高さから、玄関ドアや廊下の曲がり角、階段、エレベーターを通るか計算。2人掛け・3人掛けの一般的な例をもとに実物の寸法へ直せます。脚や背もたれを外した場合の測り方と、向きや通路の余裕を確認するポイントも紹介します。">
+<link rel="canonical" href="https://kaikit.net/hannyu/sofa/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ソファが搬入できるか計算｜ドア・廊下の曲がり角を通るかチェック | KAIKIT">
+<meta property="og:description" content="ソファの幅・奥行き・高さから、玄関ドアや廊下の曲がり角、階段、エレベーターを通るか計算。2人掛け・3人掛けの一般的な例をもとに実物の寸法へ直せます。脚や背もたれを外した場合の測り方と、向きや通路の余裕を確認するポイントも紹介します。">
+<meta property="og:url" content="https://kaikit.net/hannyu/sofa/">
+<meta property="og:site_name" content="KAIKIT">
+<meta property="og:image" content="https://kaikit.net/img/hannyu/sofa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/hannyu/hannyu.css">
+<script defer src="/hannyu/hannyu.js"></script>
+</head>
+<body data-preset="sofa2" data-page="sofa">
+<header class="top"><h1>ソファの搬入チェック</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<main>
+<p class="lead">ソファを置く部屋まで運べるか、ドアと曲がり角から確認できます。</p>
+<section class="card" aria-labelledby="result-title">
+<h2 id="result-title">全体の結論</h2>
+<div id="conclusion" class="big" role="status" aria-live="polite">寸法を確認しています</div>
+<div class="stats"><div class="stat"><div class="k">○ 通る</div><div class="v" id="count-0">—</div></div><div class="stat"><div class="k">△ 要確認</div><div class="v" id="count-1">—</div></div><div class="stat"><div class="k">× 通らない</div><div class="v" id="count-2">—</div></div></div>
+<p class="note">箱形として扱った目安です。下の各箇所で、向きと足りない寸法を確認してください。</p>
+</section>
+<section class="card">
+<h2>品目の寸法</h2>
+<p class="preset-title">一般的な例（実物を測って直してください）</p>
+<div class="btns" role="group" aria-label="品目の一般的な例">
+<button class="sub" type="button" data-preset="sofa2">ソファ（2人掛けの例）160×85×80</button>
+<button class="sub" type="button" data-preset="sofa3">ソファ（3人掛けの例）200×90×85</button>
+<button class="sub" type="button" data-preset="fridge">冷蔵庫（400L前後の例）65×70×180</button>
+<button class="sub" type="button" data-preset="drum">洗濯機（ドラム式の例）64×72×106</button>
+<button class="sub" type="button" data-preset="washer">洗濯機（縦型の例）60×60×100</button>
+<button class="sub" type="button" data-preset="frame">ベッドフレーム（シングルの例・部品を実測）</button>
+<button class="sub" type="button" data-preset="mattress">マットレス（シングルの例）97×195×20</button>
+</div>
+<p id="frame-note" class="msg" hidden>組立前の一番大きな部品を測ってください。商品によって違うため、例の寸法は入れていません。</p>
+<div class="row">
+<div><label for="item-width">幅（cm）</label><input id="item-width" type="number" inputmode="decimal" min="0.1" step="any"></div>
+<div><label for="item-depth">奥行き（cm）</label><input id="item-depth" type="number" inputmode="decimal" min="0.1" step="any"></div>
+<div><label for="item-height">高さ（cm）</label><input id="item-height" type="number" inputmode="decimal" min="0.1" step="any"></div>
+</div>
+<label class="check"><input id="upright" type="checkbox">立てたまま運ぶ（横に倒さない）</label>
+<label for="margin">余裕（cm）</label><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="10">
+<p class="note">手を入れる分・養生の分として幅から引きます。初期の10cmは目安です。天井や扉の高さからは引きません。エレベーターのかごは幅と奥行きから引きます。</p>
+</section>
+<section class="card">
+<h2>通り道（玄関から順に）</h2>
+<p class="note">最初の寸法は入力例です。現場で測り直してください。階段の頭上の高さは、段の先から天井までを測ります。</p>
+<div id="points"></div>
+<label for="point-type">追加する通り道の種類</label>
+<div class="row"><select id="point-type"><option value="door">ドア・開口</option><option value="corner">廊下の曲がり角（L字）</option><option value="straight">階段（まっすぐ）</option><option value="stairs">階段（折り返し・曲がり）</option><option value="elevator">エレベーター</option></select><button id="add" type="button">追加</button></div>
+<p class="note">入力はこの端末のブラウザーにページごとに保存します。経路は50か所まで追加できます。</p>
+</section>
+<noscript><p class="msg">計算にはJavaScriptを有効にしてください。</p></noscript>
+<section class="card"><h2>使い方</h2><ul class="howto"><li>2人掛け・3人掛けの例を選び、張り出した肘掛けも含めた実物の外寸を入力します。</li><li>脚や背もたれが外せる場合は、取扱説明書で確認してから外した状態の寸法も調べます。</li><li>玄関ドアは開けた状態でドアノブ・蝶番を除いた幅を測り、廊下は巾木の出っ張りと曲がった先の幅も測ります。</li><li>階段やエレベーターを経路順に追加し、横に倒せる条件と余裕を調整します。</li></ul></section>
+<section class="card"><h2>結果の見方・注意</h2>
+<p>○は入力した余裕を引いても通る目安、△は余裕を0にすると通る場合や、エレベーターへ斜めに入る可能性がある場合です。×は計算した向きでは通りません。余裕が小さいほど現場での確認が大切です。</p>
+<p>「あと○cm」は、余裕0cmでその箇所の幅・高さ・奥行きを同じだけ広げたと仮定した不足量の目安です。特定の幅だけを広げればよいという意味ではありません。</p>
+<p>ソファの脚や背もたれが外せるかは商品ごとに違います。柔らかいクッションがあっても、木枠や金具は曲がらないものとして寸法を測ってください。</p>
+<p>計算は箱形として扱った目安です。脚や取っ手の出っ張り、手すり、照明、ドアの厚み・ドアノブで実際は狭くなります。ソファを斜めに傾けて通すと計算より通ることもあります。判断に迷うときは購入店に搬入経路の確認を頼んでください。</p>
+<p class="note">ドアとまっすぐの階段は断面の幅・高さ、曲がり角は水平面で回せる長さを調べます。折り返し階段は階段幅と踊り場奥行きの小さい方を使うL字の近似です。段の勾配、連続した動き、向きを変えるための前後の空間、重量や作業人数は計算に含みません。エレベーターの斜め判定はかご内の箱の収まり方だけを調べ、扉からその姿勢へ移る動きは確認できません。</p>
+</section>
+<section class="card"><h2>よくある質問</h2>
+<details><summary>脚を外すと通りやすくなりますか？</summary><p>外した分だけ高さを減らせる場合があります。脚以外の金具や底面も含めて測り直し、取り外せるかは取扱説明書で確認してください。</p></details>
+<details><summary>2人掛けなら同じ寸法ですか？</summary><p>座る人数だけでは幅や奥行きは決まりません。例は一般的な目安なので、商品ページや実物の外寸に直してください。</p></details>
+<details><summary>背もたれを外せるソファは？</summary><p>部品ごとの一番大きい外寸で確認します。取り外し方や組立てに必要な場所も購入店に相談してください。</p></details>
+<details><summary>斜めにすれば廊下を通りますか？</summary><p>傾けて通る場合はありますが、この曲がり角の計算は上下の向きを固定した箱を扱います。現地での作業が可能か購入店に確認してください。</p></details>
+<details><summary>梱包の寸法と本体の寸法はどちらを使いますか？</summary><p>梱包のまま運ぶ区間は梱包の外寸を使います。玄関で開梱できるか、梱包材を置く場所があるかも確認してください。</p></details>
+</section>
+<section class="card"><h2>関連ツール</h2><ul class="links">
+<li><a href="/hannyu/">搬入経路チェック（総合）</a></li>
+<li><a href="/hannyu/reizouko/">冷蔵庫の搬入チェック</a></li>
+<li><a href="/hannyu/sentakuki/">洗濯機の搬入チェック</a></li>
+<li><a href="/hannyu/bed/">ベッドの搬入チェック</a></li>
+<li><a href="/material/">内装材料の拾い出し</a></li>
+</ul></section>
+</main>
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="foot">
+<a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+<span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+</body>
+</html>
+
