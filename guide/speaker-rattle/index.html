@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px;min-height:44px}
 .logo img{width:32px;height:32px;display:block}
 nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
 nav a{padding-block:10px;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 4px)/0 3px no-repeat;transition:background-size .2s,color .2s}
@@ -93,9 +93,9 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
   <p>ビビリ音は、決まった高さの音で強く鳴ることがあります。周波数は音の高さのことで、数字が小さいほど低い音です。</p>
   <p>ビビリ音チェックは、20Hzから200Hzまでの低音を、ゆっくり上げながら鳴らします。20Hzから200Hzまでで約70秒です。小さな音量から始めて、車で試すなら停車中に操作してください。</p>
   <ol class="steps">
-    <li>「再生（ゆっくり上がる）」を押して、ビリビリが鳴りだすところを待ちます。</li>
-    <li>鳴ったら「ここで止めて鳴らし続ける」を押します。その高さの音が出たままになります。</li>
-    <li>「周波数を記録」を押します。数字が残るので、あとで押せばその音をもう一度鳴らせます。ほかの高さでも鳴るなら、同じように記録しておきます。</li>
+    <li>「低い音から再生（ゆっくり上がる）」を押して、ビリビリが鳴りだすところを待ちます。</li>
+    <li>鳴ったら「この高さで止めて鳴らし続ける」を押します。その高さの音が出たままになります。</li>
+    <li>「この高さを記録」を押します。数字が残るので、あとで押せばその音をもう一度鳴らせます。ほかの高さでも鳴るなら、「また上げていく」を押して同じように記録しておきます。</li>
   </ol>
   <p>200Hzより上の高さでしか鳴らないビビリ音は、このツールでは探せません。その場合は、高い音まで試せる<a href="/sweep/">スピーカー周波数テスト</a>を使います。</p>
 
@@ -147,7 +147,7 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
   <div class="wrap">
     <a href="/about.html">運営者情報</a>
     <a href="/privacy.html">プライバシーポリシー</a>
-    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
+    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
     <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
   </div>
 </footer>

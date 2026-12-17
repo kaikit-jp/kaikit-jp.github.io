@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px;min-height:44px}
 .logo img{width:32px;height:32px;display:block}
 nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
 nav a{padding-block:10px;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 4px)/0 3px no-repeat;transition:background-size .2s,color .2s}
@@ -93,7 +93,7 @@ details.more{font-weight:400}details.more summary{line-height:1.6;padding-block:
   <ol class="steps">
     <li>「聴き比べ」の画面で、AとBを交互に押して聴きます。
       <figure><img src="/img/eq-ab.jpg" alt="AとBを押して聴き比べる画面" width="780" height="1194" loading="lazy"></figure></li>
-    <li>好きな方を再生したまま、「Aに決めて次へ」か「Bに決めて次へ」を押します。小さいスピーカーでは低音の差が分かりにくいため、違いが分からなければ「どちらも同じ。次へ進む」を選びます。
+    <li>好きな方を再生したまま、「Aに決めて次へ」か「Bに決めて次へ」を押します。小さいスピーカーでは低音の差が分かりにくいため、違いが分からなければ「差が分からないので次へ」を選びます。
       <figure><img src="/img/eq-choose-b.jpg" alt="Bを再生して、選ぶボタンが出ている画面" width="780" height="1194" loading="lazy"></figure></li>
     <li>音域ごとに何回か比べ、5つの音域（音の高さの区分）を終えたら「結果とコピー」へ進みます。ページを閉じると設定が消えるので、使いたいアプリ用にコピーしておきます。
       <figure><img src="/img/eq-result.jpg" alt="結果に出るEQのグラフと数字" width="780" height="1148" loading="lazy"></figure></li>
@@ -143,7 +143,7 @@ details.more{font-weight:400}details.more summary{line-height:1.6;padding-block:
   <div class="wrap">
     <a href="/about.html">運営者情報</a>
     <a href="/privacy.html">プライバシーポリシー</a>
-    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
+    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
     <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
   </div>
 </footer>

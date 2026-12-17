@@ -125,8 +125,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div id="level" class="level edge"><span class="mark l"></span><span class="mark"></span><span class="mark r"></span><span id="bubble" class="bubble"></span></div>
   <div id="cam" class="cam" hidden><video id="video" playsinline muted></video><span class="line"></span><span class="vline"></span><span id="camOv" class="ov">—</span></div>
   <div id="status" class="status empty" role="status">「測定開始」を押してスマホを傾けると、ここに傾きと寸勾配が出ます。</div>
-  <div class="readout"><span class="big" id="sun">—</span><small>寸勾配</small></div>
-  <div class="stats">
+  <div class="readout" data-measure-values hidden><span class="big" id="sun"></span><small>寸勾配</small></div>
+  <div class="stats" data-measure-values hidden>
     <div class="stat"><div class="k">角度</div><div class="v" id="deg">—</div></div>
     <div class="stat"><div class="k">勾配（％）</div><div class="v" id="pct">—</div></div>
     <div class="stat"><div class="k">1/◯（◯mで1m上がる）</div><div class="v" id="inv">—</div></div>
@@ -230,6 +230,7 @@ function measure(){
 }
 function render(){
   showMeasureActions();
+  document.querySelectorAll('[data-measure-values]').forEach(el=>el.hidden=false);
   const m=measure();const c=conv(m.deg);
   $('sun').textContent=f(c.sun,2);
   $('deg').textContent=f(c.deg,1)+'°';
@@ -347,7 +348,7 @@ $('table').innerHTML=rows.map(([n,d])=>{const c=conv(d);return'<tr><td>'+n+'</td
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <footer class="foot">
-  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
   <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
 </footer>
 </body>

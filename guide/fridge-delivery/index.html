@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px;min-height:44px}
 .logo img{width:32px;height:32px;display:block}
 nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
 nav a{padding-block:10px;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 4px)/0 3px no-repeat;transition:background-size .2s,color .2s}
@@ -107,11 +107,11 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
 
   <h2>ツールでやること</h2>
   <ol class="steps">
-    <li>冷蔵庫の幅・奥行き・高さを入れます。数字が分からなければ、「寸法の例を入れる」で400L前後の例（65×70×180）を入れて試せます。</li>
-    <li>「通り道」に、玄関から順に追加します。ドア・開口、廊下の曲がり角（L字）、階段（まっすぐ）、階段（折り返し・曲がり）、エレベーターから選べます。</li>
+    <li>冷蔵庫の幅・奥行き・高さを入れます。数字が分からなければ、「冷蔵庫（400L前後の例）65×70×180」を押して試せます。</li>
+    <li>「通り道を足す」でドア・出入り口、廊下の曲がり角（L字）、階段（まっすぐ）、階段（折り返し・曲がり）、エレベーターから選び、「通り道に足す」を押します。玄関から順に追加してください。</li>
     <li>結果は、○（通る）、△（余裕が足りない、または傾ける必要がある）、×（通らない）で出ます。×のときは、「幅があと◯cm足りません」と出ます。</li>
   </ol>
-  <p>「詳しい設定」の、手や養生のために空ける幅は、最初は10cmです。通り道の幅から合計で引くので、メーカーの「＋10cm」と同じ考え方です。立てたまま運ぶ設定も、最初からオンになっています。入力はこの端末のブラウザに残ります。</p>
+  <p>「手を入れたり壁を守るシート（養生）を付ける分の余裕（cm）」は、最初から見えている欄で、初期値は10cmです。通り道の幅から合計で引くので、メーカーの「＋10cm」と同じ考え方です。立てたまま運ぶ設定も、最初からオンになっています。入力はこの端末のブラウザに残ります。</p>
   <p>ただ、曲がりながら傾ける動きや、作業の人数までは入っていません。ツールの結果は目安にして、ギリギリのときは購入先へ寸法と経路を伝えてください。</p>
 
   <h2>ギリギリ・通らないとき</h2>
@@ -148,7 +148,7 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
   <div class="wrap">
     <a href="/about.html">運営者情報</a>
     <a href="/privacy.html">プライバシーポリシー</a>
-    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
+    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
     <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
   </div>
 </footer>

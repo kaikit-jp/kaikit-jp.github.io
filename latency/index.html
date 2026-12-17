@@ -104,6 +104,8 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 
 /* 共通部品の余白とページ内のリンク */
 .lead{color:var(--fg);margin:0 0 16px}
+.app>.lead{margin:0}
+.bar .note{font-size:14px;margin-bottom:8px}
 .top .home{text-decoration:underline;letter-spacing:normal}
 .btns{gap:10px}
 .btns>.btn{flex:1 1 160px;min-width:0;max-width:100%;overflow-wrap:anywhere}
@@ -115,14 +117,15 @@ main a,.info a{color:var(--ink);text-underline-offset:3px}
 
 <div class="app">
   <header class="top"><h1>Bluetooth遅延測定テスト</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
-  <p class="lead">Bluetoothの音の遅れを、有線との差でチェックします。まず有線イヤホンかスマホ本体のスピーカーで、音が聞こえるたびに画面の大きなボタンを押して測ってください。</p>
+  <p class="lead">Bluetoothの音の遅れを、有線との差でチェックします。「測定開始」を押し、音に合わせて大きなボタンを押してください。</p>
   <main class="main">
     <div class="bar">
-      <ol class="steps"><li id="step1" class="current">1回目：有線イヤホン（または本体スピーカー）で測る</li><li id="step2">2回目：Bluetoothにつなぎ替えて測る</li></ol>
-      <p class="note">最初の4回は聞くだけ。その後の16回は、音が聞こえるたびに大きなボタンを押します。音量は小さめから試してください。</p>
+      <ol class="steps"><li id="step1" class="current">有線イヤホンかスマホ本体のスピーカーで測る</li><li id="step2">Bluetoothにつなぎ替えて測る</li></ol>
+      <p class="note">最初の4回は聞くだけ。その後の16回は音に合わせて押します。音量は小さめから。</p>
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="40"></label>
       <button class="sub btn btn-secondary" id="stop" hidden>測定をやめる</button>
     </div>
+    <button class="tap btn btn-primary" id="tap">測定開始（1回目・有線）</button>
     <div class="meter" aria-live="polite">
       <p class="note">Bluetoothで増えた遅れ（2回目 − 1回目）</p>
       <p class="num"><b id="difference" class="none">―（未測定）</b><span>ms</span></p>
@@ -131,11 +134,13 @@ main a,.info a{color:var(--ink);text-underline-offset:3px}
       <p class="note">msは1000分の1秒です。差がプラスで大きいほど、1回目よりBluetoothで音が遅れて聞こえた目安です。指で押すタイミングのずれも含みます。</p>
       <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
-    <button class="tap btn btn-primary" id="tap">測定開始（1回目・有線）</button>
     <ol class="log" id="log"></ol>
   </main>
 </div>
 <section class="info">
+  <h2>結果を読むときの目安</h2>
+  <p>テレビの映像と音のタイミングを調べた国際的な勧告（ITU-R BT.1359-1）では、気づく人が出はじめるのは、音が映像より先に出るときで約45ms、音が遅れるときで約125msとされています。</p>
+  <p class="term">テレビの試験での目安です。ここで測る有線との差には、指で押すタイミングのずれも含みます。<a href="/guide/bluetooth-latency-measure/">Bluetoothの遅延の測り方と出典</a>、<a href="/guide/bluetooth-audio-sync/">Bluetoothの音ズレの直し方</a>も参考にしてください。</p>
   <h2>差が小さい・マイナスになったら</h2>
   <p>差が0に近ければ、今回の測定では有線との差が小さかったという読み方です。マイナスでもBluetoothのほうが速いとは断定できません。同じ姿勢と押し方で何度か測り直して比べてください。</p>
 <details class="more"><summary>Bluetoothだけで測れますか？</summary><p>今回の平均には指の反応時間も含まれます。有線か本体スピーカーで1回目を測り、Bluetoothでの2回目との差を比べてください。</p></details>
@@ -148,7 +153,7 @@ main a,.info a{color:var(--ink);text-underline-offset:3px}
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <footer class="foot">
-  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
   <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
 </footer>
 

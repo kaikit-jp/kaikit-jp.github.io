@@ -61,7 +61,8 @@ button:disabled{opacity:.35;cursor:default}
 /* タブ */
 
 /* 聴き比べ */
-.band{display:flex;align-items:baseline;justify-content:space-between}
+.band{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.band-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .band h2{font-size:28px;margin:0;font-weight:700;letter-spacing:.02em}
 .band .num{color:var(--sub);font-size:14px}
 .prog{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
@@ -182,7 +183,7 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;
   <section id="tab-ab" style="display:flex;flex-direction:column;gap:16px">
     <div id="wiz" style="display:flex;flex-direction:column;gap:16px">
       <p class="empty" id="progress-label">いま決める音域：1 / 5</p>
-      <div class="band"><h2 id="bandName">中音</h2><span class="num" id="bandHz">1kHz</span></div>
+      <div class="band"><div class="band-title"><h2 id="bandName">中音</h2><span class="term" id="bandHint">声や楽器の真ん中の音</span></div><span class="num" id="bandHz">1kHz</span></div>
       <div class="prog" id="prog"></div>
       <div class="ab" id="ab">
         <button id="bA" aria-pressed="false">A<small>を聴く</small></button>
@@ -230,6 +231,7 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;
   <h2>いつもの曲で仕上げる</h2>
   <p>聴き比べの結果は、曲やイヤホンでも変わります。いつもの曲で「自分で調整」を使って、気になるところを動かしてみてください。選んだ曲のファイルは端末の外へ送りません。</p>
   <p>音が変わるのはこのページの音だけです。ほかのアプリへの移し方は<a href="/guide/eq-settings/">イコライザー（EQ）の決め方</a>へ。</p>
+  <p>音域ごとの音や調整の目安は、<a href="/guide/eq-frequency-chart/">イコライザーの周波数早見表</a>を見てみてください。</p>
   <h2>ほかの音も確かめたいときに</h2>
   <p>音の出る側は<a href="/check/">スピーカーチェック</a>、聞こえる音の高さの範囲は<a href="/sweep/">スピーカー周波数テスト</a>で確かめられます。</p>
   <h2>よくある質問</h2>
@@ -242,7 +244,7 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--num);font-size:12px;
 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
-<footer class="foot"><a href="/#tools">ツール一覧に戻る</a><a href="#howto">使い方</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援（OFUSE）</a><span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・自動化の実績</a></span></footer>
+<footer class="foot"><a href="/#tools">ツール一覧に戻る</a><a href="#howto">使い方</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a><span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・自動化の実績</a></span></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="demo.js"></script>
@@ -479,6 +481,7 @@ function render() {
   const b = wizBand();
   $('progress-label').textContent = `いま決める音域：${step + 1} / ${WIZ.length}（聴き比べ ${search.round + 1} / ${ROUNDS}）`;
   $('bandName').textContent = b.name; $('bandHz').textContent = hzLabel(b.hz) + 'Hz';
+  $('bandHint').textContent = { low: 'ドラムやベースの重さ', lmid: '声や楽器の厚み', mid: '声や楽器の真ん中の音', hmid: '声や楽器の輪郭', high: 'シンバルなどのシャリシャリ感' }[b.key];
   $('prog').innerHTML = WIZ.map((_, i) => `<i><b style="width:${i < step ? 100 : i === step ? search.round / ROUNDS * 100 : 0}%"></b></i>`).join('');
   for (const w of ['A', 'B']) $('b' + w).setAttribute('aria-pressed', playing && listening === w);
   $('choose').disabled = !(playing && listening);

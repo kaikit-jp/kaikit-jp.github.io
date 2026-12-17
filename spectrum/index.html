@@ -130,6 +130,7 @@ main a,.info a{color:var(--ink);text-underline-offset:3px}
 
 <section class="card">
   <h2>ビビり音を比べるコツ</h2>
+  <p>原因を探す手順は、<a href="/guide/speaker-rattle/">スピーカーのビビリ音の原因と探し方</a>を見てみてください。</p>
   <ul class="howto">
     <li>車なら、気になる音が出る曲やだんだん高くなる音を流して、音が鳴る場所の近くにスマホを置きます。</li>
     <li>比較グラフは横が音の高さ、縦がマイクに入った強さです。同じ高さで対策後の線が下がったかを見ます。</li>
@@ -231,7 +232,7 @@ function drawCmp(){
   const lo=-110,hi=-20;
   g.fillStyle=theme('bg');g.fillRect(0,0,W,H);
   g.strokeStyle=theme('line');g.fillStyle=theme('sub');g.font=(11*r)+'px sans-serif';g.lineWidth=1;
-  ticks().forEach(f=>{const x=L+pw*Math.log(f/fmin)/Math.log(fmax/fmin);g.beginPath();g.moveTo(x,T);g.lineTo(x,T+ph);g.stroke();g.fillText(fmtHz(f),x-12*r,H-6*r)});
+  ticks().forEach(f=>{const x=L+pw*Math.log(f/fmin)/Math.log(fmax/fmin);g.beginPath();g.moveTo(x,T);g.lineTo(x,T+ph);g.stroke();const label=fmtHz(f),w=g.measureText(label).width;g.fillText(label,Math.max(L,Math.min(x-w/2,W-w-4*r)),H-6*r)});
   for(let d=-100;d<=-20;d+=20){const y=T+ph*(1-(d-lo)/(hi-lo));g.beginPath();g.moveTo(L,y);g.lineTo(L+pw,y);g.stroke();g.fillText(d+'dB',2*r,y+4*r)}
   function line(m,col,w){if(!m)return;const s=m.spec,n=s.length;g.strokeStyle=col;g.lineWidth=w*r;g.beginPath();let first=true;
     for(let x=0;x<=pw;x+=1){const f=fmin*Math.pow(fmax/fmin,x/pw);const b=Math.round(f/(m.sr/2)*n);if(b<1||b>=n)continue;
@@ -279,7 +280,7 @@ drawCmp();
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <footer class="foot">
-  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
   <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
 </footer>
 </body>

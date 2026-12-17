@@ -93,7 +93,8 @@ h2{font-size:13px;color:var(--sub);font-weight:500;margin:0}
 .pads .btn-secondary{background:transparent;border:2px solid var(--fg);color:var(--fg)}
 .pads .btn[aria-pressed="true"]{background:var(--fg);color:var(--bg);animation:none;box-shadow:0 3px 0 rgba(0,0,0,.28)}
 .seg{gap:8px;background:none;padding:0}.seg button{min-height:44px;border:2px solid var(--fg);color:var(--fg)}
-.seg button[aria-pressed="true"]{border-color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.seg button[aria-pressed="true"]{border-color:var(--ink);background:var(--fg);color:var(--bg);text-decoration:none}
+.pads.phase-pads{grid-template-columns:1fr}
 input[type=range]{min-height:44px}.phase h2{font-size:17px;font-weight:700;color:var(--fg)}
 .info .rel a{min-height:44px;box-sizing:border-box;text-decoration:underline}
 </style>
@@ -116,8 +117,8 @@ input[type=range]{min-height:44px}.phase h2{font-size:17px;font-weight:700;color
       </div>
     </section>
     <section class="phase">
-      <h2>位相（＋−の配線の向き）チェック</h2>
-      <p class="lead">片方の＋−が逆につながると、音が真ん中にまとまらず、低音が薄くなることがあるので聴き比べます。左右のスピーカーの中央で、正相は音が真ん中にまとまり、逆相は左右に広がって聞こえるのがOKの目安です。</p>
+      <h2>位相（スピーカーケーブルの＋と−の向き）チェック</h2>
+      <p class="lead">片方のスピーカーの＋と−が逆につながっていると、音が真ん中にまとまらず、低音も薄くなります。左右のスピーカーの真ん中で下の2つを聴き比べてください。「正相」が真ん中から、「逆相」が左右に広がって聞こえれば、配線は合っています。反対に聞こえたら、どちらかの＋と−が逆かもしれません。</p>
       <p class="hint">鳴らす音：ザーッという音は左右の聞こえ方、低音だけなら低い音の違いを比べられます。</p>
       <div class="seg" id="tone" role="group" aria-label="鳴らす音">
         <button aria-pressed="true" data-low="0">ザーッという音（ノイズ）</button>
@@ -125,11 +126,11 @@ input[type=range]{min-height:44px}.phase h2{font-size:17px;font-weight:700;color
       </div>
     <section>
       <h2>左右のつなぎ方が合っているか聴き比べる</h2>
-      <div class="pads two">
+      <div class="pads phase-pads">
         <button class="btn btn-secondary" data-m="in" aria-pressed="false">正相（ふつうの配線）を再生</button>
         <button class="btn btn-secondary" data-m="inv" aria-pressed="false">逆相（片側を反転）を再生</button>
+        <button class="btn btn-secondary" data-m="both" aria-pressed="false">左右いっしょに再生</button>
       </div>
-      <div class="pads"><button class="btn btn-secondary" data-m="both" aria-pressed="false">左右いっしょに再生</button></div>
     </section>
     </section>
   </div>
@@ -150,7 +151,7 @@ input[type=range]{min-height:44px}.phase h2{font-size:17px;font-weight:700;color
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <footer class="foot">
-  <a href="/#tools">ツール一覧に戻る</a><a href="#howto">使い方</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援（OFUSE）</a>
+  <a href="/#tools">ツール一覧に戻る</a><a href="#howto">使い方</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
   <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・自動化の実績</a></span>
 </footer>
 

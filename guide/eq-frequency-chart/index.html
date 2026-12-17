@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px;min-height:44px}
 .logo img{width:32px;height:32px;display:block}
 nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
 nav a{padding-block:10px;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 4px)/0 3px no-repeat;transition:background-size .2s,color .2s}
@@ -115,18 +115,18 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
   <h2>困りごとから探す</h2>
   <p>「どれを下げたらいいか分からない」ときは、下の表から、近い症状の場所を探してください。スピーカーEQの「自分で調整」にある6つのボタンは、このあたりを動かす設定です。数字はEQの目安で、ボタンを押すたびに少しずつ効きが強くなります。</p>
   <table>
-    <thead><tr><th>困りごと</th><th>動かす場所</th><th>EQの設定</th></tr></thead>
+    <thead><tr><th>「自分で調整」のボタン名</th><th>動かす場所</th><th>EQの設定</th></tr></thead>
     <tbody>
-      <tr><td>こもる</td><td>中低音（250Hz）、中高音（3.5kHz）</td><td>中低音−2、中高音＋1 dB</td></tr>
-      <tr><td>声が遠い</td><td>中音（1kHz）、中高音（3.5kHz）</td><td>中音＋1.5、中高音＋1 dB</td></tr>
-      <tr><td>耳に刺さる</td><td>中高音（3.5kHz）、高音（10kHz）</td><td>中高音−2、高音−1 dB</td></tr>
-      <tr><td>高音がきつい</td><td>高音（10kHz）</td><td>高音−2 dB</td></tr>
-      <tr><td>低音が足りない</td><td>低音（100Hz）</td><td>低音＋2 dB</td></tr>
-      <tr><td>低音が多い</td><td>低音（100Hz）、中低音（250Hz）</td><td>両方−1.5 dB</td></tr>
+      <tr><td>こもって聞こえる（中低音−2・中高音＋1）</td><td>中低音（250Hz）、中高音（3.5kHz）</td><td>中低音−2、中高音＋1 dB</td></tr>
+      <tr><td>声が遠い（中音＋1.5・中高音＋1）</td><td>中音（1kHz）、中高音（3.5kHz）</td><td>中音＋1.5、中高音＋1 dB</td></tr>
+      <tr><td>耳に刺さる（中高音−2・高音−1）</td><td>中高音（3.5kHz）、高音（10kHz）</td><td>中高音−2、高音−1 dB</td></tr>
+      <tr><td>高音がきつい（高音−2）</td><td>高音（10kHz）</td><td>高音−2 dB</td></tr>
+      <tr><td>低音が足りない（低音＋2）</td><td>低音（100Hz）</td><td>低音＋2 dB</td></tr>
+      <tr><td>低音が多い（低音・中低音−1.5）</td><td>低音（100Hz）、中低音（250Hz）</td><td>両方−1.5 dB</td></tr>
     </tbody>
   </table>
   <p>こもるときは、足りなく感じる高音を上げる前に、低音側を少し下げて比べます。スピーカーEQのこの動かし方は、低音の上げすぎでこもる、という上の解説と同じ向きです。</p>
-  <p>スピーカーEQの5つの帯域は、低音100Hz・中低音250Hz・中音1kHz・中高音3.5kHz・高音10kHzです。結果の「設定一覧」は、31Hzから16kHzまでの10か所の数字で出ます。</p>
+  <p>スピーカーEQの5つの帯域は、低音100Hz・中低音250Hz・中音1kHz・中高音3.5kHz・高音10kHzです。「結果とコピー」の「数字の一覧をコピー」では、31Hzから16kHzまでの10か所の数字が出ます。</p>
 
   <h2>数字が分かったあとは</h2>
   <p>早見表で場所が分かっても、何dB動かすかは、聴いてみないと決まりません。スピーカーEQなら、AとBを聴き比べて、好みの方を選ぶだけで数字が出ます。使い方と、ほかのアプリへの移し方は<a href="/guide/eq-settings/">イコライザー（EQ）の決め方</a>にまとめています。</p>
@@ -155,7 +155,7 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
   <div class="wrap">
     <a href="/about.html">運営者情報</a>
     <a href="/privacy.html">プライバシーポリシー</a>
-    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
+    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
     <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
   </div>
 </footer>

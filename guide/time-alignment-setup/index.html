@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px;min-height:44px}
 .logo img{width:32px;height:32px;display:block}
 nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
 nav a{padding-block:10px;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 4px)/0 3px no-repeat;transition:background-size .2s,color .2s}
@@ -100,7 +100,7 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
 
   <h2>2. ツールに入れて、msを出す</h2>
   <p>「距離（cm）」の欄に、測った数字を入れます。名前は書き換えられるので、スピーカーの数が違うなら「スピーカーを追加」で増やしてください。入れた数字は、この端末のブラウザに残ります。</p>
-  <p>「計算する」を押すと、スピーカーごとに「遅らせる ms」と「補正距離」が出ます。いちばん遠いスピーカーが基準で、0msです。</p>
+  <p>「計算する」を押すと、スピーカーごとに「遅らせる時間」と「補正距離（距離の差）」が出ます。いちばん遠いスピーカーが基準で、0msです。</p>
   <p>下の表は、架空の数字の例です。</p>
   <table>
     <thead><tr><th>スピーカー</th><th>測った距離</th><th>遅らせる</th><th>補正距離</th></tr></thead>
@@ -117,11 +117,11 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
   <h2>3. 機器に入れる</h2>
   <p>入れ方は機種で違うので、説明書で欄の名前を確認してください。大きく分けて、次の3つです。</p>
   <ul>
-    <li><b>ms（時間）で入れる機種：</b>「遅らせる」の数字を入れます。</li>
+    <li><b>ms（時間）で入れる機種：</b>「遅らせる時間」の数字を入れます。</li>
     <li><b>距離で入れる機種：</b>「実測距離」の欄に測った距離、「補正距離」の欄に結果の補正距離を入れます。</li>
-    <li><b>サンプル数で入れる機種：</b>結果の「サンプル数」を使います。「詳しい設定」で、機器のサンプリング周波数に合わせてください。</li>
+    <li><b>サンプル数で入れる機種：</b>結果の「サンプル数」を使います。「気温・サンプリング周波数を変える」を開いて、機器のサンプリング周波数に合わせてください。</li>
   </ul>
-  <p>ナビと外付けのプロセッサーの両方に入れると、同じスピーカーを二重に遅らせることになります。どちらか一方にしてください。</p>
+  <p>ナビ（カーナビ）とプロセッサー（DSP：音を調整する外付けの機器）の両方に入れると、同じスピーカーを二重に遅らせることになります。どちらか一方にしてください。</p>
 
   <h2>4. 最後は耳で確かめる</h2>
   <p>計算はスピーカーの「位置」から出した数字です。実際の音は、ドアの中や窓で反射もするので、ぴったり計算どおりにはなりません。ここからは耳で仕上げます。</p>
@@ -158,7 +158,7 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
   <div class="wrap">
     <a href="/about.html">運営者情報</a>
     <a href="/privacy.html">プライバシーポリシー</a>
-    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
+    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
     <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
   </div>
 </footer>

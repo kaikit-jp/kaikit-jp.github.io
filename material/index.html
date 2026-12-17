@@ -42,7 +42,9 @@ main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-lef
 .card h2{font-size:1.1rem;margin:0 0 .6em}
 label{display:block;font-size:.85rem;color:var(--sub);margin:.4em 0 .2em}
 input,select{width:100%;min-height:44px;font-size:1rem;padding:10px 12px;border:1px solid var(--sub);border-radius:10px;background:var(--bg);color:var(--fg);font-family:inherit}
-input::placeholder{color:var(--sub);opacity:.7;font-weight:400}
+input,select{background:#fff}
+@media (prefers-color-scheme:dark){input,select{background:var(--bg)}}
+input::placeholder{color:var(--sub);opacity:.55;font-weight:400}
 input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -249,7 +251,7 @@ calc();
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <footer class="foot">
-  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
   <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
 </footer>
 </body>

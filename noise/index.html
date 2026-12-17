@@ -80,6 +80,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 }
 
 .big{font-size:4.5rem}.stats{grid-template-columns:repeat(4,1fr);gap:6px}.stat{padding:8px}.stat .v{font-size:1rem}.readout small{color:var(--sub)}
+.big.empty{font-size:14px;font-weight:400;line-height:1.6}
+.big.empty+small{display:none}
 .stat{background:none;border:0;border-radius:0;padding:8px 0}
 .stats{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
 @media(min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -105,7 +107,7 @@ main a,.info a{color:var(--ink);text-underline-offset:3px}
     <button id="reset" class="sub btn btn-secondary" type="button">記録をリセット</button>
   </div>
   <p class="btn-note">測定を始めると「測定をやめる」を押せます。</p>
-  <div class="readout" style="text-align:center"><span class="big" id="now">—</span><small>dB（参考値）</small></div>
+  <div class="readout" style="text-align:center"><span class="big empty" id="now">まだ測っていません</span><small>dB（参考値）</small></div>
   <div class="empty" id="level" style="text-align:center;color:var(--sub);margin-top:4px">測定を始めると、ここに音の大きさが出ます</div>
   <div class="stats">
     <div class="stat"><div class="k">最大</div><div class="v" id="max">—</div></div>
@@ -165,6 +167,7 @@ function tick(){
   const v=10*Math.log10(p+1e-20)+off();
   const shown=Math.max(0,v);
   $('now').textContent=shown.toFixed(1);
+  $('now').classList.remove('empty');
   $('level').textContent=label(shown);
   $('level').style.color='var(--sub)';
   maxV=Math.max(maxV,shown);minV=Math.min(minV,shown);sumP+=Math.pow(10,shown/10);cnt++;
@@ -200,7 +203,7 @@ async function start(){
   msg('');$('start').disabled=true;$('stop').disabled=false;
 }
 function stop(){clearInterval(timer);timer=0;if(stream)stream.getTracks().forEach(t=>t.stop());if(ctx)ctx.close();ctx=null;$('start').disabled=false;$('stop').disabled=true}
-function reset(){hist=[];maxV=-Infinity;minV=Infinity;sumP=0;cnt=0;t0=performance.now();['max','min','leq','dur'].forEach(i=>$(i).textContent='—');graph()}
+function reset(){hist=[];maxV=-Infinity;minV=Infinity;sumP=0;cnt=0;t0=performance.now();$('now').textContent='まだ測っていません';$('now').classList.add('empty');$('level').textContent='測定を始めると、ここに音の大きさが出ます';['max','min','leq','dur'].forEach(i=>$(i).textContent='—');graph()}
 $('start').onclick=start;$('stop').onclick=stop;$('reset').onclick=reset;
 $('off').addEventListener('input',()=>{try{localStorage.setItem(offKey,$('off').value)}catch(e){}});
 $('offReset').onclick=()=>{$('off').value=DEF_OFF;try{localStorage.removeItem(offKey)}catch(e){}};
@@ -215,7 +218,7 @@ graph();
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <footer class="foot">
-  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">運営を応援する（外部）</a>
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
   <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
 </footer>
 </body>
