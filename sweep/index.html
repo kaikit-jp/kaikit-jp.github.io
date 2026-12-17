@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>スピーカー周波数テスト｜低音から高音まで聞こえ方を試す | KAIKIT</title>
+<title>スピーカー周波数テスト｜低音が出ないときの確認に｜KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
 <meta name="description" content="20〜20,000 Hzを低い音から順に再生し、今の機器と音量で聞こえた範囲を記録できます。決めた高さの音を続けて再生することもできます。">
-<meta property="og:title" content="スピーカー周波数テスト">
+<meta property="og:title" content="スピーカー周波数テスト｜低音が出ないときの確認に｜KAIKIT">
 <meta property="og:description" content="20〜20,000 Hzを低い音から順に再生し、今の機器と音量で聞こえた範囲を記録できます。決めた高さの音を続けて再生することもできます。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit.net/sweep/">
@@ -18,6 +18,7 @@
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
 <style>
 :root{
   --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
@@ -103,18 +104,30 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
 .more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
 .tone{padding-top:8px;border-top:0}.tone section{margin-top:12px}.sub{background:var(--fill);color:var(--fg)}.main>section h2{margin:0;font-size:16px}
+.top{gap:8px;flex-wrap:wrap}.top .home{flex-shrink:0}
+.pads{align-items:start}.pads>div{min-width:0}.pads .btn{width:100%;box-sizing:border-box;height:auto;min-height:120px;padding:12px 8px}
+.pads .btn-secondary,.tone .btn-secondary{background:transparent;color:var(--fg);border:2px solid var(--fg)}
+.pads .btn-secondary:disabled{background:transparent;color:var(--sub);border:2px dashed var(--sub);box-shadow:none}
+.pads .btn-secondary.set{border-style:solid;border-color:var(--ink)}
+.pads b{font-size:22px}.pads .btn-note{font-size:13px}
+.btn.btn-primary{background:var(--fg);color:var(--bg);border:2px solid var(--fg)}
+.tone-controls button{border:2px solid var(--fg);background:transparent}
+input[type=range]{min-height:44px}.info .rel a{min-height:44px;box-sizing:border-box;text-decoration:underline}
 </style>
 </head>
 <body>
 
 <div class="app">
   <header class="top"><h1>スピーカー周波数テスト</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+  <p class="lead">スピーカーがどの高さの音まで出せるか、今の機器・音量・聴く場所で聞こえる範囲を確かめます。「再生」を押すと、20秒かけて20〜20,000Hzへ音が上がっていきます。</p>
+  <ol class="steps"><li>音量を小さめにして「再生（20秒）」を押す。</li><li>聞こえ始めたら「① 聞こえ始めたら押す」を押す。</li><li>聞こえなくなったら「② 聞こえなくなったら押す」を押す。</li></ol>
   <main class="main">
     <div class="bar">
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="30"></label>
     </div>
     <section>
-      <h2>低い音から高い音へ順に再生（20秒）</h2>
+      <h2>低い音から高い音へ、20秒で上がっていきます</h2>
+      <p class="empty">周波数（Hz）は音の高さです。数字が大きいほど高い音です。</p>
       <p class="hz"><span id="hz">20</span><small>Hz</small></p>
       <div>
         <div class="scale" id="scale"><i id="fill"></i></div>
@@ -122,30 +135,35 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
       </div>
     </section>
     <section>
-      <button class="play" id="play">再生</button>
+      <p class="btn-note">聞こえなくても音量は上げないでください。</p>
+      <button class="play btn btn-primary" id="play">再生（20秒）</button>
       <div class="pads">
-        <button id="lo" disabled><span>① 聞こえたら記録</span><b>—</b></button>
-        <button id="hi" disabled><span>② 聞こえなくなったら記録</span><b>—</b></button>
+        <div><button class="btn btn-secondary" id="lo" disabled aria-describedby="lo-note"><span>① 聞こえ始めたら押す</span><b>未記録</b></button><p class="btn-note" id="lo-note">再生すると押せます。</p></div>
+        <div><button class="btn btn-secondary" id="hi" disabled aria-describedby="hi-note"><span>② 聞こえなくなったら押す</span><b>未記録</b></button><p class="btn-note" id="hi-note">再生して①を押すと押せます。</p></div>
       </div>
+      <p class="empty" id="range-note" aria-live="polite">①と②を押すと、ここに聞こえた範囲が出ます。</p>
     </section>
-    <details class="more tone"><summary id="tone-label">決めた高さの音を続けて再生</summary>
+    <details class="more tone"><summary id="tone-label">好きな高さの音を鳴らし続ける</summary>
     <section aria-labelledby="tone-label">
       <p class="hz"><span id="tone-hz">1,000</span><small>Hz</small></p>
       <div class="tone-controls">
-        <button id="tone-down" aria-label="半音下げる">−</button>
+        <button id="tone-down" aria-label="1段下げる">−</button>
         <input id="tone-freq" type="range" min="0" max="1000" step="any" value="566.3233348" aria-label="音の高さ" aria-valuetext="1,000 Hz">
-        <button id="tone-up" aria-label="半音上げる">+</button>
+        <button id="tone-up" aria-label="1段上げる">+</button>
       </div>
-      <button class="play sub" id="tone-play" aria-pressed="false">再生</button>
+      <button class="play btn btn-secondary" id="tone-play" aria-pressed="false">再生</button>
     </section>
     </details>
   </main>
 </div>
 <section class="info" id="howto">
-  <h2>記録した範囲の読み方</h2>
+  <h2>記録した数字の見方</h2>
   <p>2つの数字は、今の機器・音量・聴く場所で聞こえた範囲です。部屋の響きでも変わるため、スピーカー単体の性能を示す数字ではありません。</p>
-  <p>小さな音量で試し、聞こえなくても音量を上げないでください。</p>
   <h2>ほかに気になる音があれば</h2>
+  <p>物がビリビリ鳴ったら<a href="/rattle/">ビビり音チェック</a>で高さを絞り、左右の違いは<a href="/check/">スピーカーチェック</a>で試せます。</p>
+  <h2>よくある質問</h2>
+  <details class="more"><summary>記録した数字がスピーカーの性能ですか？</summary><p>今の機器と音量、聴く場所で聞こえた範囲です。耳の聞こえ方や部屋の響きも含むので、スピーカー単体の性能ではありません。</p></details>
+  <details class="more"><summary>同じ高さの音を鳴らし続けられますか？</summary><p>「好きな高さの音を鳴らし続ける」を開き、音の高さを合わせて再生してください。</p></details>
   <ul class="rel"><li><a href="/rattle/">物がビリビリ鳴ったら：ビビり音チェック</a></li><li><a href="/check/">左右が気になったら：スピーカーチェック</a></li><li><a href="/eq/">音の好みを調整する：スピーカーEQ</a></li></ul>
 </section>
 <div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
@@ -200,8 +218,9 @@ function start() {
   t0 = t;
   marks.lo = marks.hi = null;
   document.querySelectorAll('.scale b').forEach(b => b.remove());
-  ['lo', 'hi'].forEach(k => { $(k).disabled = k === 'hi'; $(k).classList.remove('set'); $(k).querySelector('b').textContent = '—'; });
+  ['lo', 'hi'].forEach(k => { $(k).disabled = k === 'hi'; $(k).classList.remove('set'); $(k).querySelector('b').textContent = '未記録'; });
   $('play').textContent = '停止';
+  updateNotes();
   tick();
 }
 
@@ -214,7 +233,8 @@ function stop() {
     osc = null;
   }
   $('lo').disabled = $('hi').disabled = true;
-  $('play').textContent = '再生';
+  $('play').textContent = '再生（20秒）';
+  updateNotes();
 }
 
 function setTone(f) {
@@ -275,6 +295,16 @@ function mark(k) {
   let b = $('scale').querySelector('.' + k);
   if (!b) { b = document.createElement('b'); b.className = k; $('scale').append(b); }
   b.style.left = pos(now);
+  updateNotes();
+}
+
+// 音の処理は変えず、現在の記録状態と押せない理由を表示する
+function updateNotes() {
+  $('lo-note').hidden = !$('lo').disabled;
+  $('hi-note').hidden = !$('hi').disabled;
+  $('lo-note').textContent = osc ? '②を記録済みです。再生し直すと押せます。' : '再生すると押せます。';
+  $('hi-note').textContent = osc ? '①を押すと押せます。' : '再生して①を押すと押せます。';
+  $('range-note').textContent = marks.lo !== null && marks.hi !== null ? `聞こえた範囲：${fmt(marks.lo)}〜${fmt(marks.hi)} Hz` : marks.lo !== null ? '聞こえ始めを記録しました。再生中に②を押すと、聞こえた範囲が出ます。' : '①と②を押すと、ここに聞こえた範囲が出ます。';
 }
 
 $('play').addEventListener('click', () => osc ? stop() : start());

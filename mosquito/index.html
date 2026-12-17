@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>モスキート音テスト｜高い音がどこまで聞こえるか試す | KAIKIT</title>
+<title>モスキート音テスト｜耳年齢をチェック｜KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="8,000 Hzから高い音を順に試し、聞こえた一番高い音を確認できます。結果は端末やイヤホン、音量でも変わります。">
-<meta property="og:title" content="モスキート音テスト">
-<meta property="og:description" content="8,000 Hzから高い音を順に試し、聞こえた一番高い音を確認できます。結果は端末やイヤホン、音量でも変わります。">
+<meta name="description" content="8,000Hzから高い音を順に試すモスキート音テスト。聞こえた一番高い音から耳年齢の目安を見られます。イヤホンやヘッドホンで試してください。">
+<meta property="og:title" content="モスキート音テスト｜耳年齢をチェック｜KAIKIT">
+<meta property="og:description" content="8,000Hzから高い音を順に試すモスキート音テスト。聞こえた一番高い音から耳年齢の目安を見られます。イヤホンやヘッドホンで試してください。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit.net/mosquito/">
 <meta property="og:url" content="https://kaikit.net/mosquito/">
@@ -18,6 +18,7 @@
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
 <style>
 :root{
   --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
@@ -94,12 +95,22 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
 .more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
 .more{grid-column:1/-1}.more .seg{margin-top:12px}.age{font-size:13px;color:var(--sub)}.pads button.sub{height:48px;font-size:15px;grid-column:1/-1}.meter h2{margin:0;font-size:15px;font-weight:500}
+[hidden]{display:none!important}
+.top{gap:8px;flex-wrap:wrap}.top .home{flex-shrink:0}
+.seg{gap:8px;background:none;padding:0}.seg button{min-height:44px;border:2px solid var(--fg);color:var(--fg)}
+.seg button[aria-pressed="true"]{border-color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.pads .btn-secondary{background:transparent;color:var(--fg);border:2px solid var(--fg)}
+.pads .btn-primary{border:2px solid var(--fg)}
+input[type=range]{min-height:44px}.ears{grid-column:1/-1;display:grid;gap:8px}
+.info .rel a{min-height:44px;box-sizing:border-box;text-decoration:underline}
 </style>
 </head>
 <body>
 
 <div class="app">
-  <header class="top"><h1>モスキート音テスト</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+  <header class="top"><h1>耳年齢をチェック（モスキート音）</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+  <p class="lead">高い音がどこまで聞こえるかを試し、耳年齢の目安を見ます。「試しはじめる」を押し、聞こえる間は「聞こえる」、聞こえなくなったら「聞こえない」を押してください。</p>
+  <p class="empty">イヤホンかヘッドホンをおすすめします。スマホのスピーカーでは高い音が出にくいことがあります。</p>
   <main class="main">
     <div class="bar">
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="30"></label>
@@ -107,29 +118,37 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
     <div class="meter" aria-live="polite">
       <h2 id="result-label">聞こえた一番高い音</h2>
       <p class="num"><b id="hz">—</b>Hz</p>
-      <p class="age" id="age" hidden>年代の目安：<span id="age-value"></span><span id="age-note" hidden>。端末・イヤホン・音量で変わり、年齢を判定するものではありません。</span></p>
-      <p class="note" id="note">試すと、ここに結果が出ます</p>
+      <p class="age" id="age" hidden>耳年齢の目安：<span id="age-value"></span><span id="age-note" hidden>。端末・イヤホン・音量で変わります。</span></p>
+      <p class="age-note">病院の検査ではなく、目安です。</p>
+      <p class="note empty" id="note">試すと、ここに結果が出ます</p>
+      <p class="empty">周波数（Hz）は音の高さです。数字が大きいほど高い音です。</p>
       <div class="scale" aria-hidden="true"><i id="fill"></i></div>
     </div>
     <div class="pads">
-      <button id="start">再生</button>
-      <button id="yes" hidden>聞こえる</button>
-      <button id="no" hidden>聞こえない</button>
-      <button class="sub" id="stop" hidden>停止</button>
+      <p class="btn-note" style="grid-column:1/-1">小さめの音量で試してください。聞こえなくても音量は上げないでください。</p>
+      <button class="btn btn-primary" id="start">試しはじめる</button>
+      <button class="btn btn-secondary" id="yes" hidden>聞こえる</button>
+      <button class="btn btn-secondary" id="no" hidden>聞こえない</button>
+      <button class="sub btn btn-secondary" id="stop" hidden>試すのをやめる</button>
     </div>
-    <details class="more"><summary>詳しい設定（片耳ずつ試す）</summary>
+    <section class="ears" aria-label="片耳ずつ試す">
+      <p class="empty">再生する耳（イヤホン・ヘッドホン用）</p>
       <div class="seg" id="ear" role="group" aria-label="再生する耳">
         <button class="sub" aria-pressed="true" data-ear="both">両耳</button>
         <button class="sub" aria-pressed="false" data-ear="L">左耳</button>
         <button class="sub" aria-pressed="false" data-ear="R">右耳</button>
       </div>
-    </details>
+    </section>
   </main>
 </div>
 <section class="info">
-  <h2>高い音を試すとき</h2>
-  <p>小さな音量で試し、聞こえなくても音量を上げないでください。医療機関の聴力検査の代わりにはなりません。</p>
+  <h2>結果の見方</h2>
+  <p>「聞こえる」と答えた一番高い音を表示します。「聞こえない」を押すと結果に進み、試した上限まで聞こえたときも終了します。</p>
   <h2>低い音も試したいときは</h2>
+  <p>低音から高音までの範囲は<a href="/sweep/">スピーカー周波数テスト</a>、左右の出力は<a href="/check/">スピーカーチェック</a>で確かめられます。</p>
+  <h2>よくある質問</h2>
+  <details class="more"><summary>聞こえないのは耳のせいですか？</summary><p>再生する機器によって、出せる音の高さは違います。この結果だけで耳の状態は分かりません。聞こえ方が気になるときは耳鼻科で相談してください。</p></details>
+  <details class="more"><summary>片耳ずつ試せますか？</summary><p>イヤホンかヘッドホンを使い、「再生する耳」で左耳か右耳を選んでください。</p></details>
   <ul class="rel"><li><a href="/sweep/">スピーカー周波数テストで試す</a></li></ul>
 </section>
 <div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
@@ -193,7 +212,7 @@ function show() {
   const k = done ? steps.indexOf(heard) : i;
   $('fill').style.width = (k < 0 ? 0 : (k + 1) / steps.length * 100) + '%';
   $('start').hidden = !done; $('yes').hidden = $('no').hidden = done;
-  $('start').textContent = ran ? '再生（最初から）' : '再生';
+  $('start').textContent = ran ? '最初からやり直す' : '試しはじめる';
   $('stop').hidden = done;
 }
 

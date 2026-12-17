@@ -6,9 +6,9 @@
 <title>マイクテスト｜声を拾うか確かめて5秒録音で聴き返す | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="マイクが声を拾っているか、メーターで確認できます。5秒録音して、自分の声を聴き返せます。">
-<meta property="og:title" content="マイクテスト">
-<meta property="og:description" content="マイクが声を拾っているか、メーターで確認できます。5秒録音して、自分の声を聴き返せます。">
+<meta name="description" content="パソコン・スマホで、マイクが声を拾っているかメーターで確認できます。5秒録音して、自分の声を聴き返せます。">
+<meta property="og:title" content="マイクテスト｜声を拾うか確かめて5秒録音で聴き返す | KAIKIT">
+<meta property="og:description" content="パソコン・スマホで、マイクが声を拾っているかメーターで確認できます。5秒録音して、自分の声を聴き返せます。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit.net/mic/">
 <meta property="og:url" content="https://kaikit.net/mic/">
@@ -18,6 +18,7 @@
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
 <style>
 :root{
   --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615; --warn:#c42a1d;
@@ -36,7 +37,6 @@ section{gap:12px}
 .top h1{font-size:15px;margin:0;font-weight:700}
 .top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em}
 .top a img{display:block;width:24px;height:24px}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 h2{font-size:13px;color:var(--sub);font-weight:500;margin:0}
 [hidden]{display:none!important}
@@ -103,34 +103,53 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--fill);border
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
 .meter.off{padding:18px 20px}.meter.off .live{display:flex}.meter.off .track,.meter.off .band{display:none}.meter.off .state{color:var(--sub);font-size:18px}
 .start{flex:none;min-height:52px;background:var(--accent);color:var(--on-accent);border:1px solid var(--ring)}
-.sub{padding:10px 14px;border:1px solid var(--line);border-radius:10px}
 .pads button.sub{background:transparent;font-size:18px;height:72px;border:1px solid var(--line)}
+
+*,*::before,*::after{box-sizing:border-box}
+.main>*{min-width:0}
+.meter,.meter.off{height:auto;min-height:108px;background:none;border:0;border-radius:0;padding:12px 0}
+.meter.off .state{font-size:16px;font-weight:400;line-height:1.6}
+.pads{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.pads button.btn{height:auto;min-height:72px;font-size:18px;background:transparent;color:var(--fg);border:2px solid var(--fg);border-radius:12px}
+.pads button.btn[aria-pressed="true"]{background:var(--fg);color:var(--bg);box-shadow:none}
+.pads button.btn:disabled{border:2px dashed var(--sub);color:var(--sub);opacity:1}
+.start.btn{background:var(--fg);color:var(--bg);border:2px solid var(--fg)}
+
+/* 共通部品の余白とページ内のリンク */
+.lead{color:var(--fg);margin:0 0 16px}
+.top .home{text-decoration:underline;letter-spacing:normal}
+.btns{gap:10px}
+.btns>.btn{flex:1 1 160px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.btn-note{margin-top:8px}
+main a,.info a{color:var(--ink);text-underline-offset:3px}
 </style>
 </head>
 <body>
 
 <main class="app">
   <header class="top"><h1>マイクテスト</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+  <p class="lead">マイクに声が入るか、メーターで確かめられます。まず「マイクをオンにする」を押してマイクの使用を許可し、声を出してみてください。</p>
   <div class="main">
     <div class="bar" id="bar" hidden><label for="dev">使用するマイク</label><select id="dev" aria-label="使用するマイク"></select></div>
     <section>
-      <button class="start" id="start">マイクをオン</button>
+      <button class="start btn btn-primary" id="start">マイクをオンにする</button>
       <div class="meter off" id="meter">
         <div class="live">
-          <p class="state" id="state">マイクがオフです</p>
+          <p class="state" id="state" role="status">マイクがオフです。上のボタンでオンにします</p>
           <div class="track"><div class="lv" id="lv"></div><div class="pk" id="pk"></div></div>
           <div class="band"></div>
         </div>
       </div>
-      <button id="stop" class="sub" hidden>停止</button>
+      <button id="stop" class="sub btn btn-secondary" hidden>マイクをオフにする</button>
       <p class="msg" id="msg" role="status"></p>
     </section>
     <section id="recording" hidden>
-      <h2>5秒録音して聴き返す</h2>
+      <h2>5秒録音して聴き返す</h2><p class="note">録音が終わると自動で再生します。再生音量は小さめにしてください。</p>
       <div class="pads">
-        <button id="rec" class="sub" aria-pressed="false">5秒録音</button>
-        <button id="play" class="sub" aria-pressed="false" disabled>再生</button>
+        <button id="rec" class="sub btn btn-secondary" aria-pressed="false">5秒録音する</button>
+        <button id="play" class="sub btn btn-secondary" aria-pressed="false" disabled>録音を再生</button>
       </div>
+      <p class="btn-note">5秒録音すると「録音を再生」を押せます。</p>
     </section>
   </div>
 </main>
@@ -140,6 +159,9 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--fill);border
   <p>録音は5秒後に自動で再生されます。音声は端末の外へ送らず、ページを閉じると消えます。</p>
   <h2>音の出方も確かめたいときは</h2>
   <ul class="rel"><li><a href="/check/">スピーカーの左右を確かめる</a></li><li><a href="/latency/">Bluetoothの音の遅れを比べる</a></li></ul>
+<details class="more"><summary>マイクが複数あるときは？</summary><p>マイクをオンにすると「使用するマイク」が出ます。使いたいマイクを選び、声を出してメーターが動くか確かめてください。</p></details>
+<details class="more"><summary>録った声をもう一度聴けますか？</summary><p>録音のあとに「録音を再生」を押してください。このページで録った声を聴き返せます。</p></details>
+<p>音の高さごとの変化は<a href="/spectrum/">スマホのスペクトラムアナライザー</a>、周囲の音の大きさは<a href="/noise/">騒音の目安</a>で比べられます。</p>
 </section>
 <div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
 <!-- ツール下 -->
@@ -156,10 +178,10 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--fill);border
 const $ = id => document.getElementById(id);
 const SEC = 5;                      // 録音の長さ（秒）
 const LO = -55, OK = -30, HI = -2;  // ピーク dBFS：無音 / 小さい / ちょうどいい / 大きい
-const NAMES = ['ほぼ無音', '入力が小さめ', '目安の範囲', '入力が大きめ'];
+const NAMES = ['声がほぼ入っていません', '小さめ', 'ちょうどいい', '大きめ'];
 const ERR = {
-  NotAllowedError: 'マイクが許可されていません', SecurityError: 'マイクが許可されていません',
-  NotFoundError: 'マイクが見つかりません', OverconstrainedError: 'マイクが見つかりません',
+  NotAllowedError: 'マイクの許可がありません。ブラウザの設定で許可してください', SecurityError: 'マイクの許可がありません。ブラウザの設定で許可してください',
+  NotFoundError: 'マイクが見つかりません。つながっているか確認してください', OverconstrainedError: 'マイクが見つかりません。つながっているか確認してください',
   NotReadableError: 'マイクを使えません。ほかのアプリで使用中でないか確認してください'
 };
 const pos = db => Math.max(0, Math.min(1, (db + 60) / 60)); // -60〜0dB を 0〜1 に
@@ -188,7 +210,7 @@ function say(t) { $('msg').textContent = t; }
 
 async function start(id) {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
-    return say(window.isSecureContext ? 'このブラウザではマイクを使えません' : 'アドレスがhttpsで始まるページで開いてください');
+    return say(window.isSecureContext ? 'このブラウザではマイクを使えません' : 'ブラウザのアドレス欄が「https://」で始まる形で、このページを開き直してください');
   init(); ctx.resume();
   off();
   say('');
@@ -210,7 +232,7 @@ async function start(id) {
 
 function off() {
   if (rec) endRec(false);
-  $('state').textContent = 'マイクがオフです';
+  $('state').textContent = 'マイクがオフです。上のボタンでオンにします';
   $('start').hidden = false; $('stop').hidden = true; $('recording').hidden = true;
   if (!stream) return;
   stream.getTracks().forEach(t => t.stop());
@@ -244,26 +266,26 @@ function tick() {
 function stopPlay() {
   if (!player) return;
   player.onended = null; player.stop(); player = null;
-  $('play').textContent = '再生'; $('play').setAttribute('aria-pressed', false);
+  $('play').textContent = '録音を再生'; $('play').setAttribute('aria-pressed', false);
 }
 
 function play() {
   stopPlay();
   player = ctx.createBufferSource(); player.buffer = take; player.connect(ctx.destination);
   player.onended = stopPlay; player.start();
-  $('play').textContent = '停止'; $('play').setAttribute('aria-pressed', true);
+  $('play').textContent = '録音の再生をやめる'; $('play').setAttribute('aria-pressed', true);
 }
 
 async function beginRec() {
   stopPlay();
   if (!stream && !(await start())) return;
   rec = [];
-  $('rec').textContent = '停止'; $('rec').setAttribute('aria-pressed', true);
+  $('rec').textContent = '録音をやめる'; $('rec').setAttribute('aria-pressed', true);
 }
 
 function endRec(listen = true) {
   const chunks = rec; rec = null;
-  $('rec').textContent = '5秒録音'; $('rec').setAttribute('aria-pressed', false); $('rec').style.setProperty('--p', 0);
+  $('rec').textContent = '5秒録音する'; $('rec').setAttribute('aria-pressed', false); $('rec').style.setProperty('--p', 0);
   const n = chunks.reduce((a, c) => a + c.length, 0);
   if (!n) return;
   take = ctx.createBuffer(1, n, ctx.sampleRate);

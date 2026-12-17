@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bluetooth遅延テスト｜有線と比べて音の遅れを確かめる | KAIKIT</title>
+<title>Bluetooth遅延測定テスト｜有線と音の遅れを比べる | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
 <meta name="description" content="有線とBluetoothで音に合わせてタップし、音の遅れの差をmsで比べられます。1回目と2回目を順に測定します。">
-<meta property="og:title" content="Bluetooth遅延テスト">
+<meta property="og:title" content="Bluetooth遅延測定テスト｜有線と音の遅れを比べる | KAIKIT">
 <meta property="og:description" content="有線とBluetoothで音に合わせてタップし、音の遅れの差をmsで比べられます。1回目と2回目を順に測定します。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit.net/latency/">
@@ -18,6 +18,7 @@
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
 <style>
 :root{
   --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
@@ -35,7 +36,6 @@ body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-tap
 .top h1{font-size:15px;margin:0;font-weight:700}
 .top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em}
 .top a img{display:block;width:24px;height:24px}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* 音量 */
@@ -94,35 +94,53 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 .info details p{color:var(--sub)}
 .info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
-.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
-.bar{display:block}.sub{padding:8px 12px;border:1px solid var(--line);border-radius:10px}.steps{margin:0 0 12px;padding-left:1.5em;font-size:14px}.steps .current{font-weight:700;color:var(--ink)}
+.bar{display:block}.steps{margin:0 0 12px;padding-left:1.5em;font-size:14px}.steps .current{font-weight:700;color:var(--ink)}
 [hidden]{display:none!important}
+.num b.none{font-size:24px;color:var(--sub);letter-spacing:normal}
+.log li{flex-wrap:wrap}
+.tap.btn{height:220px;font-size:24px}
+.tap.btn.on{background:var(--fg);color:var(--bg)}
+@media(min-width:900px){.tap.btn{height:300px}}
+
+/* 共通部品の余白とページ内のリンク */
+.lead{color:var(--fg);margin:0 0 16px}
+.top .home{text-decoration:underline;letter-spacing:normal}
+.btns{gap:10px}
+.btns>.btn{flex:1 1 160px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.btn-note{margin-top:8px}
+main a,.info a{color:var(--ink);text-underline-offset:3px}
 </style>
 </head>
 <body>
 
 <div class="app">
-  <header class="top"><h1>Bluetooth遅延テスト</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+  <header class="top"><h1>Bluetooth遅延測定テスト</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+  <p class="lead">Bluetoothの音の遅れを、有線との差でチェックします。まず有線イヤホンかスマホ本体のスピーカーで、音が聞こえるたびに画面の大きなボタンを押して測ってください。</p>
   <main class="main">
     <div class="bar">
       <ol class="steps"><li id="step1" class="current">1回目：有線イヤホン（または本体スピーカー）で測る</li><li id="step2">2回目：Bluetoothにつなぎ替えて測る</li></ol>
-      <details class="more"><summary>詳しい設定</summary><label class="vol">音量<input id="vol" type="range" min="0" max="100" value="40"></label></details>
-      <button class="sub" id="stop" hidden>停止</button>
+      <p class="note">最初の4回は聞くだけ。その後の16回は、音が聞こえるたびに大きなボタンを押します。音量は小さめから試してください。</p>
+      <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="40"></label>
+      <button class="sub btn btn-secondary" id="stop" hidden>測定をやめる</button>
     </div>
     <div class="meter" aria-live="polite">
       <p class="note">Bluetoothで増えた遅れ（2回目 − 1回目）</p>
-      <p class="num"><b id="difference" class="none">–</b>ms</p>
-      <p class="note" id="note">2回測ると、ここに差が出ます</p>
-      <p class="note">今回のタップ平均：<span id="ms">–</span> ms</p>
+      <p class="num"><b id="difference" class="none">―（未測定）</b><span>ms</span></p>
+      <p class="empty" id="note">2回測ると、ここに差が出ます</p>
+      <p class="note">今回の平均の遅れ：<span id="ms">–</span> ms</p>
+      <p class="note">msは1000分の1秒です。差がプラスで大きいほど、1回目よりBluetoothで音が遅れて聞こえた目安です。指で押すタイミングのずれも含みます。</p>
       <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
-    <button class="tap" id="tap">測定開始（1回目・有線）</button>
+    <button class="tap btn btn-primary" id="tap">測定開始（1回目・有線）</button>
     <ol class="log" id="log"></ol>
   </main>
 </div>
 <section class="info">
   <h2>差が小さい・マイナスになったら</h2>
-  <p>タップの反応時間も含む参考値です。同じ姿勢と押し方で測り直すと比べやすくなります。最初の4拍は聞くだけで、その後の16拍に合わせてタップします。</p>
+  <p>差が0に近ければ、今回の測定では有線との差が小さかったという読み方です。マイナスでもBluetoothのほうが速いとは断定できません。同じ姿勢と押し方で何度か測り直して比べてください。</p>
+<details class="more"><summary>Bluetoothだけで測れますか？</summary><p>今回の平均には指の反応時間も含まれます。有線か本体スピーカーで1回目を測り、Bluetoothでの2回目との差を比べてください。</p></details>
+<details class="more"><summary>「ばらつき」は何ですか？</summary><p>ボタンを押すタイミングがどれだけそろっていたかの目安です。小さいほど押すタイミングがそろっています。</p></details>
+<p>車のスピーカーの距離を合わせるなら<a href="/time-alignment/">タイムアライメント計算</a>、左右から音が出るかは<a href="/check/">スピーカーチェック</a>を使ってみてください。</p>
 </section>
 <div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
 <!-- ツール下 -->
@@ -220,22 +238,22 @@ function show() {
   const has = r && !run && !short;
   if (!run || !taps.some(x => x !== null)) {
     $('ms').textContent = has ? r.mean : '–'; $('ms').classList.toggle('none', !has);
-    $('note').textContent = run ? '聞こえるたびに1回ずつタップしてください' : short ? '有効なタップが8回未満でした。もう一度測ってみてください' : r ? 'ばらつき：±' + r.sd + ' ms' : 'まだ結果はありません。画面を離れた回は数えません';
+    $('note').textContent = run ? '最初の4回は聞くだけ。その後は音が聞こえるたびにここを押してください' : short ? '有効なタップが8回未満でした。もう一度測ってみてください' : r ? '押すタイミングのばらつき：±' + r.sd + ' ms' : 'まだ結果がありません';
   }
-  $('tap').textContent = run ? 'タップ' : results.length >= 2 ? '測定開始（1回目から測り直す）' : results.length === 1 ? '測定開始（2回目・Bluetooth）' : '測定開始（1回目・有線）';
+  $('tap').textContent = run ? '聞こえるたびに、ここをタップ' : results.length >= 2 ? '測定開始（1回目から測り直す）' : results.length === 1 ? '測定開始（2回目・Bluetooth）' : '測定開始（1回目・有線）';
   $('stop').hidden = !run;
   $('step1').classList.toggle('current', results.length === 0);
   $('step2').classList.toggle('current', results.length === 1);
   const paired = results.length >= 2;
   const difference = paired ? results[1].mean - results[0].mean : null;
-  $('difference').textContent = paired ? (difference > 0 ? '+' : '') + difference : '–';
+  $('difference').textContent = paired ? (difference > 0 ? '+' : '') + difference : '―（未測定）';
   $('difference').classList.toggle('none', !paired);
   if (!run && !short) $('note').textContent = paired ? '有線とBluetoothの比較結果' : results.length ? 'Bluetoothにつなぎ替えて、2回目を測定します' : '2回測ると、ここに差が出ます';
   $('tap').classList.toggle('on', run);
   if (run) [...$('dots').children].forEach(d => d.className = '');
   // 各回のタップ平均とばらつきを補足として表示
   $('log').innerHTML = results.map((x, i) =>
-    `<li><span>${i === 0 ? '有線／本体' : 'Bluetooth'} <b>${x.mean}</b> ms</span><span>ばらつき ±${x.sd} ms</span></li>`).join('');
+    `<li><span>${i === 0 ? '有線／本体' : 'Bluetooth'} <b>${x.mean}</b> ms</span><span>押すタイミングのばらつき ±${x.sd} ms</span></li>`).join('');
 }
 
 const pad = $('tap');

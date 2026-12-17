@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bluetoothイヤホンの遅延を自分で測る方法｜有線との差をmsで出す | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="Bluetoothイヤホンが遅れているかを、有線との差でmsにして測る方法。有線とBluetoothで1回ずつ測れて、結果の読み方と、何msから気になるかの目安も説明します。">
+<meta property="og:title" content="Bluetoothイヤホンの遅延を自分で測る方法">
+<meta property="og:description" content="Bluetoothイヤホンが遅れているかを、有線との差でmsにして測る方法。有線とBluetoothで1回ずつ測れて、結果の読み方と、何msから気になるかの目安も説明します。">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://kaikit.net/guide/bluetooth-latency-measure/">
+<meta property="og:url" content="https://kaikit.net/guide/bluetooth-latency-measure/">
+<meta property="og:image" content="https://kaikit.net/img/latency.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Bluetoothイヤホンの遅延を自分で測る方法","image":["https://kaikit.net/img/latency.jpg"],"datePublished":"2026-12-17T00:00:00+09:00","dateModified":"2026-12-17T00:00:00+09:00","author":{"@type":"Organization","name":"KAIKIT","url":"https://kaikit.net/about.html"}}</script>
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
+<style>
+:root{--bg:#fafaf9;--fg:#161615;--sub:#6f6f6c;--line:#e4e4e2;--fill:#efefed;--accent:#aaf80e;--ink:#3b7300;--on-accent:#161615}
+@media (prefers-color-scheme:dark){:root{--bg:#181817;--fg:#fbf9f5;--sub:#a3a39e;--line:#2f2f2c;--fill:#222220;--ink:#aaf80e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%;border-top:4px solid var(--accent)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo img{width:32px;height:32px;display:block}
+nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
+nav a{padding-block:10px;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 4px)/0 3px no-repeat;transition:background-size .2s,color .2s}
+nav a:hover{color:var(--fg);background-size:100% 3px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--sub)}
+footer a:hover{color:var(--fg)}
+footer .tip{color:var(--ink);font-weight:600}
+footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.post{max-width:680px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 72px;font-size:16px;line-height:1.9}
+.post h1{font-size:clamp(26px,5vw,36px);line-height:1.35;margin:0 0 12px;font-weight:800}
+.by{margin:0 0 32px;color:var(--sub);font-size:13px}
+.lead{font-size:17px}
+.post h2{font-size:clamp(19px,3vw,22px);line-height:1.45;margin:56px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
+.post p{margin:0 0 1.1em}
+.post p a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
+.ctawrap{margin:28px 0}
+.cta-unused{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:28px 0;padding:18px 22px;border-radius:14px;background:var(--accent);color:var(--on-accent);border:2px solid var(--on-accent);font-weight:700;font-size:17px;line-height:1.4;transition:transform .2s,box-shadow .2s}
+.cta::after{content:"→";font-size:20px}
+.cta:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--fg)}
+.more{font-weight:700}
+.more a::after{content:" →";color:var(--ink)}
+
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;margin:0 0 1.4em}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:0;white-space:nowrap}
+thead th{font-size:13px;color:var(--sub);font-weight:600}
+td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps{list-style:none;counter-reset:s;margin:0 0 1.4em;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:0 0 1.4em}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.3em;width:26px;height:30px;background:var(--accent);color:var(--on-accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-size:13px;font-weight:700;line-height:30px;text-align:center}
+figure{margin:16px 0 0}
+figure img{display:block;width:100%;max-width:360px;height:auto;border-radius:14px;border:1px solid var(--line)}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--fill);padding:.1em .4em;border-radius:4px;word-break:break-all}
+.post ul{margin:0 0 1.4em;padding-left:1.3em}
+.post li{margin:0 0 .5em}
+.post .src{font-size:14px;color:var(--sub)}
+.post .src a{text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="32" height="32">ツール一覧</a>
+  <nav><a href="/#guide">記事</a></nav>
+</header>
+
+<main class="wrap">
+<article class="post">
+  <h1>Bluetoothイヤホンの遅延を自分で測る方法</h1>
+  <p class="by"><time datetime="2026-12-17">公開日 2026年12月17日</time>　KAIKIT</p>
+  <p class="lead">遅れているのか、気のせいなのか。有線とBluetoothで1回ずつ「ピッ」に合わせてタップすると、Bluetoothで増えた遅れが、msの数字で出ます。</p>
+  <p>測るのに、特別な機材はいりません。スマホかパソコンのブラウザと、有線のイヤホン（なければ本体のスピーカー）があればOKです。</p>
+  <div class="ctawrap"><a class="btn btn-primary btn-wide" href="/latency/">Bluetooth遅延テストを開く</a></div>
+
+  <h2>測り方</h2>
+  <p>音が出るので、先に音量を小さめにしておいてください。画面の「詳しい設定」から音量を変えられます。</p>
+  <ol class="steps">
+    <li>「測定開始（1回目・有線）」を押します。1回目は、有線のイヤホンか、本体のスピーカーで聴きます。</li>
+    <li>「ピッ」が0.8秒ごとに鳴ります。最初の4回は聞くだけです。その後の16回は、聞こえるたびに画面をタップします。パソコンなら、スペースキーかEnterでもOKです。</li>
+    <li>終わったら、Bluetoothのイヤホンにつなぎ替えます。ボタンが「測定開始（2回目・Bluetooth）」に変わるので、同じように押して、同じようにタップします。</li>
+    <li>2回目が終わると、「Bluetoothで増えた遅れ」に、2回目から1回目を引いた数字が出ます。</li>
+  </ol>
+  <p>途中で別の画面に移ると、その回は数えません。有効なタップが8回に満たないときも、やり直しになります。</p>
+
+  <h2>なぜ2回測るの？</h2>
+  <p>タップは人の反応です。「聞こえてから指が動くまで」の時間も、数字に混ざります。</p>
+  <p>だから、有線とBluetoothで同じように2回測って、差を取ります。反応の時間はどちらにも入っているので、引き算でほぼ消えます。出てくるのは、Bluetoothに替えたことで増えた遅れです。</p>
+
+  <h2>結果の読み方</h2>
+  <p>大きく出る「+」の数字が、Bluetoothで増えた遅れ（ms）です。その下に、各回のタップ平均と「ばらつき」が出ます。ばらつきは、タップのタイミングが毎回どれくらいバラけたかです。</p>
+  <ul>
+    <li><b>ばらつきが小さい：</b>落ち着いて測れています。差の数字を信じやすいです。</li>
+    <li><b>ばらつきが大きい：</b>タップが安定していません。測り直してください。</li>
+    <li><b>差が小さい、またはマイナス：</b>ほとんど遅れていないか、反応の誤差のほうが大きいかです。同じ姿勢で、同じ押し方で、もう何回か測ってみてください。</li>
+  </ul>
+  <p>画面にあるとおり、タップの反応時間を含む参考値です。1回の数字で決めずに、何回か測って近いところを見ると安心です。</p>
+
+  <h2>何msなら気になるの？</h2>
+  <p>人によって違いますが、手がかりになる試験があります。テレビの映像と音のタイミングを調べた国際的な勧告（ITU-R BT.1359-1）では、気づく人が出はじめるのは、音が映像より先に出るときで約45ms、音が遅れるときで約125msとされています。平均で「許せない」と感じはじめるのは、先に出るときで約90ms、遅れるときで約185msです。</p>
+  <p>Bluetoothは、音が遅れるほうです。ただ、これはテレビ番組での試験の数字です。動画アプリには、遅れを見込んで映像を合わせるものもあるので、ツールの数字がそのまま画面とのズレになるとは限りません。</p>
+
+  <h2>この数字は、どこの遅れ？</h2>
+  <p>測っているのは、ブラウザで鳴らした「ピッ」の遅れです。動画アプリやゲームは別の経路で音を出すので、同じ数字になるとは限りません。</p>
+  <p>とはいえ、同じスマホ・同じイヤホンで、設定を変える前と後を比べるのには向いています。遅れが大きかったときの直し方は、こちらにまとめました。</p>
+  <p class="more"><a href="/guide/bluetooth-audio-sync/">動画やゲームで音がズレるときの直し方</a></p>
+
+  <h2>次に使う道具</h2>
+  <p class="more"><a href="/latency/">Bluetooth遅延テスト</a></p>
+  <p class="more"><a href="/check/">スピーカーの左右・位相の確認</a></p>
+  <p class="more"><a href="/eq/">スピーカーEQ（聴き比べで調整）</a></p>
+
+  <h2>参考</h2>
+  <p class="src">映像と音のタイミングの目安：<a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf" target="_blank" rel="noopener">ITU-R Recommendation BT.1359-1 “Relative timing of sound and vision for broadcasting”（1998）</a></p>
+
+</article>
+</main>
+
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer>
+  <div class="wrap">
+    <a href="/about.html">運営者情報</a>
+    <a href="/privacy.html">プライバシーポリシー</a>
+    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
+    <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+  </div>
+</footer>
+</body>
+</html>

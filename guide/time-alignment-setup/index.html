@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>カーオーディオのタイムアライメントの合わせ方｜距離からmsを出す | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="車のタイムアライメントを、どこを基準に、どう測って、何msを入れるかを順番に説明します。距離を入れると遅らせる時間が出る計算ツールにつながります。">
+<meta property="og:title" content="カーオーディオのタイムアライメントの合わせ方">
+<meta property="og:description" content="車のタイムアライメントを、どこを基準に、どう測って、何msを入れるかを順番に説明します。距離を入れると遅らせる時間が出る計算ツールにつながります。">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://kaikit.net/guide/time-alignment-setup/">
+<meta property="og:url" content="https://kaikit.net/guide/time-alignment-setup/">
+<meta property="og:image" content="https://kaikit.net/img/time-alignment.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"カーオーディオのタイムアライメントの合わせ方","image":["https://kaikit.net/img/time-alignment.jpg"],"datePublished":"2026-12-17T00:00:00+09:00","dateModified":"2026-12-17T00:00:00+09:00","author":{"@type":"Organization","name":"KAIKIT","url":"https://kaikit.net/about.html"}}</script>
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
+<style>
+:root{--bg:#fafaf9;--fg:#161615;--sub:#6f6f6c;--line:#e4e4e2;--fill:#efefed;--accent:#aaf80e;--ink:#3b7300;--on-accent:#161615}
+@media (prefers-color-scheme:dark){:root{--bg:#181817;--fg:#fbf9f5;--sub:#a3a39e;--line:#2f2f2c;--fill:#222220;--ink:#aaf80e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%;border-top:4px solid var(--accent)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo img{width:32px;height:32px;display:block}
+nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
+nav a{padding-block:10px;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 4px)/0 3px no-repeat;transition:background-size .2s,color .2s}
+nav a:hover{color:var(--fg);background-size:100% 3px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--sub)}
+footer a:hover{color:var(--fg)}
+footer .tip{color:var(--ink);font-weight:600}
+footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.post{max-width:680px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 72px;font-size:16px;line-height:1.9}
+.post h1{font-size:clamp(26px,5vw,36px);line-height:1.35;margin:0 0 12px;font-weight:800}
+.by{margin:0 0 32px;color:var(--sub);font-size:13px}
+.lead{font-size:17px}
+.post h2{font-size:clamp(19px,3vw,22px);line-height:1.45;margin:56px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
+.post p{margin:0 0 1.1em}
+.post p a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
+.ctawrap{margin:28px 0}
+.cta-unused{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:28px 0;padding:18px 22px;border-radius:14px;background:var(--accent);color:var(--on-accent);border:2px solid var(--on-accent);font-weight:700;font-size:17px;line-height:1.4;transition:transform .2s,box-shadow .2s}
+.cta::after{content:"→";font-size:20px}
+.cta:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--fg)}
+.more{font-weight:700}
+.more a::after{content:" →";color:var(--ink)}
+
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;margin:0 0 1.4em}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:0;white-space:nowrap}
+thead th{font-size:13px;color:var(--sub);font-weight:600}
+td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps{list-style:none;counter-reset:s;margin:0 0 1.4em;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:0 0 1.4em}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.3em;width:26px;height:30px;background:var(--accent);color:var(--on-accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-size:13px;font-weight:700;line-height:30px;text-align:center}
+figure{margin:16px 0 0}
+figure img{display:block;width:100%;max-width:360px;height:auto;border-radius:14px;border:1px solid var(--line)}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--fill);padding:.1em .4em;border-radius:4px;word-break:break-all}
+.post ul{margin:0 0 1.4em;padding-left:1.3em}
+.post li{margin:0 0 .5em}
+.post .src{font-size:14px;color:var(--sub)}
+.post .src a{text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="32" height="32">ツール一覧</a>
+  <nav><a href="/#guide">記事</a></nav>
+</header>
+
+<main class="wrap">
+<article class="post">
+  <h1>カーオーディオ タイムアライメントの合わせ方</h1>
+  <p class="by"><time datetime="2026-12-17">公開日 2026年12月17日</time>　KAIKIT</p>
+  <p class="lead">基準にするのは、いつも座る席の、両耳の真ん中です。そこから各スピーカーまでの距離を測って、いちばん遠いスピーカーを0msにします。近いスピーカーは、その差の分だけ遅らせます。</p>
+  <p>距離を入れれば、遅らせる時間（ms）が出ます。機器にそのまま入れられるように、補正距離も出します。</p>
+  <div class="ctawrap"><a class="btn btn-primary btn-wide" href="/time-alignment/">タイムアライメント計算を開く</a></div>
+
+  <h2>遅らせると、何がそろうの？</h2>
+  <p>音は、1msで約34cm進みます。車の中はスピーカーまでの距離がバラバラなので、同じ瞬間に鳴らしても、近いスピーカーの音が先に耳に着きます。たとえば距離が1m違えば、約2.9msの差です。</p>
+  <p>左右の音量の差は、バランスの調整で直せます。でも、届く時間のズレは音量では直りません。そこで、近いスピーカーの音をわざと遅らせて、全部が同時に耳へ着くようにします。</p>
+
+  <h2>1. 距離を測る</h2>
+  <p>座るのは、普段の運転姿勢です。シートの位置と背もたれの角度を変えたら、測り直しになります。</p>
+  <ul>
+    <li><b>測りはじめ：</b>両耳の真ん中。ヘッドレストの前にメジャーの端を固定すると測りやすいです。</li>
+    <li><b>測りおわり：</b>各スピーカーの中心。ツイーターは小さな丸の中心、ドアのスピーカーは真ん中の膨らみ（コーン）の中心です。</li>
+    <li><b>単位：</b>cmで十分です。1cmの違いは約0.03msなので、数cmの測り間違いは気にしなくてOKです。</li>
+  </ul>
+
+  <h2>2. ツールに入れて、msを出す</h2>
+  <p>「距離（cm）」の欄に、測った数字を入れます。名前は書き換えられるので、スピーカーの数が違うなら「スピーカーを追加」で増やしてください。入れた数字は、この端末のブラウザに残ります。</p>
+  <p>「計算する」を押すと、スピーカーごとに「遅らせる ms」と「補正距離」が出ます。いちばん遠いスピーカーが基準で、0msです。</p>
+  <p>下の表は、架空の数字の例です。</p>
+  <table>
+    <thead><tr><th>スピーカー</th><th>測った距離</th><th>遅らせる</th><th>補正距離</th></tr></thead>
+    <tbody>
+      <tr><td>左ツイーター</td><td>110 cm</td><td>1.16 ms</td><td>40 cm</td></tr>
+      <tr><td>右ツイーター</td><td>70 cm</td><td>2.33 ms</td><td>80 cm</td></tr>
+      <tr><td>左ドア</td><td>130 cm</td><td>0.58 ms</td><td>20 cm</td></tr>
+      <tr><td>右ドア</td><td>100 cm</td><td>1.45 ms</td><td>50 cm</td></tr>
+      <tr><td>サブウーファー</td><td>150 cm</td><td>0 ms（基準）</td><td>0 cm</td></tr>
+    </tbody>
+  </table>
+  <p>気温は、初期値の20℃のままで大丈夫です。0℃と30℃で比べても、1mあたり0.16msほどしか変わりません。</p>
+
+  <h2>3. 機器に入れる</h2>
+  <p>入れ方は機種で違うので、説明書で欄の名前を確認してください。大きく分けて、次の3つです。</p>
+  <ul>
+    <li><b>ms（時間）で入れる機種：</b>「遅らせる」の数字を入れます。</li>
+    <li><b>距離で入れる機種：</b>「実測距離」の欄に測った距離、「補正距離」の欄に結果の補正距離を入れます。</li>
+    <li><b>サンプル数で入れる機種：</b>結果の「サンプル数」を使います。「詳しい設定」で、機器のサンプリング周波数に合わせてください。</li>
+  </ul>
+  <p>ナビと外付けのプロセッサーの両方に入れると、同じスピーカーを二重に遅らせることになります。どちらか一方にしてください。</p>
+
+  <h2>4. 最後は耳で確かめる</h2>
+  <p>計算はスピーカーの「位置」から出した数字です。実際の音は、ドアの中や窓で反射もするので、ぴったり計算どおりにはなりません。ここからは耳で仕上げます。</p>
+  <p>ボーカルの曲を流して、声がダッシュボードの真ん中あたりに浮かんで聞こえるか確かめてください。右か左に寄るなら、寄っている側のスピーカーの遅延を少しだけ動かします。動かすのは1か所ずつ、少しずつです。</p>
+  <p>運転席に合わせると、助手席のバランスはその分ずれます。誰の席を優先するか、先に決めておくと迷いません。</p>
+
+  <h2>うっかりしやすいところ</h2>
+  <ul>
+    <li>シートを動かしたのに、測り直していない</li>
+    <li>mmとcmを取り違えて入れた（ツールはcmです）</li>
+    <li>基準のスピーカーまで、遅らせてしまった（いちばん遠いスピーカーは0msのままです）</li>
+    <li>ツイーターとドアのスピーカーに、同じ距離を入れた（別々に測ります）</li>
+  </ul>
+
+  <h2>次に使う道具</h2>
+  <p class="more"><a href="/time-alignment/">タイムアライメント計算</a></p>
+  <p class="more"><a href="/check/">スピーカーの左右・位相の確認</a></p>
+  <p class="more"><a href="/sweep/">スピーカーの音域をスイープで確かめる</a></p>
+
+  <h2>参考</h2>
+  <p class="src">音速の近似式（気温t℃で 331.5＋0.61t m/s）：<a href="https://www.maff.go.jp/j/nousin/noukan/eikyou_hyouka/attach/pdf/souon-12.pdf" target="_blank" rel="noopener">農林水産省「騒音」資料</a><br>
+  タイムアライメントのしくみ（近い側を遅らせて左右を同時に届ける、という考え方）：<a href="https://response.jp/article/2021/06/23/346983.html" target="_blank" rel="noopener">太田祥三「タイムアライメントの仕組みと効果」レスポンス、2021年6月23日</a><br>
+  遅らせる時間は、距離の差÷音速で計算しています（気温20℃の音速は約343.7m/s）。</p>
+
+</article>
+</main>
+
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer>
+  <div class="wrap">
+    <a href="/about.html">運営者情報</a>
+    <a href="/privacy.html">プライバシーポリシー</a>
+    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで応援</a>
+    <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">制作実績</a></span>
+  </div>
+</footer>
+</body>
+</html>

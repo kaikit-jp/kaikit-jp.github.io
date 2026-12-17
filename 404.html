@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ページが見つかりませんでした｜KAIKIT</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="お探しのページが見つかりませんでした。トップやカテゴリから道具を探してください。">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/ui.css">
+<style>
+:root{--bg:#fafaf9;--fg:#161615;--sub:#6f6f6c;--line:#e4e4e2;--fill:#efefed;--accent:#aaf80e;--ink:#3b7300}
+@media (prefers-color-scheme:dark){:root{--bg:#181817;--fg:#fbf9f5;--sub:#a3a39e;--line:#2f2f2c;--fill:#222220;--ink:#aaf80e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%;border-top:4px solid var(--accent)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo img{width:32px;height:32px;display:block}
+header nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
+header nav a{padding-block:10px}
+header nav a:hover{color:var(--fg)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--sub)}
+footer a:hover{color:var(--fg)}
+footer .tip{color:var(--ink);font-weight:600}
+footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
+.intro{padding-top:12px}
+.intro h1{margin:0 0 4px;font-size:16px;letter-spacing:.08em}
+.intro p{margin:0;color:var(--sub);font-size:14px}
+.sec{padding-block:28px 40px}
+.sec+.sec{border-top:1px solid var(--line)}
+.sec h2{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:14px;color:var(--sub)}
+.sec h2::before{content:"";width:4px;height:12px;background:var(--accent)}
+.categories{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.categories a{padding:6px 9px;border:1px solid var(--line);border-radius:6px;font-size:12px;white-space:nowrap}
+.categories a:hover{background:var(--fill)}
+.sec h3{margin:0 0 8px;font-size:17px;scroll-margin-top:16px}
+.grid+h3,.list+h3{margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.card{display:block;padding:14px 10px;border-bottom:1px solid var(--line)}
+.card b,.list b{display:block;font-size:16px}
+.card p,.list p{margin:4px 0 0;color:var(--sub);font-size:13px}
+.card:hover,.list a:hover{background:var(--fill)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list a{display:block;padding:14px 10px;border-bottom:1px solid var(--line)}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.sec{padding-block:24px 32px}.card{padding-inline:4px}.list a{padding-inline:4px}}
+
+.logo{min-height:44px}header nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.intro h1{font-size:clamp(26px,4vw,36px)}.intro p{max-width:44em;color:var(--fg);font-size:15px}
+.categories{gap:8px}.categories a{display:inline-flex;align-items:center;min-height:44px;padding:10px 12px;font-size:14px;border-radius:24px;border-color:var(--sub)}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid+h3{margin-top:32px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 4px rgba(0,0,0,.07)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.card-copy{min-width:0;padding-right:20px}.card b{font-size:16px;text-decoration:underline;text-underline-offset:3px}.card p{font-size:14px;line-height:1.6}.chevron{position:absolute;right:12px;bottom:14px;font-size:26px;line-height:1;color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0}.list li{min-width:0}.list a{height:100%;min-height:88px;border:1px solid var(--line);border-radius:12px;padding:16px 32px 16px 16px;position:relative}.list a::after{content:"›";position:absolute;right:12px;top:16px;font-size:24px;color:var(--ink)}.list b{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.grid,.list{grid-template-columns:1fr}.card{display:grid;grid-template-columns:112px minmax(0,1fr) 10px;align-items:center;gap:10px;padding:10px}.card img{width:112px}.card-copy{padding:0}.card b{font-size:15px}.card p{font-size:13px}.chevron{position:static}.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.not-found{padding-block:48px 72px;min-height:60vh}.not-found h1{font-size:clamp(24px,5vw,36px);line-height:1.4}.not-found p{max-width:40em}.not-found a{text-decoration:underline;text-underline-offset:4px}.error-code{color:var(--ink);font-weight:700}.category-links{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.category-links a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.category-links a:hover{background:var(--fill)}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="logo home" href="/"><img src="/img/logo/logo-128.png" alt="" width="32" height="32">KAIKIT</a><nav><a href="/#tools">ツール</a><a href="/#guide">記事</a></nav></header>
+<main class="wrap not-found">
+<p class="error-code">404</p>
+<h1>ページが見つかりませんでした</h1>
+<p>URLが変わったか、ページがなくなったようです。トップやカテゴリから、使いたい道具を探してみてください。</p>
+<p><a class="home" href="/">← トップへ戻る</a></p>
+<h2>カテゴリから探す</h2>
+<ul class="category-links"><li><a href="/#sound">音・スピーカー</a></li><li><a href="/#microphone">マイクで測る</a></li><li><a href="/#diy">現場・DIY</a></li><li><a href="/#life">暮らし</a></li><li><a href="/#image">画像</a></li><li><a href="/#guide">記事・使い方</a></li></ul>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/about.html">運営者情報</a>
+    <a href="/privacy.html">プライバシーポリシー</a>
+    <a href="mailto:support.kaikit@gmail.com">お問い合わせ</a>
+    <a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
+    <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化のご相談</a></span>
+  </div>
+</footer>
+</body>
+</html>

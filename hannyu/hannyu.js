@@ -11,11 +11,11 @@
     mattress: { dims: [97, 195, 20], upright: false }
   };
   const types = {
-    door: { name: 'ドア・開口', fields: ['幅', '高さ'], defaults: [80, 200] },
+    door: { name: 'ドア・出入り口', fields: ['幅', '高さ'], defaults: [80, 200] },
     corner: { name: '廊下の曲がり角（L字）', fields: ['手前の廊下幅', '曲がった先の廊下幅', '天井の高さ'], defaults: [100, 100, 240] },
-    straight: { name: '階段（まっすぐ）', fields: ['階段の幅', '頭上の高さ'], defaults: [90, 210] },
-    stairs: { name: '階段（折り返し・曲がり）', fields: ['階段の幅', '踊り場の奥行き', '頭上の高さ'], defaults: [100, 100, 210] },
-    elevator: { name: 'エレベーター', fields: ['扉の幅', '扉の高さ', 'かごの幅', 'かごの奥行き', 'かごの高さ'], defaults: [80, 200, 140, 120, 220] }
+    straight: { name: '階段（まっすぐ）', fields: ['階段の幅', '段の先から天井までの高さ'], defaults: [90, 210] },
+    stairs: { name: '階段（折り返し・曲がり）', fields: ['階段の幅', '踊り場（階段の途中の平らな所）の奥行き', '段の先から天井までの高さ'], defaults: [100, 100, 210] },
+    elevator: { name: 'エレベーター', fields: ['扉の幅', '扉の高さ', 'エレベーターの中の幅', 'エレベーターの中の奥行き', 'エレベーターの中の高さ'], defaults: [80, 200, 140, 120, 220] }
   };
   function orientations(dims, upright) {
     const axes = dims.map((v, i) => ({ v, name: ['幅', '奥行き', '高さ'][i], i })).sort((a, b) => a.v - b.v);
@@ -56,7 +56,7 @@
     if (!door.ok) return { ok: false, reason: '扉の開口が足りません。' };
     const W = width(v[2]), D = width(v[3]), H = v[4] + extra;
     const o = os.find(o => o.w <= W + EPS && o.L <= D + EPS && o.h <= H + EPS);
-    if (o) return { ok: true, text: `扉：${door.text}。かご内：${o.text}` };
+    if (o) return { ok: true, text: `扉：${door.text}。エレベーター内：${o.text}` };
     if (!upright) {
       // 奥行き・高さの平面で傾けた箱の投影が両方に収まる場合だけ候補にする。
       for (const candidate of os) {
@@ -65,17 +65,17 @@
           const t = i * Math.PI / 1800;
           const depth = candidate.L * Math.cos(t) + candidate.h * Math.sin(t);
           const height = candidate.L * Math.sin(t) + candidate.h * Math.cos(t);
-          if (depth <= D + EPS && height <= H + EPS) return { ok: true, possible: true, text: `かごの中で傾ける必要があります。扉：${door.text}` };
+          if (depth <= D + EPS && height <= H + EPS) return { ok: true, possible: true, text: `エレベーターの中で傾ける必要があります。扉：${door.text}` };
         }
       }
     }
-    return { ok: false, reason: 'かごの内寸が足りません。' };
+    return { ok: false, reason: 'エレベーター内の幅・奥行き・高さが足りません。' };
   }
   function judge(dims, upright, point, margin) {
     const normal = evaluate(dims, upright, point, margin);
     if (normal.ok) return { status: normal.possible ? '△' : '○', text: normal.text };
     const bare = evaluate(dims, upright, point, 0);
-    if (bare.ok) return { status: '△', text: `手や養生の余裕が足りません。${bare.text}` };
+    if (bare.ok) return { status: '△', text: `手や壁を守るシートの余裕が足りません。${bare.text}` };
     if (point.type === 'door' || point.type === 'straight') {
       const candidates = orientations(dims, upright).map(o => ({ o, w: Math.max(0, o.w - point.values[0]), h: Math.max(0, o.h - point.values[1]) })).sort((a, b) => Math.max(a.w, a.h) - Math.max(b.w, b.h));
       const best = candidates[0];
@@ -148,11 +148,12 @@
       box.append(row);
       if (point.type === 'door') { const note = document.createElement('p'); note.className = 'note'; note.textContent = 'ドアを開けて、ドアノブなど一番出っ張った所から反対側の枠まで測ります。'; box.append(note); }
       const result = document.createElement('p'); result.className = 'msg'; result.id = `point-result-${index}`; box.append(result);
-      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'sub'; remove.textContent = '削除'; remove.setAttribute('aria-label', `${index + 1}. ${point.name}を削除`);
+      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn btn-secondary'; remove.textContent = '削除'; remove.setAttribute('aria-label', `${index + 1}. ${point.name}を削除`);
       remove.onclick = () => { state.points.splice(index, 1); renderPoints(); calculate(); };
       box.append(remove); $('points').append(box);
     });
     $('add').disabled = state.points.length >= 50;
+    $('add-note').hidden = !$('add').disabled;
   }
   function renderItem() {
     ['item-width', 'item-depth', 'item-height'].forEach((id, i) => { $(id).value = state.dims[i] ?? ''; });
@@ -172,7 +173,7 @@
       const valid = validItem && point.values.every(positive);
       const result = valid ? judge(state.dims, state.upright, point, state.margin) : null;
       const el = $(`point-result-${i}`);
-      el.textContent = result ? result.status + ' ' + (result.status === '○' ? '通ります' : result.status === '△' ? (result.text.startsWith('手や') ? '手や養生の余裕が足りません' : 'かごの中で傾ける必要があります') : result.text.split('。')[0]) : '';
+      el.textContent = result ? result.status + ' ' + (result.status === '○' ? '通ります' : result.status === '△' ? (result.text.startsWith('手や') ? '手や壁を守るシートの余裕が足りません' : 'エレベーターの中で傾ける必要があります') : result.text.split('。')[0]) : '';
       if (result && result.status !== '×') {
         const li = document.createElement('li');
         li.textContent = point.name + '：' + result.text;
@@ -180,7 +181,7 @@
       }
       if (result) counts[result.status]++; else bad = true;
     });
-    $('conclusion').textContent = bad ? '品目と通り道の寸法を入れると、ここに結論が出ます' : counts['×'] ? '× 通らない箇所があります' : counts['△'] ? '△ ぎりぎり・確認が必要です' : '○ 全ての通り道を通ります';
+    $('conclusion').textContent = bad ? '寸法と通り道を入れると、通るかどうかがここに出ます' : counts['×'] ? '× 通らない箇所があります' : counts['△'] ? '△ ぎりぎり・確認が必要です' : '○ 全ての通り道を通ります';
     $('conclusion').classList.toggle('empty', bad);
     $('orientation-panel').hidden = !$('route-orientations').children.length;
     ['○', '△', '×'].forEach((symbol, i) => { $(`count-${i}`).textContent = counts[symbol] + 'か所'; });
@@ -191,6 +192,7 @@
       const preset = presets[state.preset];
       state.dims = preset.dims ? [...preset.dims] : [null, null, null];
       state.upright = preset.upright; renderItem(); calculate();
+      $('preset-message').textContent = button.textContent + ' cmを入力しました。実物の寸法に直してください。';
     };
   });
   ['item-width', 'item-depth', 'item-height'].forEach((id, i) => $(id).addEventListener('input', () => { state.dims[i] = $(id).value === '' ? null : Number($(id).value); calculate(); }));

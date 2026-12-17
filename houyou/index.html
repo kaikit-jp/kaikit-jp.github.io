@@ -18,6 +18,7 @@
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
 <style>
 :root{
   --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
@@ -79,24 +80,34 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 @media (max-width:480px){select{font-size:.85rem;padding-left:6px;padding-right:6px}}
 @media (min-width:900px){body>.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}.top h1{font-size:20px}.foot{max-width:720px}}
 .more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
+
+.btn.btn-secondary{background:transparent;color:var(--fg);border:2px solid var(--fg)}
+.btn:disabled{opacity:1;color:var(--sub);border:2px dashed var(--sub);background:transparent;box-shadow:none}
+.lead{color:var(--fg);margin:0 0 16px}
+input,select{min-height:44px}
+details.more>summary{color:var(--fg);padding:10px 0;font-size:15px}
+.row>*{min-width:0}.row{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
 </style>
 </head>
 <body>
 <header class="top"><h1>法要の年 計算</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
+<p class="lead">亡くなった日を入れると、四十九日や一周忌・三回忌がいつか分かります。</p>
+<p>一周忌は亡くなってから満1年後、三回忌は満2年後の命日です。亡くなったときを1回目と数えるためです。</p>
 <section class="card" aria-labelledby="tool-title">
   <h2 id="tool-title">亡くなった日から法要を調べる</h2>
   <div class="row">
     <div><label for="death">亡くなった日</label><input id="death" type="date" aria-describedby="input-note"></div>
 
   </div>
-  <p class="note" id="input-note">入力はこの端末のブラウザに保存されます。</p>
-  <details class="more"><summary>詳しい設定</summary>    <div class="count-field"><label for="count">数え方</label><select id="count">
+  <p class="note" id="input-note">亡くなった日を入れると、自動で下に法要の日付が出ます。</p>
+  <p class="note">入力はこの端末のブラウザに保存されます。</p>
+  <details class="more"><summary>数え方を変える（関西の一部）</summary>    <div class="count-field"><label for="count">数え方</label><select id="count">
       <option value="same">亡くなった日を1日目として数える</option>
       <option value="previous">亡くなった前日から数える（関西の一部）</option>
-    </select></div><p class="note">数え方の変更は初七日から百か日までに反映します。</p></details>
-  <div class="btns"><button class="sub" id="reset" type="button">入力を消す</button></div>
-  <div class="msg" id="message" role="status" aria-live="polite">亡くなった日を入れると、ここに法要の日付が出ます。</div>
+    </select></div><p class="note">地域で数え方が違います。分からなければ「亡くなった日を1日目」のままで、お寺やご家族に確認してください。変更は初七日から百か日までに反映します。</p></details>
+  <div class="btns"><button class="btn btn-secondary" id="reset" type="button">入力を消す</button></div>
+  <div class="empty" id="message" role="status" aria-live="polite">亡くなった日を入れると、ここに法要の日付が出ます。</div>
   <div id="output" hidden>
     <div class="stats"><div class="stat"><div class="k">次の法要（当日を含む）</div><div class="v" id="next-name">—</div></div><div class="stat"><div class="k">その日まで</div><div class="v" id="next-days">—</div></div></div>
     <p class="note" id="today-note"></p>
@@ -116,7 +127,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <section class="card"><h2>2026年・2027年の年忌法要 早見表</h2>
   <p>それぞれの年に年忌を迎える方の、亡くなった年をまとめました。例えば、2026年の三回忌は2024年（令和6年）に亡くなった方に当たります。</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="2026年・2027年の年忌法要早見表（横にスクロールできます）">
-    <table class="year-table"><thead><tr><th scope="col">回忌</th><th scope="col">2026年に当たる人<br>（亡くなった年）</th><th scope="col">2027年に当たる人<br>（亡くなった年）</th></tr></thead><tbody>
+    <table class="year-table"><thead><tr><th scope="col">回忌</th><th scope="col">2026年に法要をする人<br>（亡くなった年）</th><th scope="col">2027年に法要をする人<br>（亡くなった年）</th></tr></thead><tbody>
       <tr><th scope="row">一周忌</th><td>2025年（令和7年）</td><td>2026年（令和8年）</td></tr>
       <tr><th scope="row">三回忌</th><td>2024年（令和6年）</td><td>2025年（令和7年）</td></tr>
       <tr><th scope="row">七回忌</th><td>2020年（令和2年）</td><td>2021年（令和3年）</td></tr>
@@ -196,6 +207,10 @@ setInterval(calculate,60000);
 calculate();
 })();
 </script>
+<section class="card"><h2>よくある質問</h2>
+<details class="more"><summary>三回忌は3年後ですか？</summary><p>三回忌は満2年後の命日です。亡くなったときを1回目として数えます。</p></details>
+<details class="more"><summary>表示された日に法要をするのですか？</summary><p>一覧は数え方に沿った日付です。宗派や地域で違うことがあるので、実際の日取りはお寺とご家族に相談してください。</p></details>
+</section>
 </main>
 <div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
 <!-- ツール下 -->

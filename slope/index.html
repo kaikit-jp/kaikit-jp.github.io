@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>寸勾配の水平器（スマホで角度・勾配を測る）｜KAIKIT</title>
+<title>寸勾配・角度・％の換算とスマホ水平器｜KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="スマホで角度や寸勾配を測れる水平器。数字を入れて、寸勾配・角度・％を換算することもできます。">
+<meta name="description" content="寸勾配・角度・％を数字から換算。1〜10寸の早見表も見られます。スマホの水平器で屋根などの傾きを測ることもできます。">
 <link rel="canonical" href="https://kaikit.net/slope/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="寸勾配の水平器（スマホで角度・勾配を測る）｜KAIKIT">
-<meta property="og:description" content="スマホで角度や寸勾配を測れる水平器。数字を入れて、寸勾配・角度・％を換算することもできます。">
+<meta property="og:title" content="寸勾配・角度・％の換算とスマホ水平器｜KAIKIT">
+<meta property="og:description" content="寸勾配・角度・％を数字から換算。1〜10寸の早見表も見られます。スマホの水平器で屋根などの傾きを測ることもできます。">
+<meta property="og:image" content="https://kaikit.net/img/slope.jpg">
 <meta property="og:url" content="https://kaikit.net/slope/">
 <meta property="og:site_name" content="KAIKIT">
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
 <style>
 :root{
   --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
@@ -35,20 +37,24 @@ body>.top{max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inse
 .top h1{min-width:0}
 .top .home{flex-shrink:0}
 main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
-.lead{color:var(--sub);margin:0 0 1em}
+.lead{margin:0 0 1em}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
 .card h2{font-size:1.1rem;margin:0 0 .6em}
 label{display:block;font-size:.85rem;color:var(--sub);margin:.4em 0 .2em}
 input,select{width:100%;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg);font-family:inherit}
 input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-button{font-size:1rem;padding:12px 16px;border-radius:10px;border:1px solid var(--ring);background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:inherit;touch-action:manipulation}
-button.sub{background:transparent;color:var(--fg);border-color:var(--line)}
-button:disabled{opacity:.5;cursor:default}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:1;min-width:0;padding:10px 4px;font-size:.88rem;background:transparent;color:var(--fg);border-color:var(--line)}
-.tabs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--ring)}
+.tabbar{margin-bottom:12px;gap:8px}
+.method{margin:0;padding:0;border:0;min-width:0}
+.method legend{font-weight:700;margin-bottom:8px}
+.method-options{display:grid;gap:8px}
+.method-options button{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--sub);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.method-options button::before{content:'';width:18px;height:18px;flex:none;border:2px solid var(--sub);border-radius:50%}
+.method-options button[aria-pressed="true"]{border:2px solid var(--ink);font-weight:700}
+.method-options button[aria-pressed="true"]::before{border:6px solid var(--ink)}
+main a{color:var(--ink);text-underline-offset:3px}
+.faq p{margin:8px 0 0}
 .big{font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
 .big small{font-size:1rem;font-weight:600;color:var(--sub);margin-left:4px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
@@ -97,42 +103,43 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .cam .vline{position:absolute;top:calc(50% - 24px);height:48px;left:50%;width:2px;margin-left:-1px;background:var(--accent);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
 .cam .ov{position:absolute;left:8px;top:8px;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
 
-.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
 #convertCard input:not(.source){background:transparent;border-style:dashed}#convertCard input.source{border:2px solid var(--ink);background:var(--fill)}
 </style>
 </head>
 <body>
-<header class="top"><h1>寸勾配の水平器</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+<header class="top"><h1>寸勾配・角度の換算と水平器</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
-<div class="tabs" role="tablist" aria-label="使い方を選ぶ">
+<p class="lead">寸勾配は、屋根などの勾配（傾き）を表す言い方です。「寸」は長さの単位で、水平に10寸進んだときに何寸上がるかを表します。測るならスマホを面に当てて「測定開始」、換算するなら「数字から換算する」で数字を1つ入れてください。</p>
+<div class="tabbar" role="tablist" aria-label="使い方を選ぶ">
   <button id="viewMeasure" class="on" type="button" role="tab" aria-selected="true" aria-controls="measureCard">スマホで測る</button>
-  <button id="viewConvert" type="button" role="tab" aria-selected="false" aria-controls="convertCard">数字を換算する</button>
+  <button id="viewConvert" type="button" role="tab" aria-selected="false" aria-controls="convertCard">数字から換算する</button>
 </div>
 
 <section class="card" id="measureCard" role="tabpanel" aria-labelledby="viewMeasure">
-  <div class="tabs">
-    <button id="tabEdge" class="on" type="button">側面を当てる</button>
-    <button id="tabFlat" type="button">背面を置く</button>
-    <button id="tabCam" type="button">カメラで測る</button>
-  </div>
+  <fieldset class="method"><legend>測り方：</legend><div class="method-options">
+    <button id="tabEdge" class="on" type="button" aria-pressed="true">立てて測る（側面）</button>
+    <button id="tabFlat" type="button" aria-pressed="false">寝かせて測る（背面）</button>
+    <button id="tabCam" type="button" aria-pressed="false">カメラで測る</button>
+  </div></fieldset>
   <p class="note" id="modeNote">スマホを立てて、長い辺か短い辺を測りたい面に当ててください。</p>
   <div id="level" class="level edge"><span class="mark l"></span><span class="mark"></span><span class="mark r"></span><span id="bubble" class="bubble"></span></div>
   <div id="cam" class="cam" hidden><video id="video" playsinline muted></video><span class="line"></span><span class="vline"></span><span id="camOv" class="ov">—</span></div>
-  <div id="status" class="status">測定を始めると、ここに出ます</div>
+  <div id="status" class="status empty" role="status">「測定開始」を押してスマホを傾けると、ここに傾きと寸勾配が出ます。</div>
   <div class="readout"><span class="big" id="sun">—</span><small>寸勾配</small></div>
   <div class="stats">
     <div class="stat"><div class="k">角度</div><div class="v" id="deg">—</div></div>
     <div class="stat"><div class="k">勾配（％）</div><div class="v" id="pct">—</div></div>
-    <div class="stat"><div class="k">1/◯</div><div class="v" id="inv">—</div></div>
+    <div class="stat"><div class="k">1/◯（◯mで1m上がる）</div><div class="v" id="inv">—</div></div>
   </div>
   <div class="btns">
-    <button id="start" type="button">測定開始</button>
-    <button id="hold" class="sub" type="button" disabled hidden>ホールド</button>
-    <button id="zero" class="sub" type="button" disabled hidden>ゼロ合わせ</button>
-    <button id="unzero" class="sub" type="button" hidden>ゼロ解除</button>
+    <button id="start" class="btn btn-primary" type="button">測定開始</button>
+    <button id="hold" class="btn btn-secondary" type="button" disabled hidden>数字を止める</button>
+    <button id="zero" class="btn btn-secondary" type="button" disabled hidden>今の面を水平にする（ゼロ合わせ）</button>
+    <button id="unzero" class="btn btn-secondary" type="button" hidden>ゼロ合わせをやめる</button>
   </div>
   <div class="msg" id="msg"></div>
-  <details class="more"><summary>詳しい設定</summary><p class="note">水平器で確認した面に当てて「ゼロ合わせ」を押すと、その面を水平として測れます。</p></details>
+  <p class="btn-note" id="startNote" hidden>測定中です。センサーの値が届くと、数字を止めたりゼロ合わせしたりできます。</p>
+  <details class="more"><summary>ゼロ合わせの使い方</summary><p class="note">水平器で確認した面に当てて「今の面を水平にする（ゼロ合わせ）」を押すと、その面を水平として測れます。</p></details>
 </section>
 
 <section class="card" id="convertCard" role="tabpanel" aria-labelledby="viewConvert" hidden>
@@ -142,14 +149,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div><label for="cSun">寸勾配（寸）</label><input id="cSun" type="number" inputmode="decimal" step="any" placeholder="例 4"></div>
     <div><label for="cDeg">角度（°）</label><input id="cDeg" type="number" inputmode="decimal" step="any"></div>
     <div><label for="cPct">勾配（％）</label><input id="cPct" type="number" inputmode="decimal" step="any"></div>
-    <div><label for="cInv">1/◯</label><input id="cInv" type="number" inputmode="decimal" step="any"></div>
+    <div><label for="cInv">1/◯（◯mで1m上がる）</label><input id="cInv" type="number" inputmode="decimal" step="any"></div>
   </div>
   <div class="row" style="margin-top:6px">
-    <div><label for="cRun">水平距離（mm）</label><input id="cRun" type="number" inputmode="decimal" step="any" placeholder="例 910"></div>
-    <div><label for="cRise">立ち上がり（mm）</label><input id="cRise" type="text" readonly></div>
-    <div><label for="cHyp">斜辺の長さ（mm）</label><input id="cHyp" type="text" readonly></div>
+    <div><label for="cRun">水平の長さ（mm）</label><input id="cRun" type="number" inputmode="decimal" step="any" placeholder="例 910"></div>
+    <div><label for="cRise">上がる高さ（mm）</label><input id="cRise" type="text" readonly></div>
+    <div><label for="cHyp">斜めの長さ（mm）</label><input id="cHyp" type="text" readonly></div>
   </div>
-  <p class="note" id="convertEmpty">勾配か角度を入れると、ここに換算結果が出ます</p>
+  <p class="empty" id="convertEmpty">寸勾配・角度・％・1/◯のどれかを入れると、ほかの欄に換算結果が出ます。</p>
 </section>
 
 <section class="card">
@@ -158,18 +165,24 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <thead><tr><th>勾配</th><th class="num">角度</th><th class="num">％</th><th class="num">伸び率</th></tr></thead>
     <tbody id="table"></tbody>
   </table>
-  <p class="note">伸び率＝斜辺÷水平距離。屋根の伏図面積に掛けると実際の屋根面積の目安になります。</p>
+  <p class="note">伸び率は、斜めの長さ÷水平の長さです。屋根の伏図面積（真上から見た面積）に掛けると、実際の屋根面積の目安になります。</p>
 </section>
 
 <section class="card">
   <h2>面への当て方</h2>
   <ul class="howto">
-    <li>ケースの出っ張りを避け、垂木や野地板などのまっすぐな面に当てます。</li>
+    <li>ケースの出っ張りを避け、垂木（屋根の下地を支える木）や野地板（屋根の下地の板）などのまっすぐな面に当てます。</li>
     <li>10寸を超える急な面は、ゆるい角度から少しずつ傾けていくと、そのまま続けて測れます。</li>
-    <li>カメラで合わせるときは、屋根を真横（妻側）から見ると正しい角度になります。斜めから見ると、実際と違う角度に写ります。</li>
+    <li>カメラで合わせるときは、妻側（屋根が三角に見える側）から真横に見てください。斜めから見ると、実際と違う角度に写ります。</li>
     <li>スマホの測定には誤差があるため、仕上がりの検査には専用の測定器を使ってください。</li>
   </ul>
 </section>
+
+<section class="faq" aria-label="よくある質問">
+<details class="more"><summary>4寸勾配は何度ですか？</summary><p>水平に10進むと4上がる傾きで、40％、約21.8度です。「数字から換算する」でも確かめられます。</p></details>
+<details class="more"><summary>スマホはどこを面に当てますか？</summary><p>側面を当てるなら「立てて測る（側面）」、背面を置くなら「寝かせて測る（背面）」を選びます。面に当てられないときは、カメラで屋根の線に合わせる方法もあります。</p></details>
+</section>
+<p>材料の量も調べるなら、<a href="/material/">クロス・床材の必要量計算</a>や<a href="/concrete/">モルタル・コンクリートの量計算</a>を使ってください。</p>
 
 <script>
 (function(){
@@ -227,7 +240,7 @@ function render(){
   else{const r=lvl.clientWidth/2-26;$('bubble').style.transform='translate('+(m.bx*r)+'px,'+(m.by*r)+'px)'}
   if(mode==='cam')$('camOv').textContent=f(c.sun,2)+'寸 ／ '+f(c.deg,1)+'°';
   const st=$('status');
-  if(hold){st.textContent='ホールド中';st.className='status'}
+  if(hold){st.textContent='数字を止めています';st.className='status'}
   else if(c.deg<0.1){st.textContent='水平（0.1°以内）';st.className='status lv'}
   else{st.textContent='傾き '+f(c.deg,1)+'°';st.className='status'}
 }
@@ -253,12 +266,12 @@ async function start(){
   if(typeof DeviceMotionEvent==='undefined'){msg('このブラウザは傾きセンサーに対応していません。スマホのブラウザで開いてください。');return}
   // Androidは断られても実際は値が来ることがあるので、まず聞いてみる
   window.addEventListener('devicemotion',onMotion);
-  running=true;$('start').textContent='測定中';$('start').disabled=true;
+  running=true;$('start').textContent='測定中';$('start').disabled=true;$('startNote').hidden=false;
   setTimeout(()=>{if(!got)msg(denied
     ?'ブラウザがセンサーを止めています。アドレスバー左のアイコン（またはブラウザの設定 →「サイトの設定」）で「モーションセンサー」を許可して、ページを開き直してください。'
     :'センサーの値が届いていません。スマホで開いているか、アドレスが https になっているか確認してください。パソコンでは測れません。')},1500);
 }
-const notes={edge:'スマホを立てて、長い辺か短い辺を測りたい面に当ててください。',flat:'スマホの背面を測りたい面に置いてください。どの向きに傾いていても、一番きつい傾きを表示します。',cam:'スマホを縦に持って、屋根を真横から映します。画面の線が屋根の線と重なるようにスマホを傾けて、「ホールド」を押してください。'};
+const notes={edge:'スマホを立てて、長い辺か短い辺を測りたい面に当ててください。',flat:'スマホの背面を測りたい面に置いてください。どの向きに傾いていても、一番きつい傾きを表示します。',cam:'スマホを縦に持って、屋根を真横から映します。画面の線が屋根の線と重なるようにスマホを傾けて、「数字を止める」を押してください。'};
 async function camOn(){
   if(stream)return;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg('このブラウザではカメラを使えません。');return}
@@ -271,7 +284,7 @@ async function camOn(){
 function camOff(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('video').srcObject=null}
 function setMode(m){
   mode=m;base=null;
-  ['Edge','Flat','Cam'].forEach(k=>$('tab'+k).classList.toggle('on',m===k.toLowerCase()));
+  ['Edge','Flat','Cam'].forEach(k=>{const on=m===k.toLowerCase();$('tab'+k).classList.toggle('on',on);$('tab'+k).setAttribute('aria-pressed',String(on))});
   $('level').className='level '+(m==='flat'?'flat':'edge');
   $('level').hidden=m==='cam';$('cam').hidden=m!=='cam';
   $('modeNote').textContent=notes[m];
@@ -282,7 +295,7 @@ $('tabEdge').onclick=()=>setMode('edge');
 $('tabFlat').onclick=()=>setMode('flat');
 $('tabCam').onclick=()=>setMode('cam');
 $('start').onclick=start;
-$('hold').onclick=()=>{hold=!hold;$('hold').textContent=hold?'ホールド解除':'ホールド';render()};
+$('hold').onclick=()=>{hold=!hold;$('hold').textContent=hold?'止めるのをやめる':'数字を止める';render()};
 $('zero').onclick=()=>{
   if(mode!=='flat')off.edge=edgeRaw();
   else{off.fx=Math.atan2(g.x,g.z)*R;off.fy=Math.atan2(g.y,g.z)*R}
@@ -322,7 +335,7 @@ $('cRun').addEventListener('input',calcRun);
 
 // 早見表
 const rows=[];
-for(let s=1;s<=10;s++){rows.push([s===10?'10寸（矩勾配）':s+'寸',Math.atan(s/10)*R])}
+for(let s=1;s<=10;s++){rows.push([s===10?'10寸（45度）':s+'寸',Math.atan(s/10)*R])}
 rows.push(['1/8',Math.atan(1/8)*R],['1/12',Math.atan(1/12)*R],['1/15',Math.atan(1/15)*R],['1/50（2%）',Math.atan(1/50)*R],['1/100（1%）',Math.atan(1/100)*R]);
 $('table').innerHTML=rows.map(([n,d])=>{const c=conv(d);return'<tr><td>'+n+'</td><td class="num">'+c.deg.toFixed(2)+'°</td><td class="num">'+c.pct.toFixed(1)+'%</td><td class="num">'+c.stretch.toFixed(3)+'</td></tr>'}).join('');
 })();

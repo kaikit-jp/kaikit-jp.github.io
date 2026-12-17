@@ -18,6 +18,7 @@
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
 <meta property="og:image" content="https://kaikit.net/img/school-years.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/ui.css">
 <style>
 :root{
   --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
@@ -100,11 +101,19 @@ section p:last-child{margin-bottom:0}
 @media(max-width:400px){.history th,.history td{padding:8px 3px;font-size:.85rem}.history th:first-child{width:35%}}
 
 .more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
+
+.btn.btn-secondary{background:transparent;color:var(--fg);border:2px solid var(--fg)}
+.btn:disabled{opacity:1;color:var(--sub);border:2px dashed var(--sub);background:transparent;box-shadow:none}
+.lead{color:var(--fg);margin:0 0 16px}
+input,select{min-height:44px}
+details.more>summary{color:var(--fg);padding:10px 0;font-size:15px}
+.row>*{min-width:0}.row{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
 </style>
 </head>
 <body>
 <header class="top"><h1>履歴書の学歴 年号計算</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
+<p class="lead">生年月日と最終学歴を入れると、入学・卒業の年月が和暦・西暦で出ます。コピーして履歴書に貼れます。</p>
 <section class="card" aria-labelledby="input-heading">
   <h2 id="input-heading">生年月日と学歴を入力</h2>
   <div class="row">
@@ -116,35 +125,44 @@ section p:last-child{margin-bottom:0}
       <option value="master">大学院修士</option><option value="doctor">大学院博士</option>
     </select></div>
   </div>
+  <p class="note">生年月日と最終学歴を入れると、自動で下に入学・卒業の年月が出ます。</p>
   <p class="note">生年月日などの入力は、この端末のブラウザに保存されます。</p>
-  <details class="more"><summary>詳しい設定</summary>
+  <p class="note">1月1日〜4月1日生まれは「早生まれ」。同じ年の4月2日以降に生まれた人より、学年が1つ上です。</p>
+  <p class="note">浪人は、高校卒業後の進学までに受験のために過ごした年数です。留年は、同じ学年をやり直した年数を入れます。</p>
+  <details class="more"><summary>浪人・留年・和暦にする</summary>
   <div class="row">
-    <div><label for="ronin">浪人の年数</label><input id="ronin" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
-    <div><label for="repeat">留年の年数</label><input id="repeat" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
-    <div><label for="notation">表記</label><select id="notation"><option value="western">西暦</option><option value="japanese">和暦</option></select></div>
+    <div><label for="ronin">高校卒業後の浪人の年数</label><input id="ronin" aria-describedby="ronin-note" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+    <div><label for="repeat">最終の学校で留年した年数</label><input id="repeat" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+    <div><label for="notation">年の書き方（西暦／和暦）</label><select id="notation"><option value="western">西暦</option><option value="japanese">和暦</option></select></div>
   </div>
+  <p class="btn-note" id="ronin-note" hidden>最終学歴を短大・専門学校以上にすると、浪人の年数を入力できます。</p>
   </details>
   <div class="msg" id="message" role="status"></div>
 </section>
 <section class="card" aria-labelledby="result-heading">
   <h2 id="result-heading">入学・卒業年の一覧</h2>
-  <p id="age" class="note">生年月日を入れると、ここに入学・卒業年が出ます。</p>
+  <p id="age" class="empty">生年月日を入れると、ここに入学・卒業年が出ます。</p>
   <p class="note">コピーして、「○○」を学校名に直して使ってください。</p>
   <table class="history">
     <thead><tr><th scope="col">年</th><th scope="col">月</th><th scope="col">学歴</th></tr></thead>
     <tbody id="history"></tbody>
   </table>
-  <div class="btns"><button type="button" id="copy" disabled>コピー</button></div>
-  <label for="copy-text" id="copy-label" hidden>下の全文を選択しています。端末のコピー操作でコピーしてください。</label>
+  <div class="btns"><button type="button" class="btn btn-secondary" id="copy" aria-describedby="copy-note" disabled>履歴書用にコピー</button></div>
+  <p id="copy-note" class="btn-note">生年月日と学歴を入力し、入学・卒業年の一覧が出ると押せます。</p>
+  <label for="copy-text" id="copy-label" hidden>コピーできなかったときは、下の文を選んでコピーしてください。</label>
   <textarea id="copy-text" class="copy-text" readonly hidden spellcheck="false"></textarea>
   <div class="msg" id="copy-message" role="status"></div>
   <noscript><p class="note">計算とコピーにはJavaScriptを有効にしてください。下の早見表はそのまま確認できます。</p></noscript>
 </section>
 <section class="card">
   <h2>早生まれ・浪人・留年があるとき</h2>
-  <p>1月1日〜4月1日生まれは、前年の4月2日以降に生まれた人と同じ学年です。4月1日生まれも含みます。</p>
+  <p>1月1日〜4月1日生まれは「早生まれ」で、同じ年の4月2日以降に生まれた人より学年が1つ上です。</p>
   <p>浪人は高校卒業後の最初の進学に、留年は最終の学校の卒業・修了に加えます。別の学校での留年、休学、編入、秋入学は、実際の年月に直してください。在学中なら「卒業見込み」「修了見込み」に直します。</p>
   <p>和暦はその月の1日時点で表示します。1989年3月・4月は平成元年、2019年3月・4月は平成31年です。将来は令和が続く前提です。</p>
+</section>
+<section class="card"><h2>よくある質問</h2>
+<details class="more"><summary>まだ在学中なら、どう書きますか？</summary><p>実際の卒業予定年月を確認し、「卒業」を「卒業見込み」、「修了」を「修了見込み」に直してください。</p></details>
+<details class="more"><summary>平成元年・令和元年の境目は？</summary><p>この一覧はその月の1日時点で元号を決めます。1989年3月・4月は平成元年、2019年3月・4月は平成31年です。</p></details>
 </section>
 <section class="card">
   <h2>生まれ年別 入学・卒業年 早見表</h2>
@@ -218,8 +236,8 @@ const plans={
   three:[['小学校',6],['中学校',3],['高等学校',3],['専門学校',3]],
   four:[['小学校',6],['中学校',3],['高等学校',3],['大学',4]],
   six:[['小学校',6],['中学校',3],['高等学校',3],['大学',6]],
-  master:[['小学校',6],['中学校',3],['高等学校',3],['大学',4],['大学大学院 修士課程',2]],
-  doctor:[['小学校',6],['中学校',3],['高等学校',3],['大学',4],['大学大学院 修士課程',2],['大学大学院 博士課程',3]]
+  master:[['小学校',6],['中学校',3],['高等学校',3],['大学',4],['大学院 修士課程',2]],
+  doctor:[['小学校',6],['中学校',3],['高等学校',3],['大学',4],['大学院 修士課程',2],['大学院 博士課程',3]]
 };
 function localDate(date){
   return String(date.getFullYear()).padStart(4,'0')+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
@@ -263,10 +281,12 @@ function calc(){
   const today=new Date();
   $('birth').max=localDate(today);
   $('ronin').disabled=['junior','high'].includes($('education').value);
+  $('ronin-note').hidden=!$('ronin').disabled;
   save();
   clearCopy();
   $('history').replaceChildren();
   $('copy').disabled=true;
+  $('copy-note').hidden=false;
   $('age').textContent='生年月日を入れると、ここに入学・卒業年が出ます。';
   $('message').textContent='';
   if(!$('birth').value)return;
@@ -299,6 +319,7 @@ function calc(){
   $('age').textContent=year+'年'+month+'月'+day+'日生まれ・今の年齢'+currentAge(year,month,day,today)+'歳';
   $('copy-text').value=lines.join('\n');
   $('copy').disabled=false;
+  $('copy-note').hidden=true;
 }
 try{
   const saved=JSON.parse(localStorage.getItem('kaikit_school-years')||'null');

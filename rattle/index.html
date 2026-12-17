@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ビビり音チェック｜ビリビリ鳴る周波数と場所を探す | KAIKIT</title>
+<title>ビビリ音チェック｜スピーカーの異音が出る高さを探す｜KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="20〜200 Hzの低音をゆっくり上げ、ビビり音が出る周波数を探せます。その音を鳴らし続けながら、振動している場所を確かめられます。">
-<meta property="og:title" content="ビビり音チェック">
-<meta property="og:description" content="20〜200 Hzの低音をゆっくり上げ、ビビり音が出る周波数を探せます。その音を鳴らし続けながら、振動している場所を確かめられます。">
+<meta name="description" content="20〜200Hzの低音で、スピーカーの周りや車の内張りのビビリ音が出る高さをチェック。ビリビリ鳴った高さを記録し、同じ音で震えている場所を探せます。">
+<meta property="og:title" content="ビビリ音チェック｜スピーカーの異音が出る高さを探す｜KAIKIT">
+<meta property="og:description" content="20〜200Hzの低音で、スピーカーの周りや車の内張りのビビリ音が出る高さをチェック。ビリビリ鳴った高さを記録し、同じ音で震えている場所を探せます。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit.net/rattle/">
 <meta property="og:url" content="https://kaikit.net/rattle/">
@@ -18,6 +18,7 @@
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
 <style>
 :root{
   --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
@@ -96,42 +97,55 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
 .more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
 [hidden]{display:none!important}.sub{background:var(--fill);color:var(--fg);font-size:15px}.main>section:last-child{gap:12px}#auto{width:100%}.hint{margin:0;font-size:14px;color:var(--sub)}
+.top{gap:8px;flex-wrap:wrap}.top .home{flex-shrink:0}
+.btn.btn-primary{height:auto;min-height:60px;background:var(--fg);color:var(--bg);border:2px solid var(--fg)}
+.btn.btn-secondary{height:auto;min-height:48px;background:transparent;color:var(--fg);border:2px solid var(--fg)}
+.tune{grid-template-columns:72px 1fr 72px}.tune button{border-radius:12px;border:2px solid var(--fg);background:transparent;font-size:17px}
+input[type=range]{min-height:44px}.marks button{min-height:44px;border:2px solid var(--fg);background:transparent}
+.info .rel a{min-height:44px;box-sizing:border-box;text-decoration:underline}
 </style>
 </head>
 <body>
 
 <div class="app">
   <header class="top"><h1>ビビり音チェック</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+  <p class="lead">車の内張りや棚などがビリビリ鳴る、音の高さを探します。再生すると低い音がゆっくり上がるので、ビリビリしたら「この高さを記録」を押してください。</p>
+  <p class="hint">試すのは20〜200Hzの低音だけです。周波数（Hz）は音の高さを表します。</p>
   <main class="main">
     <div class="bar">
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="30"></label>
     </div>
     <section>
       <p class="hz"><span id="hz">20</span><small>Hz</small></p>
-      <details class="more"><summary>詳しい設定（音の高さ）</summary>
+      <details class="more"><summary>音の高さを細かく合わせる</summary>
       <div class="tune">
-        <button id="dn" aria-label="周波数を1 Hz下げる">−1</button>
+        <button id="dn" aria-label="周波数を1 Hz下げる">−1Hz</button>
         <span class="hint">1 Hzずつ調整</span>
-        <button id="up" aria-label="周波数を1 Hz上げる">+1</button>
+        <button id="up" aria-label="周波数を1 Hz上げる">+1Hz</button>
       </div>
       <input id="f" type="range" min="20" max="200" step="1" value="20" aria-label="周波数">
       </details>
     </section>
     <section>
-      <button class="play" id="auto" aria-pressed="false">再生（ゆっくり上がる）</button>
-      <button class="play" id="play" hidden>停止</button>
+      <p class="btn-note">小さめの音量で試し、車では停車中に操作してください。</p>
+      <button class="play btn btn-primary" id="auto" aria-pressed="false">低い音から再生（ゆっくり上がる）</button>
+      <button class="play btn btn-secondary" id="play" hidden>停止</button>
       <div class="pads">
-        <button class="sub" id="rec" hidden>周波数を記録</button>
+        <button class="btn btn-secondary" id="rec" hidden>この高さを記録</button>
       </div>
       <ul class="marks" id="marks"></ul>
+      <p class="empty" id="marks-note">ビリビリ鳴った高さを記録すると、ここに並びます。数字を押すと同じ音を再生できます。</p>
     </section>
   </main>
 </div>
 <section class="info">
-  <h2>振動している場所を探す</h2>
+  <h2>ビビり音の出どころを探す</h2>
   <p>気になる音の高さで鳴らし続け、内装や棚などを軽く押さえます。ビリビリ音が消える場所が、振動の手がかりになります。記録した数字を押すと、その音を再び再生できます。</p>
-  <p>小さな音量で試し、車では停車中に操作してください。</p>
   <h2>ほかの音も試したいときは</h2>
+  <p>200Hzより高い音も試すなら<a href="/sweep/">スピーカー周波数テスト</a>、左右の接続を確かめるなら<a href="/check/">スピーカーチェック</a>へ。</p>
+  <h2>よくある質問</h2>
+  <details class="more"><summary>どの高さまで試せますか？</summary><p>20〜200Hzの低い音を試せます。細かい調整では1Hzずつ変えられます。</p></details>
+  <details class="more"><summary>記録した数字は何に使いますか？</summary><p>数字を押すと同じ高さの音が鳴ります。その音で内張りや棚を軽く押さえ、ビビり音が消える場所を探すときに使います。</p></details>
   <ul class="rel"><li><a href="/sweep/">低音から高音まで試す</a></li><li><a href="/eq/">スピーカーEQで音を調整する</a></li></ul>
 </section>
 <div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
@@ -181,7 +195,7 @@ function play() {
   $('play').textContent = '停止';
   $('play').hidden = $('rec').hidden = false;
   $('auto').classList.add('sub');
-  if ($('auto').getAttribute('aria-pressed') !== 'true') $('auto').textContent = 'ゆっくり上げるのを再開';
+  if ($('auto').getAttribute('aria-pressed') !== 'true') $('auto').textContent = 'また上げていく';
   // 鳴らし続けて場所を探す間、画面を消さない
   try { navigator.wakeLock.request('screen').then(l => lock = l, () => {}); } catch (e) {}
 }
@@ -194,7 +208,7 @@ function stop() {
   osc.stop(t + 0.12); osc = null;
   $('play').textContent = '再生';
   $('play').hidden = $('rec').hidden = true;
-  $('auto').textContent = '再生（ゆっくり上がる）';
+  $('auto').textContent = '低い音から再生（ゆっくり上がる）';
   $('auto').classList.remove('sub');
   if (lock) { lock.release().catch(() => {}); lock = null; }
 }
@@ -210,7 +224,7 @@ function set(f) {
 function auto(on) {
   clearInterval(timer);
   $('auto').setAttribute('aria-pressed', on);
-  $('auto').textContent = on ? 'ここで止めて鳴らし続ける' : osc ? 'ゆっくり上げるのを再開' : '再生（ゆっくり上がる）';
+  $('auto').textContent = on ? 'この高さで止めて鳴らし続ける' : osc ? 'また上げていく' : '低い音から再生（ゆっくり上がる）';
   if (!on) return;
   if (hz >= MAX) set(MIN);
   play();
@@ -223,6 +237,7 @@ function record() {
   b.dataset.hz = hz; b.textContent = hz + ' Hz'; b.setAttribute('aria-current', 'true');
   b.addEventListener('click', () => { auto(false); set(+b.dataset.hz); play(); });
   li.append(b); $('marks').append(li);
+  $('marks-note').textContent = '記録した数字を押すと、同じ高さの音を再生できます。';
 }
 
 $('play').addEventListener('click', () => osc ? stop() : play());

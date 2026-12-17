@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>スピーカーチェック｜左右と逆相を音で確かめる | KAIKIT</title>
+<title>スピーカー左右確認テスト｜左右と位相をチェック｜KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
 <meta name="description" content="左と右を別々に再生して、スピーカーやイヤホンの左右を確かめられます。低音や正相・逆相の聞こえ方も比べられます。">
-<meta property="og:title" content="スピーカーチェック">
+<meta property="og:title" content="スピーカー左右確認テスト｜左右と位相をチェック｜KAIKIT">
 <meta property="og:description" content="左と右を別々に再生して、スピーカーやイヤホンの左右を確かめられます。低音や正相・逆相の聞こえ方も比べられます。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit.net/check/">
@@ -18,6 +18,7 @@
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
 <style>
 :root{
   --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
@@ -86,45 +87,61 @@ h2{font-size:13px;color:var(--sub);font-weight:500;margin:0}
 .info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
 .more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
-.more .seg{margin:12px 0}.more section{margin-top:16px}.main{display:flex}.pads{grid-template-columns:1fr 1fr}.pads button.sub{font-size:18px}.pads button[data-m="L"]{background:var(--fg);color:var(--bg)}
+.main{display:flex}.pads{grid-template-columns:1fr 1fr}.pads button.sub{font-size:18px}
+.top{gap:8px;flex-wrap:wrap}.top .home{flex-shrink:0}
+.pads .btn{height:auto;min-height:88px;font-size:18px}
+.pads .btn-secondary{background:transparent;border:2px solid var(--fg);color:var(--fg)}
+.pads .btn[aria-pressed="true"]{background:var(--fg);color:var(--bg);animation:none;box-shadow:0 3px 0 rgba(0,0,0,.28)}
+.seg{gap:8px;background:none;padding:0}.seg button{min-height:44px;border:2px solid var(--fg);color:var(--fg)}
+.seg button[aria-pressed="true"]{border-color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+input[type=range]{min-height:44px}.phase h2{font-size:17px;font-weight:700;color:var(--fg)}
+.info .rel a{min-height:44px;box-sizing:border-box;text-decoration:underline}
 </style>
 </head>
 <body>
 
 <div class="app">
   <header class="top"><h1>スピーカーチェック</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+  <p class="lead">スピーカーの左右と、配線の向きが合っているかを確かめます。まず「左を再生」「右を再生」で、その側から聞こえるか試してください。</p>
   <div class="main">
     <div class="bar">
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="35"></label>
     </div>
     <section>
-      <h2>小さな音量で、表示された側から音が出るか確認</h2>
+      <h2>左右それぞれから音が出るか確かめる</h2>
+      <p class="hint">小さめの音量で試してください。鳴っているボタンをもう一度押すと止まります。</p>
       <div class="pads">
-        <button data-m="L" aria-pressed="false">左を再生</button>
-        <button class="sub" data-m="R" aria-pressed="false">右を再生</button>
+        <button class="btn btn-secondary" data-m="L" aria-pressed="false">左を再生</button>
+        <button class="btn btn-secondary" data-m="R" aria-pressed="false">右を再生</button>
       </div>
     </section>
-    <details class="more"><summary>もっと調べる（位相・低音）</summary>
-      <div class="seg" id="tone">
-        <button class="sub" aria-pressed="true" data-low="0">ザーッという音</button>
-        <button class="sub" aria-pressed="false" data-low="1">低音</button>
+    <section class="phase">
+      <h2>位相（＋−の配線の向き）チェック</h2>
+      <p class="lead">片方の＋−が逆につながると、音が真ん中にまとまらず、低音が薄くなることがあるので聴き比べます。左右のスピーカーの中央で、正相は音が真ん中にまとまり、逆相は左右に広がって聞こえるのがOKの目安です。</p>
+      <p class="hint">鳴らす音：ザーッという音は左右の聞こえ方、低音だけなら低い音の違いを比べられます。</p>
+      <div class="seg" id="tone" role="group" aria-label="鳴らす音">
+        <button aria-pressed="true" data-low="0">ザーッという音（ノイズ）</button>
+        <button aria-pressed="false" data-low="1">低音だけ</button>
       </div>
     <section>
-      <h2>正相と逆相を聴き比べる</h2>
+      <h2>左右のつなぎ方が合っているか聴き比べる</h2>
       <div class="pads two">
-        <button class="sub" data-m="in" aria-pressed="false">正相を再生</button>
-        <button class="sub" data-m="inv" aria-pressed="false">逆相を再生</button>
+        <button class="btn btn-secondary" data-m="in" aria-pressed="false">正相（ふつうの配線）を再生</button>
+        <button class="btn btn-secondary" data-m="inv" aria-pressed="false">逆相（片側を反転）を再生</button>
       </div>
-      <div class="pads"><button class="sub" data-m="both" aria-pressed="false">左右両方を再生</button></div>
+      <div class="pads"><button class="btn btn-secondary" data-m="both" aria-pressed="false">左右いっしょに再生</button></div>
     </section>
-    </details>
+    </section>
   </div>
 </div>
 <section class="info" id="howto">
   <h2>真ん中に音が集まらないとき</h2>
-  <p>左右のスピーカーの中央で正相と逆相を比べます。正相で声のように音が中央にまとまり、逆相で広がるのが聞き分ける手がかりです。</p>
   <p>逆相の方が低音が強ければ、片方のスピーカーの＋と−の配線を確認します。配線に触る前に電源を切ってください。</p>
   <h2>次に確かめたいことは？</h2>
+  <p>低音や高音の聞こえる範囲は<a href="/sweep/">スピーカー周波数テスト</a>、好みの音への調整は<a href="/eq/">スピーカーEQ</a>へ。</p>
+  <h2>よくある質問</h2>
+  <details class="more"><summary>左右が逆に聞こえるときは？</summary><p>出力先の設定や左右の接続を確認してください。「左を再生」は左だけ、「右を再生」は右だけから音が出る設定です。</p></details>
+  <details class="more"><summary>正相より逆相の方が低音が強いときは？</summary><p>片方の配線の向きが逆になっている可能性があります。上の案内に沿って配線を確認してください。</p></details>
   <ul class="rel"><li><a href="/sweep/">低音から高音まで試す：スピーカー周波数テスト</a></li><li><a href="/eq/">音の好みを調整する：スピーカーEQ</a></li></ul>
 </section>
 <div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
@@ -188,7 +205,7 @@ function go(m) {
   mode = m;
   document.querySelectorAll('[data-m]').forEach(b => {
     b.setAttribute('aria-pressed', b.dataset.m === mode);
-    b.textContent = b.dataset.m === mode ? '停止' : ({ L: '左', R: '右', both: '左右両方', in: '正相', inv: '逆相' }[b.dataset.m] + 'を再生');
+    b.textContent = b.dataset.m === mode ? '停止' : ({ L: '左を再生', R: '右を再生', both: '左右いっしょに再生', in: '正相（ふつうの配線）を再生', inv: '逆相（片側を反転）を再生' }[b.dataset.m]);
   });
 }
 

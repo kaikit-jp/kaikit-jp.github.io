@@ -18,7 +18,8 @@
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
-<script id="heicLibrary" src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" defer></script>
+<script id="heicLibrary" src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" integrity="sha384-OTofQ0MEeiSgh62havBcemCIK0gqj809wX6UA0uPISNMRnR6NZyCdGzX3SbLrgwL" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="/ui.css">
 <style>
 :root{
   --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
@@ -81,28 +82,47 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 @media (min-width:900px){body>.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}.top h1{font-size:20px}.foot{max-width:720px}}
 .more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
 .drop{min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px 20px}.drop label{font-size:1.1rem;font-weight:700;color:var(--fg)}
+
+.btn.btn-secondary{background:transparent;color:var(--fg);border:2px solid var(--fg)}
+.btn:disabled{opacity:1;color:var(--sub);border:2px dashed var(--sub);background:transparent;box-shadow:none}
+.lead{color:var(--fg);margin:0 0 16px}
+input,select{min-height:44px}
+details.more>summary{color:var(--fg);padding:10px 0;font-size:15px}
+.row>*{min-width:0}.row{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
+
+.desktop-drop{display:none}
+@media (hover:hover) and (pointer:fine){.desktop-drop{display:block}}
+.drop .btn-primary{color:var(--bg);background:var(--fg);border:2px solid var(--fg)}
+.drop .btn-primary:disabled{background:transparent;color:var(--sub);border:2px dashed var(--sub);box-shadow:none}
+.result{grid-template-columns:64px minmax(0,1fr)}
+.result .save{grid-column:2;justify-self:start}
 </style>
 </head>
 <body>
 <header class="top"><h1>HEIC→JPG 変換</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
+<p class="lead">iPhoneで撮った写真（HEIC）がパソコンや他のアプリで開けないときに、JPGへ変換できます。まず写真を選んでください。</p>
 <section class="card" aria-labelledby="toolTitle">
   <h2 id="toolTitle">写真を選んでJPGに変換</h2>
 
   <div class="drop" id="dropZone">
-    <p class="note">ここにHEIC・HEIFの写真をドロップ</p>
-    <label for="files">または写真を選ぶ（複数可）</label>
+    <p class="note desktop-drop">ここに写真を引っ張って置く（PCのみ）</p>
+    <label for="files" class="file-label">HEIC・HEIFの写真（複数OK）</label>
+    <button id="choose-files" type="button" class="btn btn-primary btn-wide">写真を選ぶ（複数OK）</button>
+    <p id="choose-note" class="btn-note" hidden>変換・保存の処理が終わると、次の写真を選べます。</p>
     <input id="files" type="file" accept=".heic,.heif,image/heic,image/heif" multiple>
   </div>
   <p class="note">写真は端末の外に送りません。</p>
-  <details class="more"><summary>詳しい設定</summary>  <div class="row">
-    <div><label for="quality">画質：<output id="qualityValue" for="quality">90</output></label><input id="quality" type="range" min="50" max="100" step="1" value="90"></div>
-    <div><label for="maxSize">長い辺の最大サイズ</label><select id="maxSize"><option value="0">元のまま</option><option value="4000">4000px</option><option value="2000">2000px</option><option value="1200">1200px</option></select></div>
+  <details class="more"><summary>画質・サイズを変える</summary>  <div class="row">
+    <div><label for="quality">画質（大きいほどきれいで容量も増えます）：<output id="qualityValue" for="quality">90</output></label><input id="quality" type="range" min="50" max="100" step="1" value="90"></div>
+    <div><label for="maxSize">縮める（長い辺の最大サイズ）</label><select id="maxSize"><option value="0">元のまま</option><option value="4000">4000px</option><option value="2000">2000px</option><option value="1200">1200px</option></select></div>
   </div><p class="note">設定を変えてやり直すときは、写真を選び直してください。</p></details>
   <div class="msg" id="libraryMsg" role="status"></div>
   <div class="msg" id="progress" role="status" aria-live="polite"></div>
-  <div class="btns"><button id="saveAll" type="button" disabled>すべて保存</button><button id="clear" class="sub" type="button" disabled>結果を消す</button></div>
+  <div class="btns"><button id="saveAll" class="btn btn-secondary" type="button" aria-describedby="save-note" disabled>すべての写真を保存</button><button id="clear" class="btn btn-secondary" type="button" aria-describedby="clear-note" disabled>変換結果を消す</button></div>
 
+  <p id="save-note" class="btn-note" hidden></p>
+  <p id="clear-note" class="btn-note" hidden></p>
   <div id="resultArea" hidden>
     <h2>変換結果</h2>
     <div class="stats"><div class="stat"><div class="k">変換できた写真</div><div class="v" id="successCount">0枚</div></div><div class="stat"><div class="k">変換後の合計サイズ</div><div class="v" id="totalSize">0 B</div></div></div>
@@ -114,14 +134,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 <section class="card"><h2>HEICとJPGの違い</h2>
 <p>HEICはiPhoneなどで使われる写真の形式です。対応していない機器で開きたいときに、JPGへ変換して使えます。</p>
 <p>変換後は位置情報や撮影日時を引き継ぎません。元の写真は変わりません。JPGでは容量や色・明るさが変わることがあるので、保存前にプレビューを確認してください。</p>
-<details><summary>iPhoneでこれから撮る写真をJPGにするには？</summary><p>「設定 → カメラ → フォーマット → 互換性優先」を選びます。すでに撮ったHEICは変わりません。</p></details>
-<details><summary>Live Photosや連写も変換できますか？</summary><p>1ファイルから静止画1枚を変換します。Live Photosの動画部分や、連写の全コマは対象外です。</p></details>
-<details><summary>写真が選べない・変換できないときは？</summary><p>写真をファイルとして保存してから選びます。大きい写真をまとめて変換できないときは、枚数を減らして試してください。</p></details>
+<details class="more"><summary>iPhoneでこれから撮る写真をJPGにするには？</summary><p>「設定 → カメラ → フォーマット → 互換性優先」を選びます。すでに撮ったHEICは変わりません。</p></details>
+<details class="more"><summary>Live Photosや連写も変換できますか？</summary><p>1ファイルから静止画1枚を変換します。Live Photosの動画部分や、連写の全コマは対象外です。</p></details>
+<details class="more"><summary>写真が選べない・変換できないときは？</summary><p>写真をファイルとして保存してから選びます。大きい写真をまとめて変換できないときは、枚数を減らして試してください。</p></details>
 </section>
 <script>
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
+  $('choose-files').addEventListener('click', () => $('files').click());
+  $('files').hidden = true;
   const storageKey = 'kaikit_heic-to-jpg';
   const libraryWarning = '変換用のプログラムを読み込めませんでした。ブラウザだけで読める写真は変換できます。変換できない場合は通信環境を確認してページを開き直してください。';
   let busy = false, saving = false, outputs = [], totalBytes = 0;
@@ -152,6 +174,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   $('maxSize').addEventListener('change', saveSettings);
   function updateControls() {
     ['files','quality','maxSize'].forEach(id => { $(id).disabled = busy || saving; });
+    $('choose-files').disabled = busy || saving;
+    $('choose-note').hidden = !$('choose-files').disabled;
+    $('choose-files').textContent = busy ? '写真を変換中です' : saving ? '写真を保存中です' : '写真を選ぶ（複数OK）';
+    $('save-note').hidden = !$('saveAll').disabled;
+    $('save-note').textContent = busy || saving ? '処理が終わり、変換できた写真があると保存できます。' : '写真を選び、変換できると保存できます。';
+    $('clear-note').hidden = !$('clear').disabled;
+    $('clear-note').textContent = busy || saving ? '処理が終わると、変換結果を消せます。' : '写真を選び、結果が出ると消せます。';
     $('saveAll').parentElement.hidden = outputs.length === 0 && !$('results').children.length;
     $('saveAll').disabled = busy || saving || outputs.length === 0;
     $('clear').disabled = busy || saving || !$('results').children.length;
@@ -231,7 +260,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
     title.className = 'filename'; title.textContent = name;
     note.className = 'note'; note.textContent = formatBytes(result.blob.size) + ' / ' + result.width + ' × ' + result.height + 'px';
     info.append(title,note);
-    const link = document.createElement('a'); link.className = 'save'; link.href = url; link.download = name; link.textContent = '保存'; link.setAttribute('aria-label', name + ' を保存');
+    const link = document.createElement('a'); link.className = 'save btn btn-secondary'; link.href = url; link.download = name; link.textContent = 'この写真を保存'; link.setAttribute('aria-label', name + ' を保存');
     li.append(img,info,link); $('results').append(li);
     outputs.push({url,link}); totalBytes += result.blob.size;
     $('successCount').textContent = outputs.length + '枚'; $('totalSize').textContent = formatBytes(totalBytes);
@@ -257,7 +286,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
         }
         processed++;
       }
-      $('progress').textContent = processed + '/' + files.length + '枚の処理が終わりました。変換 ' + outputs.length + '枚・対象外 ' + skipped + '枚・変換できなかった写真 ' + failed + '枚。';
+      $('progress').textContent = processed + '/' + files.length + '枚の処理が終わりました。変換できた ' + outputs.length + '枚・対象外 ' + skipped + '枚・失敗 ' + failed + '枚。';
     } finally { busy = false; $('files').value = ''; updateControls(); }
   }
   $('files').addEventListener('change', event => { run(event.target.files); });

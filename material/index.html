@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>内装材料の拾い出し（クロス・石膏ボード・フローリング）｜KAIKIT</title>
+<title>クロス・壁紙の必要量計算（ボード・床材も）｜KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="部屋の寸法から、クロスや床材などの必要量を計算します。1部屋ずつの拾い出しと、家全体の概算に使えます。">
+<meta name="description" content="部屋の幅・奥行き・天井高から、クロス（壁紙）・石膏ボード・フローリングの必要量を計算。1部屋ずつの計算と、家全体の概算に使えます。">
 <link rel="canonical" href="https://kaikit.net/material/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="内装材料の拾い出し（クロス・石膏ボード・フローリング）｜KAIKIT">
-<meta property="og:description" content="部屋の寸法から、クロスや床材などの必要量を計算します。1部屋ずつの拾い出しと、家全体の概算に使えます。">
+<meta property="og:title" content="クロス・壁紙の必要量計算（ボード・床材も）｜KAIKIT">
+<meta property="og:description" content="部屋の幅・奥行き・天井高から、クロス（壁紙）・石膏ボード・フローリングの必要量を計算。1部屋ずつの計算と、家全体の概算に使えます。">
+<meta property="og:image" content="https://kaikit.net/img/material.jpg">
 <meta property="og:url" content="https://kaikit.net/material/">
 <meta property="og:site_name" content="KAIKIT">
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
 <style>
 :root{
   --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
@@ -35,20 +37,18 @@ body>.top{max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inse
 .top h1{min-width:0}
 .top .home{flex-shrink:0}
 main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
-.lead{color:var(--sub);margin:0 0 1em}
+.lead{margin:0 0 1em}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
 .card h2{font-size:1.1rem;margin:0 0 .6em}
 label{display:block;font-size:.85rem;color:var(--sub);margin:.4em 0 .2em}
-input,select{width:100%;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg);font-family:inherit}
+input,select{width:100%;min-height:44px;font-size:1rem;padding:10px 12px;border:1px solid var(--sub);border-radius:10px;background:var(--bg);color:var(--fg);font-family:inherit}
+input::placeholder{color:var(--sub);opacity:.7;font-weight:400}
 input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-button{font-size:1rem;padding:12px 16px;border-radius:10px;border:1px solid var(--ring);background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:inherit;touch-action:manipulation}
-button.sub{background:transparent;color:var(--fg);border-color:var(--line)}
-button:disabled{opacity:.5;cursor:default}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:1;min-width:0;padding:10px;background:transparent;color:var(--fg);border-color:var(--line)}
-.tabs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--ring)}
+.tabbar{margin-bottom:12px;gap:8px}
+main a{color:var(--ink);text-underline-offset:3px}
+.faq p{margin:8px 0 0}
 .big{font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
 .big small{font-size:1rem;font-weight:600;color:var(--sub);margin-left:4px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
@@ -83,21 +83,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .table-scroll{max-width:100%;overflow-x:auto}
 .table-scroll table{min-width:0}
 @media (max-width:400px){.table-scroll th,.table-scroll td{padding:8px 4px}}
-.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
 .table-scroll{margin-top:0!important}.table-scroll td:last-child{font-size:1.25rem}.stats{margin-top:14px}.stats .v{font-size:1rem}#resultValues{display:flex;flex-direction:column}#resultValues .table-scroll{order:-1}
 </style>
 </head>
 <body>
-<header class="top"><h1>内装材料の拾い出し</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+<header class="top"><h1>クロス・壁紙・内装材料の必要量計算</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
-<p class="lead">部屋の寸法から、内装材料の必要量をまとめて出します。</p>
+<p class="lead">部屋の幅・奥行き・天井の高さを入れると、クロス（壁紙）・ボード・床材がどれくらいいるか分かります。材料の必要量を数えることを「拾い出し」といいます。入力すると、自動で下に必要量が出ます。</p>
 
-<div class="tabs">
-  <button id="tabRoom" class="on" type="button">1部屋ずつ</button>
-  <button id="tabHouse" type="button">家全体をざっくり</button>
+<div class="tabbar" role="tablist" aria-label="計算する範囲">
+  <button id="tabRoom" class="on" type="button" role="tab" aria-selected="true" aria-controls="roomCard">1部屋ずつ</button>
+  <button id="tabHouse" type="button" role="tab" aria-selected="false" aria-controls="houseCard">家全体をざっくり</button>
 </div>
 
-<section class="card" id="houseCard" hidden>
+<section class="card" id="houseCard" role="tabpanel" aria-labelledby="tabHouse" hidden>
   <h2>家全体</h2>
   <div class="row">
     <div><label for="area">床面積の合計</label><input id="area" type="number" inputmode="decimal" step="any" placeholder="例 30"></div>
@@ -113,7 +112,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <p class="note">廊下・トイレ・洗面所も部屋数に含め、床材を貼らない場所は床面積から除きます。</p>
 </section>
 
-<section class="card" id="roomCard">
+<section class="card" id="roomCard" role="tabpanel" aria-labelledby="tabRoom">
   <h2>部屋の寸法</h2>
   <div class="row">
     <div><label for="w">幅（m）</label><input id="w" type="number" inputmode="decimal" step="any" placeholder="例 3.64"></div>
@@ -126,8 +125,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 
 <section class="card">
-  <h2>結果</h2>
-  <p class="note" id="emptyResult">部屋の寸法を入れると、ここに出ます</p>
+  <h2>必要な量</h2>
+  <p class="empty" id="emptyResult" role="status">部屋の幅・奥行き・天井高を入れると、ここにクロスの長さ・ボードの枚数・床材のケース数が出ます。</p>
+  <p class="note">ロスは、切って余る分を見込んで多めに数えることです。初期設定はクロス15％・ボード10％・床材8％、巾木（はばき・床と壁の境目の板）・廻り縁（まわりぶち・天井と壁の境目の部材）は5％の目安です。材料に合わせて下の設定を変えてください（巾木・廻り縁は固定）。</p>
   <div id="resultValues" hidden>
   <div class="stats">
     <div class="stat"><div class="k">床面積</div><div class="v" id="rFloor">—</div></div>
@@ -145,8 +145,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 </section>
 
-<details class="more"><summary>詳しい設定</summary>
-<div id="roomOpenings">  <h2 style="margin-top:14px">開口部（差し引く分）</h2>
+<details class="more"><summary>ドア・窓・材料の設定を変える</summary>
+<div id="roomOpenings">  <h2 style="margin-top:14px">ドア・窓（差し引く分）</h2>
   <div class="row">
     <div><label for="doors">ドアの数</label><input id="doors" type="number" inputmode="numeric" min="0" step="1" value="1"></div>
     <div><label for="doorW">ドアの幅（m）</label><input id="doorW" type="number" inputmode="decimal" step="any" value="0.78"></div>
@@ -161,18 +161,23 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="row">
     <div><label for="clothW">クロスの幅（m）</label><input id="clothW" type="number" inputmode="decimal" step="any" value="0.92"></div>
     <div><label for="clothLoss">クロスのロス（％）</label><input id="clothLoss" type="number" inputmode="decimal" step="any" value="15"></div>
-    <div><label for="board">石膏ボードの大きさ</label>
+    <div><label for="board">石膏ボードのサイズ名（幅×高さ・mm）</label>
       <select id="board">
         <option value="0.91x1.82">3×6（910×1820）</option>
         <option value="0.91x2.42">3×8（910×2420）</option>
         <option value="0.91x2.73">3×9（910×2730）</option>
       </select></div>
     <div><label for="boardLoss">ボードのロス（％）</label><input id="boardLoss" type="number" inputmode="decimal" step="any" value="10"></div>
-    <div><label for="caseA">フローリング1ケース（㎡）</label><input id="caseA" type="number" inputmode="decimal" step="any" value="3.3"></div>
+    <div><label for="caseA">フローリング1ケース（1箱）の面積（㎡）</label><input id="caseA" type="number" inputmode="decimal" step="any" value="3.3"></div>
     <div><label for="floorLoss">床材のロス（％）</label><input id="floorLoss" type="number" inputmode="decimal" step="any" value="8"></div>
   </div>
   <p class="note">柄合わせや斜め貼りはロスを増やし、L字の部屋は四角に分けて計算します。</p>
 </details>
+<section class="faq" aria-label="よくある質問">
+<details class="more"><summary>ドアや窓の面積は引けますか？</summary><p>「ドア・窓・材料の設定を変える」で寸法や面積を入れると、壁の面積から差し引きます。入力済みの数字は部屋に合わせて変えてください。</p></details>
+<details class="more"><summary>家全体の計算はどう見積もっていますか？</summary><p>同じ広さの正方形の部屋が、指定した部屋数だけあるとして概算します。部屋ごとの広さが大きく違うなら「1部屋ずつ」で計算してください。</p></details>
+</section>
+<p>外まわりの材料なら<a href="/concrete/">モルタル・コンクリートの量計算</a>、傾きを調べるなら<a href="/slope/">寸勾配・角度の換算と水平器</a>も使えます。</p>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -184,7 +189,7 @@ function save(){const s={};ids.forEach(id=>s[id]=$(id).value);try{localStorage.s
 function calc(){
   const ready=mode==='house'?n('area')>0&&n('hh')>0:n('w')>0&&n('d')>0&&n('h')>0;
   $('emptyResult').hidden=ready;$('resultValues').hidden=!ready;
-  $('emptyResult').textContent=mode==='house'?'床面積と天井高を入れると、ここに出ます':'部屋の寸法を入れると、ここに出ます';
+  $('emptyResult').textContent=mode==='house'?'床面積と天井高を入れると、ここに家全体のクロス・ボード・床材の必要量の目安が出ます。':'部屋の幅・奥行き・天井高を入れると、ここにクロスの長さ・ボードの枚数・床材のケース数が出ます。';
   let floor,peri,h,doors,doorW,open,rooms=1;
   if(mode==='house'){
     floor=n('area')*parseFloat($('unit').value);rooms=Math.max(1,Math.round(n('rooms')));h=n('hh');
@@ -218,11 +223,12 @@ function calc(){
   $('rFloor').textContent=floor.toFixed(2)+'㎡';
   $('rJo').textContent=(floor/1.62).toFixed(1)+'畳';
   $('rTsubo').textContent=(floor/3.3058).toFixed(2)+'坪';
-  $('msg').textContent=open>peri*h?'ドア・窓の面積が壁の面積を超えています。寸法を確認してください。':mode==='house'?'部屋ごとの広さが大きく違う家は、「1部屋ずつ」で拾い出します。':'壁クロスを縦に貼るなら '+strips+' 枚、1枚あたり約'+(h+0.1).toFixed(2)+'mです。';
+  $('msg').textContent=open>peri*h?'ドア・窓の面積が壁の面積を超えています。寸法を確認してください。':mode==='house'?'部屋ごとの広さが大きく違う家は、「1部屋ずつ」で必要量を出してください。':'壁クロスを縦に貼るなら '+strips+' 枚、1枚あたり約'+(h+0.1).toFixed(2)+'mです。';
   save();
 }
 function setMode(m){
   mode=m;$('tabRoom').classList.toggle('on',m==='room');$('tabHouse').classList.toggle('on',m==='house');
+  $('tabRoom').setAttribute('aria-selected',String(m==='room'));$('tabHouse').setAttribute('aria-selected',String(m==='house'));
   $('roomCard').hidden=m!=='room';$('houseCard').hidden=m!=='house';
   $('roomOpenings').hidden=m!=='room';$('houseOpenings').hidden=m!=='house';
   try{localStorage.setItem('kaikit_material_mode',m)}catch(e){}

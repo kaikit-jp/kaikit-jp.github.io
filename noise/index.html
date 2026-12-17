@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>騒音の目安（スマホで今の音の大きさをdBで見る）｜KAIKIT</title>
+<title>スマホ騒音計・騒音の目安（音の大きさをdBで見る）｜KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
 <meta name="description" content="スマホのマイクで今の音の大きさをdBの参考値として表示します。同じ場所で音の変化を比べるときに使えます。">
 <link rel="canonical" href="https://kaikit.net/noise/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="騒音の目安（スマホで今の音の大きさをdBで見る）｜KAIKIT">
+<meta property="og:title" content="スマホ騒音計・騒音の目安（音の大きさをdBで見る）｜KAIKIT">
 <meta property="og:description" content="スマホのマイクで今の音の大きさをdBの参考値として表示します。同じ場所で音の変化を比べるときに使えます。">
 <meta property="og:url" content="https://kaikit.net/noise/">
+<meta property="og:image" content="https://kaikit.net/img/noise.jpg">
 <meta property="og:site_name" content="KAIKIT">
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
 <style>
 :root{
   --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
@@ -42,9 +44,6 @@ label{display:block;font-size:.85rem;color:var(--sub);margin:.4em 0 .2em}
 input,select{width:100%;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg);font-family:inherit}
 input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-button{font-size:1rem;padding:12px 16px;border-radius:10px;border:1px solid var(--ring);background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:inherit;touch-action:manipulation}
-button.sub{background:transparent;color:var(--fg);border-color:var(--line)}
-button:disabled{opacity:.5;cursor:default}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
 .tabs button{flex:1;min-width:0;padding:10px;background:transparent;color:var(--fg);border-color:var(--line)}
@@ -80,37 +79,49 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .foot{max-width:720px}
 }
 
-.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
 .big{font-size:4.5rem}.stats{grid-template-columns:repeat(4,1fr);gap:6px}.stat{padding:8px}.stat .v{font-size:1rem}.readout small{color:var(--sub)}
+.stat{background:none;border:0;border-radius:0;padding:8px 0}
+.stats{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+@media(min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 共通部品の余白とページ内のリンク */
+.lead{color:var(--fg);margin:0 0 16px}
+.top .home{text-decoration:underline;letter-spacing:normal}
+.btns{gap:10px}
+.btns>.btn{flex:1 1 160px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.btn-note{margin-top:8px}
+main a,.info a{color:var(--ink);text-underline-offset:3px}
 </style>
 </head>
 <body>
-<header class="top"><h1>騒音の目安</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+<header class="top"><h1>スマホ騒音計・騒音の目安</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
-<p class="lead">スマホのマイクでの参考値で、騒音の基準を判定するものではありません。</p>
+<p class="lead">「測定開始」を押してマイクの使用を許可すると、今の音の大きさをdB（音の大きさの単位）で見られます。スマホのマイクでの参考値で、騒音の基準を判定するものではありません。</p>
 
 <section class="card">
   <div class="btns">
-    <button id="start" type="button">測定開始</button>
-    <button id="stop" class="sub" type="button" disabled>停止</button>
-    <button id="reset" class="sub" type="button">記録をリセット</button>
+    <button id="start" type="button" class="btn btn-primary">測定開始</button>
+    <button id="stop" class="sub btn btn-secondary" type="button" disabled>測定をやめる</button>
+    <button id="reset" class="sub btn btn-secondary" type="button">記録をリセット</button>
   </div>
+  <p class="btn-note">測定を始めると「測定をやめる」を押せます。</p>
   <div class="readout" style="text-align:center"><span class="big" id="now">—</span><small>dB（参考値）</small></div>
-  <div id="level" style="text-align:center;color:var(--sub);margin-top:4px">測定を始めると、ここに出ます</div>
+  <div class="empty" id="level" style="text-align:center;color:var(--sub);margin-top:4px">測定を始めると、ここに音の大きさが出ます</div>
   <div class="stats">
     <div class="stat"><div class="k">最大</div><div class="v" id="max">—</div></div>
     <div class="stat"><div class="k">平均</div><div class="v" id="leq">—</div></div>
     <div class="stat"><div class="k">最小</div><div class="v" id="min">—</div></div>
     <div class="stat"><div class="k">測った時間</div><div class="v" id="dur">—</div></div>
   </div>
+  <p class="note">平均は音のエネルギーを平均してからdBに戻した値です。</p>
   <canvas id="graph" height="160" style="margin-top:12px;background:var(--bg);border:1px solid var(--line)" aria-label="直近60秒の音の大きさ"></canvas>
   <p class="note">直近60秒の変化。破線は85 dBの位置です。</p>
   <div class="msg" id="msg"></div>
-  <details class="more"><summary>詳しい設定</summary>
+  <details class="more"><summary>騒音計に合わせて補正する</summary><p class="note">ふだんは変えなくてOKです。騒音計を持っている人向けの設定です。</p>
   <p class="note">騒音計と並べて測り、表示が合うように補正します。補正値はこの端末に保存されます。</p>
   <div class="row">
     <div><label for="off">補正値（dB）</label><input id="off" type="number" inputmode="decimal" step="0.5" value="100"></div>
-    <div style="display:flex;align-items:flex-end"><button id="offReset" class="sub" type="button" style="width:100%">初期値に戻す</button></div>
+    <div style="display:flex;align-items:flex-end"><button id="offReset" class="sub btn btn-secondary" type="button" style="width:100%">補正値を初期値に戻す</button></div>
   </div>
   </details>
 </section>
@@ -131,6 +142,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <p class="note">工事の騒音に関する相談は、自治体の環境担当窓口へ。</p>
 </section>
 
+<section class="card"><h2>よくある質問</h2>
+<details class="more"><summary>騒音の基準を満たすか判断できますか？</summary><p>スマホのマイクや補正値で表示が変わる参考値です。同じ端末・同じ位置で、音がどう変わるかを比べてください。</p></details>
+<details class="more"><summary>補正値は変えたほうがいい？</summary><p>騒音計と比べて表示を合わせるための設定です。比べる騒音計がなければ、そのままで使ってください。「補正値を初期値に戻す」で100に戻ります。</p></details>
+<p>音の高さごとに比べるなら<a href="/spectrum/">スマホのスペクトラムアナライザー</a>、マイクに声が入るかは<a href="/mic/">マイクテスト</a>を使ってみてください。</p></section>
 <script>
 (function(){
 const $=id=>document.getElementById(id);

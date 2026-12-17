@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>モルタル・コンクリートの量計算（何袋いる？）｜KAIKIT</title>
+<title>コンクリート・モルタルの量計算（何袋いる？）｜KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="広さと厚みから、モルタル・コンクリートの袋数と生コンの量を計算します。四角い場所や丸い場所の寸法からも求められます。">
+<meta name="description" content="コンクリート・モルタルの量を広さと厚みから計算。必要な袋数と生コンの体積を出します。四角い場所・丸い場所・面積から入力できます。">
 <link rel="canonical" href="https://kaikit.net/concrete/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="モルタル・コンクリートの量計算（何袋いる？）｜KAIKIT">
-<meta property="og:description" content="広さと厚みから、モルタル・コンクリートの袋数と生コンの量を計算します。四角い場所や丸い場所の寸法からも求められます。">
+<meta property="og:title" content="コンクリート・モルタルの量計算（何袋いる？）｜KAIKIT">
+<meta property="og:description" content="コンクリート・モルタルの量を広さと厚みから計算。必要な袋数と生コンの体積を出します。四角い場所・丸い場所・面積から入力できます。">
+<meta property="og:image" content="https://kaikit.net/img/concrete.jpg">
 <meta property="og:url" content="https://kaikit.net/concrete/">
 <meta property="og:site_name" content="KAIKIT">
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
 <style>
 :root{
   --bg:#fafaf9; --fg:#161615; --sub:#6f6f6c; --line:#e4e4e2; --fill:#eeeeec; --accent:#aaf80e; --ink:#3b7300; --on-accent:#161615; --ring:#161615;
@@ -35,20 +37,18 @@ body>.top{max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inse
 .top h1{min-width:0}
 .top .home{flex-shrink:0}
 main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
-.lead{color:var(--sub);margin:0 0 1em}
+.lead{margin:0 0 1em}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
 .card h2{font-size:1.1rem;margin:0 0 .6em}
 label{display:block;font-size:.85rem;color:var(--sub);margin:.4em 0 .2em}
-input,select{width:100%;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg);font-family:inherit}
+input,select{width:100%;min-height:44px;font-size:1rem;padding:10px 12px;border:1px solid var(--sub);border-radius:10px;background:var(--bg);color:var(--fg);font-family:inherit}
+input::placeholder{color:var(--sub);opacity:.7;font-weight:400}
 input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-button{font-size:1rem;padding:12px 16px;border-radius:10px;border:1px solid var(--ring);background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:inherit;touch-action:manipulation}
-button.sub{background:transparent;color:var(--fg);border-color:var(--line)}
-button:disabled{opacity:.5;cursor:default}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:1;min-width:0;padding:10px;background:transparent;color:var(--fg);border-color:var(--line)}
-.tabs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--ring)}
+.tabbar{margin-bottom:12px;gap:8px}
+main a{color:var(--ink);text-underline-offset:3px}
+.faq p{margin:8px 0 0}
 .big{font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
 .big small{font-size:1rem;font-weight:600;color:var(--sub);margin-left:4px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
@@ -80,30 +80,30 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .foot{max-width:720px}
 }
 .readout{text-align:center}
-.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
 .with-unit{display:flex;align-items:center;gap:8px}.with-unit input{flex:1;width:0}.with-unit span{min-width:1.8em;color:var(--sub)}
 </style>
 </head>
 <body>
-<header class="top"><h1>モルタル・コンクリートの量計算</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+<header class="top"><h1>コンクリート・モルタルの量計算</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
-<p class="lead">広さと厚みから、必要な袋数と生コンの量を出します。</p>
+<p class="lead">何袋いるか迷ったら、作る場所の広さと厚みを入れてください。必要な袋数と生コン（工場で練って運ばれるコンクリート）の量が、自動で下に出ます。</p>
+<p class="note">袋に書かれた「練り上がり量」や「できあがり量」を確認して、「袋の表示に合わせる」の設定を変えてください。</p>
 
 <section class="card">
-  <h2>打つ場所</h2>
-  <div class="tabs">
-    <button id="tRect" class="on" type="button">四角</button>
-    <button id="tArea" type="button">面積で入れる</button>
-    <button id="tCircle" type="button">丸（束石など）</button>
+  <h2>作る場所</h2>
+  <div class="tabbar" role="tablist" aria-label="場所の形・入力方法">
+    <button id="tRect" class="on" type="button" role="tab" aria-selected="true" aria-controls="gRect">四角い所</button>
+    <button id="tArea" type="button" role="tab" aria-selected="false" aria-controls="gArea">面積を入れる</button>
+    <button id="tCircle" type="button" role="tab" aria-selected="false" aria-controls="gCircle">丸い所</button>
   </div>
-  <div class="row" id="gRect">
+  <div class="row" id="gRect" role="tabpanel" aria-labelledby="tRect">
     <div><label for="w">幅（m）</label><div class="with-unit"><input id="w" type="number" inputmode="decimal" step="any" placeholder="例 1.0"><span>m</span></div></div>
     <div><label for="d">奥行き（m）</label><div class="with-unit"><input id="d" type="number" inputmode="decimal" step="any" placeholder="例 2.0"><span>m</span></div></div>
   </div>
-  <div class="row" id="gArea" hidden>
+  <div class="row" id="gArea" role="tabpanel" aria-labelledby="tArea" hidden>
     <div><label for="a">面積（㎡）</label><div class="with-unit"><input id="a" type="number" inputmode="decimal" step="any" placeholder="例 2.0"><span>㎡</span></div></div>
   </div>
-  <div class="row" id="gCircle" hidden>
+  <div class="row" id="gCircle" role="tabpanel" aria-labelledby="tCircle" hidden>
     <div><label for="dia">直径（cm）</label><div class="with-unit"><input id="dia" type="number" inputmode="decimal" step="any" placeholder="例 30"><span>cm</span></div></div>
   </div>
   <div class="row">
@@ -121,22 +121,22 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 
 <section class="card">
-  <h2>結果</h2>
-  <p class="note" id="emptyResult">広さと厚みを入れると、ここに出ます</p>
+  <h2>必要な袋数と量</h2>
+  <p class="empty" id="emptyResult" role="status">場所の寸法と厚みを入れると、ここに必要な袋数・生コンの量・袋の重さの合計が出ます。</p>
   <div id="resultValues" hidden>
   <div class="readout"><span class="big" id="bags">—</span><small>袋</small></div>
   <div class="stats">
     <div class="stat"><div class="k">必要な量（ロス込み）</div><div class="v" id="vol">—</div></div>
-    <div class="stat"><div class="k">生コンなら</div><div class="v" id="m3">—</div></div>
+    <div class="stat"><div class="k">生コンで頼むなら</div><div class="v" id="m3">—</div></div>
     <div class="stat"><div class="k">袋の重さの合計</div><div class="v" id="wt">—</div></div>
   </div>
   </div>
+  <p class="note">ロスは、こぼれたり余ったりする分です。初期設定では必要な量に10％を足しています。下の設定で変えられます。</p>
   <div class="msg" id="msg"></div>
 
 </section>
 
-<details class="more"><summary>詳しい設定</summary>
-  <h2>袋の表示に合わせる</h2>
+<details class="more"><summary>袋の表示に合わせる</summary>
   <div class="row">
     <div><label for="loss">ロス（％）</label><div class="with-unit"><input id="loss" type="number" inputmode="decimal" step="any" value="10"><span>％</span></div></div>
 
@@ -146,6 +146,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <p class="note">「1袋でできる量」は、袋に書かれた「できあがり量」に合わせます。</p>
 </details>
 <p class="note">厚みがそろわない場所は、厚い所と薄い所の平均を入れます。</p>
+<section class="faq" aria-label="よくある質問">
+<details class="more"><summary>必要な袋数はどう計算していますか？</summary><p>面積×厚み×個数で体積を出し、ロス分を足して「1袋でできる量」で割ります。袋数の小数点以下は切り上げます。</p></details>
+<details class="more"><summary>袋ごとにできあがり量が違うときは？</summary><p>「袋の表示に合わせる」を開いて、「1袋でできる量（L）」と「1袋の重さ（kg）」を使う袋の表示に合わせてください。材料を切り替えると初期値に戻るので、切り替えた後に確認してください。</p></details>
+</section>
+<p>内装も計算するなら<a href="/material/">クロス・壁紙・床材の必要量計算</a>、傾きを調べるなら<a href="/slope/">寸勾配・角度の換算と水平器</a>を使ってください。</p>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -153,7 +158,7 @@ let shape='rect';
 const n=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:0};
 const def={m:{kg:25,yl:13},c:{kg:25,yl:12}};
 function setShape(s){shape=s;
-  [['rect','tRect','gRect'],['area','tArea','gArea'],['circle','tCircle','gCircle']].forEach(([k,t,g])=>{$(t).classList.toggle('on',k===s);$(g).hidden=k!==s});
+  [['rect','tRect','gRect'],['area','tArea','gArea'],['circle','tCircle','gCircle']].forEach(([k,t,g])=>{$(t).classList.toggle('on',k===s);$(t).setAttribute('aria-selected',String(k===s));$(g).hidden=k!==s});
   calc();}
 function calc(){
   const ready=(shape==='rect'?n('w')>0&&n('d')>0:shape==='area'?n('a')>0:n('dia')>0)&&n('t')>0;
@@ -166,7 +171,7 @@ function calc(){
   const cnt=Math.max(1,Math.round(n('cnt')));
   const vol=area*n('t')/1000*cnt*(1+n('loss')/100);
   const L=vol*1000,yl=n('yl'),kg=n('kg');
-  if(vol<=0||yl<=0){['bags','vol','m3','wt'].forEach(i=>$(i).textContent='—');$('msg').textContent='詳しい設定の「1袋でできる量」に、0より大きい数字を入れてください。';return}
+  if(vol<=0||yl<=0){['bags','vol','m3','wt'].forEach(i=>$(i).textContent='—');$('msg').textContent='「袋の表示に合わせる」の「1袋でできる量」に、0より大きい数字を入れてください。';return}
   const bags=Math.ceil(L/yl);
   $('bags').textContent=bags;
   $('vol').textContent=L<1000?L.toFixed(1)+' L':vol.toFixed(2)+' ㎥';
