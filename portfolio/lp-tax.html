@@ -272,6 +272,8 @@
     html { scroll-behavior: auto; }
     .btn, summary::after { transition: none; }
   }
+  .hero { padding: 28px 0 36px; }
+  @media (min-width: 900px) { .hero .photo img { max-height: 320px; object-fit: cover; } }
 </style>
 <!-- hide-then-fade only when the observer exists; otherwise everything stays visible -->
 <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
@@ -287,7 +289,7 @@
         <span>しるべ税理士事務所<small>SHIRUBE TAX OFFICE</small></span>
       </a>
       <nav class="nav" aria-label="ページ内"><a href="#services"><span class="pc">サービスと</span>料金</a><a href="#why">担当<span class="pc">と進め方</span></a><a href="#faq"><span class="pc">よくある</span>質問</a><a href="#access">アクセス</a></nav>
-      <a class="btn small" href="#form">初回相談</a>
+      <a class="btn small" href="#form">初回相談（デモ）</a>
     </div>
   </header>
 
@@ -299,10 +301,9 @@
           <h1><span class="nw">申告と帳簿は、</span><span class="nw">税理士に任せて</span><span class="nw">本業へ。</span></h1>
           <p class="sub">最初の相談から申告まで、代表税理士が直接担当します。</p>
           <div class="actions">
-            <a class="btn" href="#form">初回相談を予約する</a>
-            <a class="link" href="#fees">料金を見る</a>
+            <a class="btn" href="#fees">サービスと料金</a>
+            <a class="link" href="#form">初回相談を試す（デモ）</a>
           </div>
-          <p class="note">初回相談は60分・無料です。</p>
           <ul class="facts">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>しるべ駅 徒歩4分</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>平日19時まで・土曜も面談</li>
@@ -315,17 +316,7 @@
       </div>
     </div>
 
-    <section class="worries">
-      <div class="wrap">
-        <div class="heading reveal"><h2><span class="nw">こんなところで、</span><span class="nw">手が止まっていませんか</span></h2></div>
-        <ul class="reveal">
-          <li><span class="nw">領収書がたまる一方で、</span><span class="nw">手をつけられない</span></li>
-          <li><span class="nw">副業や開業で、申告がいるのか、</span><span class="nw">青色にするべきか迷っている</span></li>
-          <li><span class="nw">インボイスに登録するか、</span><span class="nw">決めきれない</span></li>
-        </ul>
-        <p class="answer reveal">書類は箱に入ったままでも大丈夫です。何から始めるか、<span class="nw">初回相談</span>で一緒に決めます。</p>
-      </div>
-    </section>
+
 
     <section class="services" id="services">
       <div class="wrap">
@@ -335,7 +326,7 @@
             <caption class="vh">サービスと料金（税込）</caption>
             <thead><tr><th scope="col">サービス</th><th scope="col">内容</th><th scope="col">料金（税込）</th></tr></thead>
             <tbody>
-              <tr><th scope="row">初回相談</th><td class="desc">今の状況をお聞きして、必要な作業をご説明します（60分）</td><td class="price">無料</td></tr>
+              <tr><th scope="row">初回相談</th><td class="desc">今の状況をお聞きして、必要な作業をご説明します（60分）</td><td class="price">0<small>円</small></td></tr>
               <tr><th scope="row">確定申告（白色）</th><td class="desc">所得税申告1年分の作成・提出。記帳代行・消費税申告は別料金です。<span class="cond">記帳済み・帳簿修正なし・年間売上<span class="nw">300万円</span>まで</span></td><td class="price">27,500<small>円</small></td></tr>
               <tr><th scope="row">確定申告（青色）</th><td class="desc">青色申告決算書と所得税申告1年分の作成・提出。記帳代行・消費税申告は別料金です。<span class="cond">記帳済み・帳簿修正なし・年間売上<span class="nw">1,000万円</span>まで</span></td><td class="price">55,000<small>円</small></td></tr>
               <tr><th scope="row">消費税の申告</th><td class="desc">個人の方の消費税の申告書を作成し、提出まで行います（1年分）<span class="cond">記帳済み・簡易課税で計算する場合。記帳代行は別料金、それ以外の計算方法はお見積もり</span></td><td class="price">22,000<small>円</small></td></tr>
@@ -347,7 +338,7 @@
           </table>
           <p class="fees-note">白色・青色申告は事業所得・給与所得が対象です。売上条件をこえる場合や、帳簿修正、その他の所得の申告は別途お見積もりです。記帳がまだの場合は記帳代行を組み合わせます。追加作業は、着手前に内容と税込総額をご案内し、ご了承後に進めます。</p>
         </div>
-        <p class="center more reveal"><a class="btn" href="#form">初回相談を予約する</a></p>
+        <p class="center more reveal"><a class="btn" href="#form">初回相談を試す（デモ）</a></p>
       </div>
     </section>
 
@@ -366,23 +357,12 @@
             <div><h3>ご用意いただくもの</h3><p>領収書と請求書の控え、通帳やカードの明細、前年の申告書の控え（あれば）。</p></div></li>
           <li><span class="icon-box"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg></span>
             <div><h3>白部が引き受けること</h3><p>帳簿の確認、申告書の作成、e-Taxでの提出まで。記帳代行の入力も、最後は白部が確かめます。控えはPDFでお渡しし、お預かりした書類は申告後にまとめてお返しします。</p></div></li>
-          <li><span class="icon-box"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg></span>
-            <div><h3>初回相談で決めること</h3><p>申告が必要か、白色と青色のどちらにするか、どこまでを任せるか。</p></div></li>
+
         </ul>
       </div>
     </section>
 
-    <section class="flow">
-      <div class="wrap">
-        <div class="heading center reveal"><h2>ご相談からご契約までの流れ</h2></div>
-        <ol class="reveal">
-          <li><h3>ご予約</h3><p>フォームかお電話で、ご希望の日時をお知らせください。</p></li>
-          <li><h3>初回相談</h3><p>来所かオンラインで。いまの状況と、任せたい範囲をうかがいます。</p></li>
-          <li><h3>お見積もり</h3><p>相談から1週間ほどで、作業と料金を書面でお出しします。持ち帰ってご検討ください。</p></li>
-          <li><h3>ご契約・スタート</h3><p>ご納得いただけたら契約書を交わし、作業を始めます。</p></li>
-        </ol>
-      </div>
-    </section>
+
 
     <section class="faq" id="faq">
       <div class="wrap grid">
@@ -437,10 +417,10 @@
 
     <section class="contact" id="contact">
       <div class="wrap inner">
-        <div class="heading center reveal"><h2>まずは、初回相談から</h2><p>相談したからといって、契約する必要はありません。</p></div>
+        <div class="heading center reveal"><h2>初回相談（デモ）</h2></div>
         <!-- No form element: this demo has no submission path, including without JavaScript. -->
         <div class="demo-form reveal" id="form" role="group" aria-labelledby="form-title">
-          <h3 id="form-title">フォームで予約する<span class="nw">（デモ）</span></h3>
+          <h3 id="form-title">希望内容を入力する</h3>
           <div class="field"><label for="f-name">お名前<span class="req">必須</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
           <div class="field"><label for="f-mail">メールアドレス<span class="req">必須</span></label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="f-topic">ご相談の内容</label>
@@ -467,7 +447,7 @@
           <p class="form-done" role="status" aria-atomic="true" hidden></p>
         </div>
         <div class="tel reveal" id="tel">
-          <p><strong>お電話でも予約できます</strong></p>
+          <p><strong>電話窓口の見本</strong></p>
           <p class="num">000-1234-5678<small>架空の番号です。つながりません</small></p>
           <p>受付時間は<a href="#access">アクセス欄</a>のとおりです</p>
         </div>
@@ -489,7 +469,7 @@
 
   <nav class="sticky" aria-label="初回相談">
     <a class="tel-link" href="#tel">電話番号を見る</a>
-    <a class="web" href="#form">初回相談を予約</a>
+    <a class="web" href="#form">初回相談（デモ）</a>
   </nav>
 
 <script>

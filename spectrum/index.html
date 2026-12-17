@@ -6,11 +6,11 @@
 <title>異音の見える化（周波数を見て対策前後を比べる）｜KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="車や家のビビり音・こもり音をマイクで拾って周波数を見える化。対策前と対策後を録って重ねて比べられるので、デッドニングや防振の効果確認に使えます。">
+<meta name="description" content="ビビり音やこもり音を対策の前後で5秒ずつ録り、周波数ごとの変化をグラフで比べられます。">
 <link rel="canonical" href="https://kaikit.net/spectrum/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="異音の見える化（周波数を見て対策前後を比べる）｜KAIKIT">
-<meta property="og:description" content="車や家のビビり音・こもり音をマイクで拾って周波数を見える化。対策前と対策後を録って重ねて比べられるので、デッドニングや防振の効果確認に使えます。">
+<meta property="og:description" content="ビビり音やこもり音を対策の前後で5秒ずつ録り、周波数ごとの変化をグラフで比べられます。">
 <meta property="og:url" content="https://kaikit.net/spectrum/">
 <meta property="og:site_name" content="KAIKIT">
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
@@ -81,46 +81,44 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 }
 
 #wf{background:#0f172a}
+.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
 </style>
 </head>
 <body>
-<header class="top"><h1>異音の見える化</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<header class="top"><h1>異音の見える化</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
-<p class="lead">ビビり音やこもり音をマイクで拾って、どの周波数が鳴っているかを色で見せます。対策の前と後を録って重ねれば、効いたかどうかがひと目でわかります。</p>
-
-<section class="card">
-  <h2>リアルタイム表示</h2>
-  <div class="row">
-    <div><label for="range">表示する範囲</label>
-      <select id="range"><option value="20,500">低音（20〜500Hz）</option><option value="20,2000">中低音（20〜2000Hz）</option><option value="20,20000">全体（20Hz〜20kHz）</option></select></div>
-    <div><label>いちばん大きい音</label><input id="peak" type="text" readonly value="—"></div>
-  </div>
-  <canvas id="wf" height="240" style="margin-top:10px" aria-label="周波数の時間変化"></canvas>
-  <p class="note">右から左へ流れます。縦が周波数（上ほど高い音）、明るいほど大きい音です。</p>
-  <div class="btns">
-    <button id="start" type="button">マイクをオンにする</button>
-    <button id="stop" class="sub" type="button" disabled>止める</button>
-  </div>
-  <div class="msg" id="msg"></div>
-</section>
+<p class="lead">同じ音量・同じスマホの位置で、対策の前と後を5秒ずつ録って比べます。</p>
 
 <section class="card">
   <h2>対策の前と後を比べる</h2>
-  <p class="note">同じ場所・同じ音量・同じスマホの位置で、それぞれ5秒ずつ録ります。</p>
   <div class="btns">
-    <button id="recA" class="sub" type="button" disabled>対策前を録る（5秒）</button>
-    <button id="recB" class="sub" type="button" disabled>対策後を録る（5秒）</button>
-    <button id="save" class="sub" type="button" disabled>画像で保存</button>
+    <button id="recA" type="button">対策前を5秒録る</button>
+    <button id="recB" class="sub" type="button" disabled>対策後を5秒録る</button>
+    <button id="stop" class="sub" type="button" disabled>停止</button>
   </div>
-  <canvas id="cmp" height="280" style="margin-top:10px;background:var(--bg);border:1px solid var(--line)" aria-label="対策前と対策後の比較"></canvas>
-  <div id="peaks" class="note" style="margin-top:8px"></div>
+  <div class="msg" id="msg" role="status"></div>
+  <div id="peaks" class="note" style="margin-top:8px">対策前と対策後を録ると、ここに比較が出ます</div>
+  <canvas id="cmp" height="280" style="margin-top:10px" aria-label="対策前と対策後の比較"></canvas>
+  <div class="btns"><button id="save" class="sub" type="button" disabled>画像で保存</button></div>
+  <details class="more"><summary>詳しい設定</summary><div class="row">
+    <div><label for="range">表示する範囲</label>
+      <select id="range"><option value="20,500">低音（20〜500Hz）</option><option value="20,2000">中低音（20〜2000Hz）</option><option value="20,20000">全体（20Hz〜20kHz）</option></select></div>
+  </div></details>
+  <details class="more"><summary>測定中の音を色で見る</summary>
+    <div><label for="peak">いちばん目立つ高さ（周波数）</label><input id="peak" type="text" readonly value="—"></div>
+  <canvas id="wf" height="240" style="margin-top:10px" aria-label="周波数の時間変化"></canvas>
+  <p class="note">右から左へ流れます。縦が周波数（上ほど高い音）、明るいほど大きい音です。</p>
+  <div class="btns">
+    <button id="start" class="sub" type="button">測定開始</button>
+  </div>
+  </details>
 </section>
 
 <section class="card">
-  <h2>使い方のコツ</h2>
+  <h2>ビビり音を比べるコツ</h2>
   <ul class="howto">
     <li>車なら、気になる音が出る曲や周波数（スイープ音）を流して、音が鳴る場所の近くにスマホを置きます。</li>
-    <li>ビビり音は特定の周波数で急に明るい線が出ます。その周波数を覚えておくと、対策後の確認が楽です。</li>
+    <li>比較グラフは横が音の高さ、縦がマイクに入った強さです。同じ高さで対策後の線が下がったかを見ます。</li>
     <li>スマホのマイクは低い音（50Hz以下）を拾いにくいので、低音側は目安として見てください。</li>
     <li>録った音はこの端末の中だけで処理していて、どこにも送っていません。</li>
   </ul>
@@ -132,7 +130,7 @@ const $=id=>document.getElementById(id);
 let ctx,an,stream,buf,raf=0,fmin=20,fmax=500,rec=null,specA=null,specB=null;
 const MIN_DB=-110,MAX_DB=-20;
 function msg(t){$('msg').textContent=t||''}
-function fitCanvas(c){const r=window.devicePixelRatio||1;const w=c.clientWidth;const h=+c.getAttribute('height');c.width=Math.round(w*r);c.height=Math.round(h*r);c.style.height=h+'px'}
+function fitCanvas(c){const r=window.devicePixelRatio||1;const w=c.clientWidth||$('cmp').clientWidth;const h=+(c.dataset.height||(c.dataset.height=c.getAttribute('height')));c.width=Math.round(w*r);c.height=Math.round(h*r);c.style.height=h+'px'}
 function color(v){ // v 0..1
   v=Math.max(0,Math.min(1,v));
   const h=240-240*v, l=10+v*55;
@@ -176,19 +174,21 @@ async function start(){
   ctx.createMediaStreamSource(stream).connect(an);
   buf=new Float32Array(an.frequencyBinCount);
   fitCanvas($('wf'));const g=$('wf').getContext('2d');g.fillStyle='#0f172a';g.fillRect(0,0,$('wf').width,$('wf').height);
-  msg('');$('start').disabled=true;$('stop').disabled=false;$('recA').disabled=false;$('recB').disabled=false;
+  msg('');$('start').disabled=true;$('stop').disabled=false;$('recA').disabled=false;$('recB').disabled=!specA;
   draw();
 }
 function stop(){
   cancelAnimationFrame(raf);raf=0;
   if(stream)stream.getTracks().forEach(t=>t.stop());
   if(ctx)ctx.close();ctx=null;rec=null;
-  $('start').disabled=false;$('stop').disabled=true;$('recA').disabled=true;$('recB').disabled=true;
-  $('recA').textContent='対策前を録る（5秒）';$('recB').textContent='対策後を録る（5秒）';
+  $('start').disabled=false;$('stop').disabled=true;$('recA').disabled=false;$('recB').disabled=!specA;
+  $('recA').textContent='対策前を5秒録る';$('recB').textContent='対策後を5秒録る';
+  updateButtons();
 }
 function startRec(which){
   if(!ctx||rec)return;
   rec={which,t0:performance.now(),n:0,sum:new Float64Array(buf.length)};
+  $('recA').disabled=true;$('recB').disabled=true;
   $(which==='A'?'recA':'recB').textContent='録音中…';
 }
 function finishRec(){
@@ -196,7 +196,11 @@ function finishRec(){
   for(let i=0;i<s.length;i++)s[i]=10*Math.log10(rec.sum[i]/Math.max(1,rec.n)+1e-20);
   const meta={spec:s,sr:ctx.sampleRate};
   if(rec.which==='A'){specA=meta;$('recA').textContent='対策前を録り直す'}else{specB=meta;$('recB').textContent='対策後を録り直す'}
-  rec=null;drawCmp();
+  rec=null;$('recA').disabled=false;$('recB').disabled=!specA;updateButtons();drawCmp();
+}
+function updateButtons(){
+  $('recA').classList.toggle('sub',!!specA&&!specB);
+  $('recB').classList.toggle('sub',!specA||!!specB);
 }
 function drawCmp(){
   const styles=getComputedStyle(document.documentElement),theme=name=>styles.getPropertyValue('--'+name).trim();
@@ -215,7 +219,7 @@ function drawCmp(){
   g.fillStyle=theme('sub');g.fillRect(L+8*r,T+6*r,14*r,3*r);g.fillStyle=theme('fg');g.fillText('対策前',L+26*r,T+11*r);
   g.fillStyle=theme('ink');g.fillRect(L+80*r,T+6*r,14*r,3*r);g.fillStyle=theme('fg');g.fillText('対策後',L+98*r,T+11*r);
   $('save').disabled=!(specA||specB);
-  $('peaks').innerHTML=[['対策前',specA],['対策後',specB]].filter(x=>x[1]).map(([n,m])=>n+'の大きい音：'+peaks(m).map(p=>fmtHz(p.f)+'（'+p.v.toFixed(0)+'dB）').join('、')).join('<br>')+(specA&&specB?'<br>'+diffText():'');
+  $('peaks').innerHTML=[['対策前',specA],['対策後',specB]].filter(x=>x[1]).map(([n,m])=>n+'の目立つ高さ：'+peaks(m).map(p=>fmtHz(p.f)+'（'+p.v.toFixed(0)+'dB）').join('、')).join('<br>')+(specA&&specB?'<br>'+diffText():'')||'対策前と対策後を録ると、ここに比較が出ます';
 }
 function peaks(m){
   const s=m.spec,n=s.length,hz=m.sr/2/n;const b0=Math.max(2,Math.round(fmin/hz)),b1=Math.min(n-2,Math.round(fmax/hz));
@@ -229,10 +233,15 @@ function diffText(){
   const nb=specB.spec.length,b=Math.round(p.f/(specB.sr/2)*nb);let v=-Infinity;
   for(let i=Math.max(1,b-2);i<=Math.min(nb-1,b+2);i++)v=Math.max(v,specB.spec[i]);
   const d=v-p.v;
-  return '対策前に一番大きかった '+fmtHz(p.f)+' は、'+(Math.abs(d)<0.5?'対策後もほぼ変わっていません。':'対策後に '+(d<0?Math.abs(d).toFixed(1)+'dB 下がりました。':d.toFixed(1)+'dB 上がっています。'));
+  return '対策前にいちばん目立った '+fmtHz(p.f)+' は、'+(Math.abs(d)<0.5?'対策後もほぼ変わっていません。':'対策後に '+(d<0?Math.abs(d).toFixed(1)+'dB 下がりました。':d.toFixed(1)+'dB 上がっています。'));
 }
 $('start').onclick=start;$('stop').onclick=stop;
-$('recA').onclick=()=>startRec('A');$('recB').onclick=()=>startRec('B');
+async function record(which){
+  $('recA').disabled=true;$('recB').disabled=true;
+  if(!ctx)await start();
+  if(ctx)startRec(which);else{$('recA').disabled=false;$('recB').disabled=!specA}
+}
+$('recA').onclick=()=>record('A');$('recB').onclick=()=>record('B');
 $('range').addEventListener('change',()=>{[fmin,fmax]=$('range').value.split(',').map(Number);if(specA||specB)drawCmp()});
 $('save').onclick=()=>{const a=document.createElement('a');a.download='kaikit-spectrum.png';a.href=$('cmp').toDataURL('image/png');a.click()};
 window.addEventListener('resize',()=>{if(specA||specB)drawCmp()});

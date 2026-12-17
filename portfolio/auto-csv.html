@@ -124,6 +124,9 @@
     .actions > button { flex: 1 1 135px; }
     section { padding: 28px 0; }
   }
+  .hero { padding: 8px 0 20px; }
+  #demo { padding-top: 20px; }
+  .setup-details { padding: 0 16px 16px; }
 </style>
 </head>
 <body>
@@ -132,32 +135,34 @@
   <header class="hero"><div class="wrap">
     <p class="eyebrow">KAIKIT / 業務の自動化 / CSV整形</p>
     <h1>注文CSVを、<br>発送しやすい一覧に。</h1>
-    <p class="lead">注文データから宛名・住所・品名・個数を抜き出す作業をまとめます。同じ注文番号の行をひとつにし、発送ごとに内容を確認できます。</p>
-    <a class="jump" href="#demo">デモを試す ↓</a>
+
   </div></header>
   <main>
-    <section aria-label="手作業と自動化の比較"><div class="wrap compare">
-      <div><h3>手作業だと</h3><ul><li>必要な列を探して並べ替えます。</li><li>同じ注文の行を探し、品名と個数をまとめます。</li></ul></div>
-      <div class="after"><h3>自動化すると</h3><ul><li>見出しをもとに必要な項目を取り出します。</li><li>注文番号ごとに発送の一覧を作ります。</li></ul></div>
-    </div></section>
+
     <section id="demo" aria-labelledby="demo-title"><div class="wrap">
-      <h2 id="demo-title">ブラウザで動くデモ</h2>
-      <p>ダミーのCSVで試せます。書き換えたり、自分のCSVを選んだりしてから「実行」を押してください。</p>
+      <h2 id="demo-title">注文CSVの整形を試す</h2>
       <noscript><p>このデモを動かすには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
       <div class="demo-panel">
-        <p class="note">ファイルはブラウザの中だけで処理し、どこにも送りません。</p><div class="file-controls"><div><label for="csv-file">自分のCSVを選ぶ（1MBまで）</label><input type="file" id="csv-file" accept=".csv,text/csv" aria-describedby="csv-help"></div><div><label for="encoding">ファイルの文字コード</label><select id="encoding"><option value="utf-8">UTF-8</option><option value="shift_jis">Shift_JIS</option></select></div></div><label for="csv-input">注文CSV（ここで編集できます）</label><textarea id="csv-input" spellcheck="false" aria-describedby="csv-help" wrap="soft"></textarea><p class="note" id="csv-help">見出しは「注文番号,宛名,住所,品名,個数」です。列順は変えられます。個数は1以上の整数です。空行は読み飛ばし、同じ注文の宛名・住所が違うときはお知らせします。</p>
-        <div class="actions"><button type="button" id="run">実行</button><button type="button" id="reset" class="secondary">ダミーデータに戻す</button><button type="button" id="download" class="secondary" disabled>結果をCSVで保存</button></div>
+        <details><summary>自分のCSVを使う・データを編集する</summary><div class="setup-details">
+          <p class="note">ファイルは端末内で処理し、外へ送りません。</p>
+          <p class="note" id="csv-help">見出しは「注文番号,宛名,住所,品名,個数」。列順は自由、個数は1以上の整数です。空行は読み飛ばし、同じ注文番号の宛名・住所が異なるときはお知らせします。</p>
+          <div class="file-controls"><div><label for="csv-file">CSVファイル（1MBまで）</label><input type="file" id="csv-file" accept=".csv,text/csv" aria-describedby="csv-help"></div><div><label for="encoding">文字コード</label><select id="encoding"><option value="utf-8">UTF-8</option><option value="shift_jis">Shift_JIS</option></select></div></div>
+          <label for="csv-input">注文CSV</label><textarea id="csv-input" spellcheck="false" aria-describedby="csv-help" wrap="soft"></textarea>
+          <p class="note">編集・読み込み後も下のボタンで発送一覧を作れます。</p>
+        </div></details>
+        <div class="actions"><button type="button" id="run">お試しデータで試す</button><button type="button" id="reset" class="secondary">お試しデータに戻す</button><button type="button" id="download" class="secondary" disabled>結果をCSVで保存</button></div>
         <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">デモを準備しています。</p>
         <div id="result" class="result" hidden><h3>発送の一覧</h3><p class="result-total" id="csv-count"></p><div id="result-table"></div><p class="note">表は横に動かせます。CSVでは「品名」と「個数」を別の列にし、複数の品名はセル内の改行で並べます。注文番号の先頭の0を残すには、表計算ソフトで文字列として読み込んでください。</p></div>
       </div>
     </div></section>
     <section aria-labelledby="gas-title"><div class="wrap">
-      <h2 id="gas-title">実際の納品で使うコード</h2>
+      <h2 id="gas-title">スプレッドシートで使うには</h2>
+      <details><summary>組み込み方とコードを見る</summary><div class="setup-details">
       <p>Google Apps Scriptで、スプレッドシートに組み込む例です。下の準備をしてから、コードを貼り付けて使います。</p>
       <ol class="setup"><li>注文CSVをスプレッドシートの「注文CSV」シートへ読み込みます。1行目にはデモと同じ見出しを置きます。</li><li>注文番号や住所は文字列として取り込みます。表計算ソフトで数値に変換された先頭の0は、この処理では復元できません。</li><li>「拡張機能 → Apps Script」にコードを貼り、<code>makeShippingList</code>を実行します。「発送一覧」を出力専用として更新します。同じ注文番号・品名の個数を合算し、宛先が違う場合は止めます。</li></ol>
       
-      <p class="note">初回実行では、ご自身のGoogleアカウントで使用するサービスの権限を承認します。コードの構文を確認済みです。Google環境での動作確認は、納品時にご利用のシートに合わせて行います。</p>
-      <details><summary>Google Apps Scriptのコードを見る</summary><pre><code id="gas-code">/** @OnlyCurrentDoc */
+      <p class="note">初回実行時はGoogleアカウントの権限承認が必要です。組み込み後の動作は、ご利用のシートで確認します。</p>
+<pre><code id="gas-code">/** @OnlyCurrentDoc */
 // 注文CSVを「注文CSV」シートへ読み込んでから実行します。
 // 見出し：注文番号、宛名、住所、品名、個数。列順は変更できます。
 function makeShippingList() {
@@ -219,7 +224,7 @@ function csvInteger(value, label) {
 function csvText(value) {
   return /^(?:\s*[=+@-]|[\t\r\n])/.test(value) ? &quot;'&quot; + value : value;
 }
-</code></pre></details>
+</code></pre></div></details>
       
     </div></section>
     <section><div class="wrap"><div class="custom-note"><h3>実際の案件では</h3><p>ショップごとの項目名、住所の分け方、発送ソフトが受け取る書式に合わせます。複数商品を同梱するルールや、注文番号・文字コードの扱いも事前に確認します。</p></div></div></section>
@@ -279,7 +284,7 @@ function csvText(value) {
     $('status').textContent = message;
     $('status').className = 'status ' + type;
   }
-  function invalidate(message = '入力を変更しました。「実行」で結果を更新できます。') {
+  function invalidate(message = '入力を変更しました。整形ボタンで結果を更新できます。') {
     $('result').hidden = true;
     $('download').disabled = true;
     status(message);
@@ -306,12 +311,14 @@ function csvText(value) {
   function reset() {
     readVersion += 1;
     $('csv-input').value = initial;
+    $('run').textContent = 'お試しデータで試す';
     $('csv-file').value = '';
     $('encoding').value = 'utf-8';
     $('run').disabled = false;
-    invalidate('ダミーデータが入っています。「実行」で発送一覧を作れます。');
+    invalidate('お試しデータが入っています。');
   }
   $('csv-input').addEventListener('input', () => {
+    $('run').textContent = '入力したCSVを整形する';
     readVersion += 1;
     $('csv-file').value = '';
     $('run').disabled = false;
@@ -331,7 +338,8 @@ function csvText(value) {
       try { contents = new TextDecoder($('encoding').value, { fatal: true }).decode(buffer); }
       catch { throw new Error('文字を読み取れませんでした。文字コードを切り替えてお試しください。'); }
       $('csv-input').value = contents;
-      status('「' + file.name + '」を読み込みました。「実行」で整形できます。');
+      $('run').textContent = '読み込んだCSVを整形する';
+      status('「' + file.name + '」を読み込みました。');
     } catch (error) {
       if (version === readVersion) {
         $('csv-input').value = '';

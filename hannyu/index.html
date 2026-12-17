@@ -6,11 +6,11 @@
 <title>搬入できるか計算｜家具・家電がドアや廊下・階段を通るかチェック | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="家具・家電の幅・奥行き・高さと、ドア、廊下の曲がり角、階段、エレベーターの寸法を入力して搬入経路を確認。立てたまま運ぶ条件や養生の余裕を変えて、通る向きと足りない寸法の目安を調べられます。ソファ・冷蔵庫・洗濯機・ベッドに対応しています。">
+<meta name="description" content="家具・家電の寸法と、ドア・廊下・階段の寸法から、通る向きや足りない幅を調べられます。">
 <link rel="canonical" href="https://kaikit.net/hannyu/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="搬入できるか計算｜家具・家電がドアや廊下・階段を通るかチェック | KAIKIT">
-<meta property="og:description" content="家具・家電の幅・奥行き・高さと、ドア、廊下の曲がり角、階段、エレベーターの寸法を入力して搬入経路を確認。立てたまま運ぶ条件や養生の余裕を変えて、通る向きと足りない寸法の目安を調べられます。ソファ・冷蔵庫・洗濯機・ベッドに対応しています。">
+<meta property="og:description" content="家具・家電の寸法と、ドア・廊下・階段の寸法から、通る向きや足りない幅を調べられます。">
 <meta property="og:url" content="https://kaikit.net/hannyu/">
 <meta property="og:site_name" content="KAIKIT">
 <meta property="og:image" content="https://kaikit.net/img/hannyu.jpg">
@@ -20,70 +20,52 @@
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="/hannyu/hannyu.css">
 <script defer src="/hannyu/hannyu.js"></script>
+<style>.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}</style>
 </head>
 <body data-preset="sofa2" data-page="all">
-<header class="top"><h1>搬入経路チェック</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<header class="top"><h1>搬入経路チェック</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
-<p class="lead">家具・家電と通り道の寸法を入れると、通る向きと狭い箇所の目安が分かります。</p>
-<section class="card" aria-labelledby="result-title">
-<h2 id="result-title">全体の結論</h2>
-<div id="conclusion" class="big" role="status" aria-live="polite">寸法を確認しています</div>
-<div class="stats"><div class="stat"><div class="k">○ 通る</div><div class="v" id="count-0">—</div></div><div class="stat"><div class="k">△ 要確認</div><div class="v" id="count-1">—</div></div><div class="stat"><div class="k">× 通らない</div><div class="v" id="count-2">—</div></div></div>
-<p class="note">箱形として扱った目安です。下の各箇所で、向きと足りない寸法を確認してください。</p>
-</section>
 <section class="card">
-<h2>品目の寸法</h2>
-<p class="preset-title">一般的な例（実物を測って直してください）</p>
-<div class="btns" role="group" aria-label="品目の一般的な例">
-<button class="sub" type="button" data-preset="sofa2">ソファ（2人掛けの例）160×85×80</button>
+<h2>家具・家電の寸法</h2>
+<div class="row">
+<div><label for="item-width">幅（cm）</label><input id="item-width" type="number" inputmode="decimal" min="0.1" step="any" placeholder="例：160"></div>
+<div><label for="item-depth">奥行き（cm）</label><input id="item-depth" type="number" inputmode="decimal" min="0.1" step="any" placeholder="例：85"></div>
+<div><label for="item-height">高さ（cm）</label><input id="item-height" type="number" inputmode="decimal" min="0.1" step="any" placeholder="例：80"></div>
+</div>
+<p class="note">家具・家電は、運ぶ状態の外寸を測ります。梱包のままなら梱包も含めます。</p>
+<p id="frame-note" class="note" hidden>側板の例を入れました。実物の寸法に直してください。</p>
+<details class="more"><summary>寸法の例を入れる</summary><div class="btns" role="group" aria-label="品目の寸法の例"><button class="sub" type="button" data-preset="sofa2">ソファ（2人掛けの例）160×85×80</button>
 <button class="sub" type="button" data-preset="sofa3">ソファ（3人掛けの例）200×90×85</button>
 <button class="sub" type="button" data-preset="fridge">冷蔵庫（400L前後の例）65×70×180</button>
 <button class="sub" type="button" data-preset="drum">洗濯機（ドラム式の例）64×72×106</button>
 <button class="sub" type="button" data-preset="washer">洗濯機（縦型の例）60×60×100</button>
-<button class="sub" type="button" data-preset="frame">ベッドフレーム（シングルの例・部品を実測）</button>
-<button class="sub" type="button" data-preset="mattress">マットレス（シングルの例）97×195×20</button>
-</div>
-<p id="frame-note" class="msg" hidden>組立前の一番大きな部品を測ってください。商品によって違うため、例の寸法は入れていません。</p>
-<div class="row">
-<div><label for="item-width">幅（cm）</label><input id="item-width" type="number" inputmode="decimal" min="0.1" step="any"></div>
-<div><label for="item-depth">奥行き（cm）</label><input id="item-depth" type="number" inputmode="decimal" min="0.1" step="any"></div>
-<div><label for="item-height">高さ（cm）</label><input id="item-height" type="number" inputmode="decimal" min="0.1" step="any"></div>
-</div>
+<button class="sub" type="button" data-preset="frame">ベッドフレーム（側板の例）200×15×3</button>
+<button class="sub" type="button" data-preset="mattress">マットレス（シングルの例）97×195×20</button></div></details>
+<details class="more"><summary>詳しい設定</summary>
 <label class="check"><input id="upright" type="checkbox">立てたまま運ぶ（横に倒さない）</label>
-<label for="margin">余裕（cm）</label><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="10">
-<p class="note">手を入れる分・養生の分として幅から引きます。初期の10cmは目安です。天井や扉の高さからは引きません。エレベーターのかごは幅と奥行きから引きます。</p>
+<label for="margin">手や養生のために空ける幅（cm）</label><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="10">
+<p class="note">通り道の幅から合計で引きます。エレベーター内は奥行きからも引きます。</p>
+</details>
+<p class="note">入力はこの端末のブラウザに保存されます。</p>
 </section>
 <section class="card">
 <h2>通り道（玄関から順に）</h2>
-<p class="note">最初の寸法は入力例です。現場で測り直してください。階段の頭上の高さは、段の先から天井までを測ります。</p>
 <div id="points"></div>
-<label for="point-type">追加する通り道の種類</label>
-<div class="row"><select id="point-type"><option value="door">ドア・開口</option><option value="corner">廊下の曲がり角（L字）</option><option value="straight">階段（まっすぐ）</option><option value="stairs">階段（折り返し・曲がり）</option><option value="elevator">エレベーター</option></select><button id="add" type="button">追加</button></div>
-<p class="note">入力はこの端末のブラウザーにページごとに保存します。経路は50か所まで追加できます。</p>
+<label for="point-type">通り道を追加</label>
+<div class="row"><select id="point-type"><option value="door">ドア・開口</option><option value="corner">廊下の曲がり角（L字）</option><option value="straight">階段（まっすぐ）</option><option value="stairs">階段（折り返し・曲がり）</option><option value="elevator">エレベーター</option></select><button id="add" class="sub" type="button">追加</button></div>
+</section>
+<section class="card" aria-labelledby="result-title">
+<h2 id="result-title">全体の結論</h2>
+<div id="conclusion" class="big" role="status" aria-live="polite">品目と通り道の寸法を入れると、ここに結論が出ます</div>
+<div class="stats" hidden><span id="count-0">—</span><span id="count-1">—</span><span id="count-2">—</span></div>
+<details class="more" id="orientation-panel" hidden><summary>通る向き</summary><ul id="route-orientations"></ul></details>
 </section>
 <noscript><p class="msg">計算にはJavaScriptを有効にしてください。</p></noscript>
-<section class="card"><h2>使い方</h2><ul class="howto"><li>品目の一般的な例を選び、幅・奥行き・高さを実物や梱包の寸法に直します。</li><li>玄関から設置場所までの順番に、ドア・曲がり角・階段などを追加します。</li><li>ドアは開けた状態の一番狭い所を測ります。ドアノブや蝶番、廊下の巾木の出っ張りも見て、巾木の上の壁面間だけで判断しないでください。</li><li>手や養生の分の余裕を入れ、上の結論と各箇所の向きを確認します。</li></ul></section>
-<section class="card"><h2>結果の見方・注意</h2>
-<p>○は入力した余裕を引いても通る目安、△は余裕を0にすると通る場合や、エレベーターへ斜めに入る可能性がある場合です。×は計算した向きでは通りません。余裕が小さいほど現場での確認が大切です。</p>
-<p>「あと○cm」は、余裕0cmでその箇所の幅・高さ・奥行きを同じだけ広げたと仮定した不足量の目安です。特定の幅だけを広げればよいという意味ではありません。</p>
-<p>大きな家具は分解できる部品ごとに、家電は梱包を含めた寸法でも確認してください。設置場所の広さと搬入経路の広さは別に確認が必要です。</p>
-<p>計算は箱形として扱った目安です。脚や取っ手の出っ張り、手すり、照明、ドアの厚み・ドアノブで実際は狭くなります。ソファを斜めに傾けて通すと計算より通ることもあります。判断に迷うときは購入店に搬入経路の確認を頼んでください。</p>
-<p class="note">ドアとまっすぐの階段は断面の幅・高さ、曲がり角は水平面で回せる長さを調べます。折り返し階段は階段幅と踊り場奥行きの小さい方を使うL字の近似です。段の勾配、連続した動き、向きを変えるための前後の空間、重量や作業人数は計算に含みません。エレベーターの斜め判定はかご内の箱の収まり方だけを調べ、扉からその姿勢へ移る動きは確認できません。</p>
+<section class="card"><h2>狭い場所の測り方</h2>
+<p>大きな家具は、外せる脚や背もたれ、分解した部品ごとの寸法で調べます。</p>
+<p>階段は手すりから反対の壁までの幅と、段の先から天井までの高さを測ります。</p>
+<p class="note">○は手や養生の余裕を含めて通る、△は余裕が足りないか傾ける必要がある、×は通らない判定です。寸法による目安で、曲がりながら傾ける動きや作業人数は含みません。搬入を頼むときは購入店に寸法と経路を伝えてください。</p>
 </section>
-<section class="card"><h2>よくある質問</h2>
-<details><summary>寸法の単位は何ですか？</summary><p>すべてcmです。商品がmm表記なら10で割って入力します。850mmは85cmです。</p></details>
-<details><summary>余裕10cmは何のためですか？</summary><p>手を入れる分や養生の分を見込む初期の目安です。通路や開口の幅から合計10cm引きます。左右それぞれ10cmではありません。現場に合わせて調整してください。</p></details>
-<details><summary>通る順番を変えるには？</summary><p>削除して追加し直すと末尾に入ります。玄関から部屋までの順に並べると確認しやすくなります。</p></details>
-<details><summary>梱包したままで測りますか？</summary><p>その状態で運ぶなら梱包の外寸を使います。開梱して運べるかは購入店に確認してください。</p></details>
-<details><summary>○なら搬入を頼めますか？</summary><p>計算上の目安です。重量、持ち手、作業人数、姿勢を変える場所などは判定しないので、購入店へ実測値と経路を伝えて確認してください。</p></details>
-</section>
-<section class="card"><h2>関連ツール</h2><ul class="links">
-<li><a href="/hannyu/sofa/">ソファの搬入チェック</a></li>
-<li><a href="/hannyu/reizouko/">冷蔵庫の搬入チェック</a></li>
-<li><a href="/hannyu/sentakuki/">洗濯機の搬入チェック</a></li>
-<li><a href="/hannyu/bed/">ベッドの搬入チェック</a></li>
-<li><a href="/material/">内装材料の拾い出し</a></li>
-</ul></section>
 </main>
 <div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
 <!-- ツール下 -->
@@ -96,4 +78,3 @@
 </footer>
 </body>
 </html>
-

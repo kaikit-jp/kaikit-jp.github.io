@@ -124,6 +124,9 @@
     .actions > button { flex: 1 1 135px; }
     section { padding: 28px 0; }
   }
+  .hero { padding: 8px 0 20px; }
+  #demo { padding-top: 20px; }
+  .setup-details { padding: 0 16px 16px; }
 </style>
 </head>
 <body>
@@ -132,32 +135,29 @@
   <header class="hero"><div class="wrap">
     <p class="eyebrow">KAIKIT / 業務の自動化 / 書類作成</p>
     <h1>取引先の一覧から、<br>請求書を作る。</h1>
-    <p class="lead">宛名や金額を請求書へ繰り返し写す作業をまとめます。一覧の1行ずつをテンプレートに差し込み、小計・消費税・合計を計算します。</p>
-    <a class="jump" href="#demo">デモを試す ↓</a>
+
   </div></header>
   <main>
-    <section aria-label="手作業と自動化の比較"><div class="wrap compare">
-      <div><h3>手作業だと</h3><ul><li>宛名・住所・明細を1枚ずつ写します。</li><li>金額を計算し、書類を保存します。</li></ul></div>
-      <div class="after"><h3>自動化すると</h3><ul><li>取引先の一覧から書類を作ります。</li><li>計算した金額を入れ、同じ書式でそろえます。</li></ul></div>
-    </div></section>
+
     <section id="demo" aria-labelledby="demo-title"><div class="wrap">
-      <h2 id="demo-title">ブラウザで動くデモ</h2>
-      <p>一覧の内容を変えて、「実行」を押してください。作成後は宛名ごとにプレビューを確認できます。</p>
+      <h2 id="demo-title">請求書の作成を試す</h2>
       <noscript><p>このデモを動かすには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
       <div class="demo-panel">
-        <div id="source-list"></div><p class="note">表は横に動かせます。金額は整数（円）です。消費税は10%、1円未満は切り捨てます。1行につき明細1件のサンプルです。すべて空の行は読み飛ばします。</p>
-        <div class="actions"><button type="button" id="run">実行</button><button type="button" id="reset" class="secondary">ダミーデータに戻す</button><button type="button" id="download" class="secondary" disabled>結果をCSVで保存</button></div>
+        <div class="actions"><button type="button" id="run">請求書をプレビューする</button><button type="button" id="reset" class="secondary">お試しデータに戻す</button><button type="button" id="download" class="secondary" disabled>結果をCSVで保存</button></div>
+        <p class="note">ここで試せるのはプレビューとCSVです。PDF保存は下の組み込み例で行います。</p>
         <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">デモを準備しています。</p>
-        <div id="result" class="result" hidden><h3>請求書のプレビュー</h3><label for="invoice-select">確認する請求書</label><select id="invoice-select"></select><div id="invoice-preview"></div><p class="note">ブラウザではプレビューと請求一覧CSVを作成します。PDFのDrive保存は、下のGoogle Apps Scriptで行います。</p></div>
+        <div id="result" class="result" hidden><h3>請求書のプレビュー</h3><label for="invoice-select">確認する請求書</label><select id="invoice-select"></select><div id="invoice-preview"></div></div>
+        <details><summary>取引先・明細を編集する</summary><div class="setup-details"><p class="note">1行につき明細1件。単価は税抜の整数（円）、消費税は10%で1円未満を切り捨てます。すべて空の行は読み飛ばします。</p><div id="source-list"></div></div></details>
       </div>
     </div></section>
     <section aria-labelledby="gas-title"><div class="wrap">
-      <h2 id="gas-title">実際の納品で使うコード</h2>
+      <h2 id="gas-title">スプレッドシートで使うには</h2>
+      <details><summary>組み込み方とコードを見る</summary><div class="setup-details">
       <p>Google Apps Scriptで、スプレッドシートに組み込む例です。下の準備をしてから、コードを貼り付けて使います。</p>
       <ol class="setup"><li>「取引先一覧」シートの1行目に「請求番号」「宛名」「住所」「品名」「個数」「単価」を置きます。請求番号は重複させず、単価は税抜の整数（円）で入力します。</li><li>「請求書テンプレート」シートをA1:F18の範囲で整えます。タイトルや項目のラベルを置き、次の差し込み先は空けておきます。</li><li>保存先のDriveフォルダーを用意し、Apps Scriptの「プロジェクトの設定 → スクリプト プロパティ」に<code>INVOICE_FOLDER_ID</code>とフォルダーIDを設定します。</li><li><code>createInvoicePdfs</code>を実行すると、シートをコピーして値を入れ、PDFを保存します。「取引先一覧」に「PDFのURL」列を追加して記録し、保存済みの行は次の実行で読み飛ばします。</li></ol>
       <div class="table-wrap" tabindex="0" role="region" aria-label="テンプレートの差し込み先"><table><caption>テンプレートの差し込み先（結合する場合は左上のセルです）</caption><thead><tr><th scope="col">セル</th><th scope="col">差し込む内容</th></tr></thead><tbody><tr><td>B4 / F4</td><td>請求番号 / 発行日</td></tr><tr><td>B6 / B7</td><td>宛名 / 住所</td></tr><tr><td>B10 / D10 / E10 / F10</td><td>品名 / 個数 / 単価 / 金額</td></tr><tr><td>F13 / F14 / F15</td><td>小計 / 消費税 / 合計</td></tr></tbody></table></div><p class="note">コピーしたシートは確認用に残します。PDFのURLがある行の内容を変更しても、自動では再発行しません。再発行の運用は案件ごとに決めます。</p>
-      <p class="note">初回実行では、ご自身のGoogleアカウントで使用するサービスの権限を承認します。コードの構文を確認済みです。Google環境での動作確認は、納品時にご利用のシートに合わせて行います。</p>
-      <details><summary>Google Apps Scriptのコードを見る</summary><pre><code id="gas-code">// スプレッドシートに紐づけます。Drive保存・PDF取得の権限も使用します。
+      <p class="note">初回実行時はGoogleアカウントの権限承認が必要です。組み込み後の動作は、ご利用のシートで確認します。</p>
+<pre><code id="gas-code">// スプレッドシートに紐づけます。Drive保存・PDF取得の権限も使用します。
 // スクリプトプロパティ INVOICE_FOLDER_ID に保存先フォルダーのIDを設定します。
 // 「取引先一覧」の見出し：請求番号、宛名、住所、品名、個数、単価
 // 「請求書テンプレート」の配置はページ内の対応表を参照してください。
@@ -261,7 +261,7 @@ function invoiceInteger(value, label, minimum) {
 function invoiceText(value) {
   return /^(?:\s*[=+@-]|[\t\r\n])/.test(value) ? &quot;'&quot; + value : value;
 }
-</code></pre></details>
+</code></pre></div></details>
       <p class="note">PDF出力の方法：<a href="https://developers.google.com/apps-script/samples/automations/generate-pdfs" target="_blank" rel="noopener noreferrer">Googleの公式サンプル</a>を参考にしています。</p>
     </div></section>
     <section><div class="wrap"><div class="custom-note"><h3>実際の案件では</h3><p>請求書の書式、明細数、発行日、支払期限、保存先をご要望に合わせます。税率や端数の扱い、再発行の手順は、実際の運用を確認して決めます。</p></div></div></section>
@@ -321,7 +321,7 @@ function invoiceText(value) {
     $('status').textContent = message;
     $('status').className = 'status ' + type;
   }
-  function invalidate(message = '入力を変更しました。「実行」で結果を更新できます。') {
+  function invalidate(message = '入力を変更しました。「請求書をプレビューする」で結果を更新できます。') {
     $('result').hidden = true;
     $('download').disabled = true;
     status(message);
@@ -350,7 +350,7 @@ function invoiceText(value) {
   function reset() {
     controls = initial.map((row, index) => keys.map((key, column) => field(row[key], (index + 1) + '行目の' + headers[column], column > 3)));
     $('source-list').replaceChildren(table(headers, controls, '取引先の一覧（1行につき明細1件）', 'invoice-input'));
-    invalidate('ダミーデータが入っています。「実行」で請求書を作れます。');
+    invalidate('お試しデータが入っています。「請求書をプレビューする」で請求書を作れます。');
   }
   function preview() {
     const invoice = invoices[Number($('invoice-select').value)];

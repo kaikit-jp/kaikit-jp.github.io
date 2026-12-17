@@ -6,11 +6,11 @@
 <title>騒音の目安（スマホで今の音の大きさをdBで見る）｜KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="スマホのマイクで今の音の大きさをdBの目安で表示。最大・平均・最小とグラフも出ます。工事やDIYの音が近所にどれくらい届いているかの確認に。">
+<meta name="description" content="スマホのマイクで今の音の大きさをdBの参考値として表示します。同じ場所で音の変化を比べるときに使えます。">
 <link rel="canonical" href="https://kaikit.net/noise/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="騒音の目安（スマホで今の音の大きさをdBで見る）｜KAIKIT">
-<meta property="og:description" content="スマホのマイクで今の音の大きさをdBの目安で表示。最大・平均・最小とグラフも出ます。工事やDIYの音が近所にどれくらい届いているかの確認に。">
+<meta property="og:description" content="スマホのマイクで今の音の大きさをdBの参考値として表示します。同じ場所で音の変化を比べるときに使えます。">
 <meta property="og:url" content="https://kaikit.net/noise/">
 <meta property="og:site_name" content="KAIKIT">
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
@@ -80,41 +80,39 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .foot{max-width:720px}
 }
 
-:root{--warn:#9a5700;--ng:#dc2626}
-@media (prefers-color-scheme:dark){:root{--warn:#ffc16b;--ng:#ff7a6e}}
+.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
+.big{font-size:4.5rem}.stats{grid-template-columns:repeat(4,1fr);gap:6px}.stat{padding:8px}.stat .v{font-size:1rem}.readout small{color:var(--sub)}
 </style>
 </head>
 <body>
-<header class="top"><h1>騒音の目安</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<header class="top"><h1>騒音の目安</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
-<p class="lead">スマホのマイクで、今の音の大きさをdB（A特性）の目安で表示します。工事やDIYの音が、近所にどれくらい届いているかの確認に。</p>
+<p class="lead">スマホのマイクでの参考値で、騒音の基準を判定するものではありません。</p>
 
 <section class="card">
-  <div class="readout" style="text-align:center"><span class="big" id="now">—</span><small>dB</small></div>
-  <div id="level" style="text-align:center;font-weight:700;margin-top:4px">「測定スタート」を押してください</div>
+  <div class="btns">
+    <button id="start" type="button">測定開始</button>
+    <button id="stop" class="sub" type="button" disabled>停止</button>
+    <button id="reset" class="sub" type="button">記録をリセット</button>
+  </div>
+  <div class="readout" style="text-align:center"><span class="big" id="now">—</span><small>dB（参考値）</small></div>
+  <div id="level" style="text-align:center;color:var(--sub);margin-top:4px">測定を始めると、ここに出ます</div>
   <div class="stats">
     <div class="stat"><div class="k">最大</div><div class="v" id="max">—</div></div>
-    <div class="stat"><div class="k">平均（Leq）</div><div class="v" id="leq">—</div></div>
+    <div class="stat"><div class="k">平均</div><div class="v" id="leq">—</div></div>
     <div class="stat"><div class="k">最小</div><div class="v" id="min">—</div></div>
     <div class="stat"><div class="k">測った時間</div><div class="v" id="dur">—</div></div>
   </div>
   <canvas id="graph" height="160" style="margin-top:12px;background:var(--bg);border:1px solid var(--line)" aria-label="直近60秒の音の大きさ"></canvas>
-  <p class="note">直近60秒の変化です。赤い線は85dBです。</p>
-  <div class="btns">
-    <button id="start" type="button">測定スタート</button>
-    <button id="stop" class="sub" type="button" disabled>止める</button>
-    <button id="reset" class="sub" type="button">記録をリセット</button>
-  </div>
+  <p class="note">直近60秒の変化。破線は85 dBの位置です。</p>
   <div class="msg" id="msg"></div>
-</section>
-
-<section class="card">
-  <h2>補正</h2>
-  <p class="note">スマホによってマイクの感度が違うため、表示はあくまで目安です。騒音計があれば並べて測り、表示が同じになるよう補正値を合わせると精度が上がります。補正値はこの端末に保存されます。</p>
+  <details class="more"><summary>詳しい設定</summary>
+  <p class="note">騒音計と並べて測り、表示が合うように補正します。補正値はこの端末に保存されます。</p>
   <div class="row">
     <div><label for="off">補正値（dB）</label><input id="off" type="number" inputmode="decimal" step="0.5" value="100"></div>
     <div style="display:flex;align-items:flex-end"><button id="offReset" class="sub" type="button" style="width:100%">初期値に戻す</button></div>
   </div>
+  </details>
 </section>
 
 <section class="card">
@@ -127,11 +125,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       <tr><td class="num">60</td><td>普通の会話、洗濯機</td></tr>
       <tr><td class="num">70</td><td>掃除機、騒がしい街の中</td></tr>
       <tr><td class="num">80</td><td>電車の車内、インパクトドライバーの近く</td></tr>
-      <tr><td class="num">85</td><td>騒音規制法の特定建設作業の規制基準（敷地の境界で）</td></tr>
       <tr><td class="num">90〜100</td><td>丸ノコ・ディスクグラインダーの近く、電車のガード下</td></tr>
     </tbody>
   </table>
-  <p class="note">くい打ちやさく岩機など「特定建設作業」は、敷地の境界で85dBを超えないことが法律で決められています。作業時間や曜日の決まりは自治体によって違います。正式な測定には計量法に合った騒音計を使ってください。</p>
+  <p class="note">工事の騒音に関する相談は、自治体の環境担当窓口へ。</p>
 </section>
 
 <script>
@@ -144,7 +141,7 @@ try{const s=localStorage.getItem(offKey);if(s!=null)$('off').value=s}catch(e){}
 function off(){const v=parseFloat($('off').value);return Number.isFinite(v)?v:DEF_OFF}
 function msg(t){$('msg').textContent=t||''}
 function aWeight(f){const f2=f*f;const ra=(12194*12194*f2*f2)/((f2+20.6*20.6)*Math.sqrt((f2+107.7*107.7)*(f2+737.9*737.9))*(f2+12194*12194));return 20*Math.log10(ra)+2.0}
-function label(v){if(v<45)return'静か';if(v<60)return'普通';if(v<75)return'やや大きい';if(v<85)return'大きい';return'とても大きい（85dB超え）'}
+function label(v){if(v<45)return'静か';if(v<60)return'普通';if(v<75)return'やや大きい';if(v<85)return'大きい';return'とても大きい'}
 function fmtT(s){const m=Math.floor(s/60),r=Math.floor(s%60);return m?m+'分'+r+'秒':r+'秒'}
 function tick(){
   an.getFloatFrequencyData(buf);
@@ -154,7 +151,7 @@ function tick(){
   const shown=Math.max(0,v);
   $('now').textContent=shown.toFixed(1);
   $('level').textContent=label(shown);
-  $('level').style.color=shown>=85?'var(--ng)':shown>=75?'var(--warn)':'var(--fg)';
+  $('level').style.color='var(--sub)';
   maxV=Math.max(maxV,shown);minV=Math.min(minV,shown);sumP+=Math.pow(10,shown/10);cnt++;
   $('max').textContent=maxV.toFixed(1);$('min').textContent=minV.toFixed(1);
   $('leq').textContent=(10*Math.log10(sumP/cnt)).toFixed(1);
@@ -169,7 +166,7 @@ function graph(){
   const g=c.getContext('2d'),W=c.width,H=c.height,L=30*r,lo=20,hi=110;
   g.fillStyle=theme('bg');g.fillRect(0,0,W,H);g.font=(11*r)+'px sans-serif';
   for(let d=30;d<=110;d+=20){const y=H*(1-(d-lo)/(hi-lo));g.strokeStyle=theme('line');g.lineWidth=1;g.beginPath();g.moveTo(L,y);g.lineTo(W,y);g.stroke();g.fillStyle=theme('sub');g.fillText(d,2*r,y+4*r)}
-  const y85=H*(1-(85-lo)/(hi-lo));g.strokeStyle=theme('ng');g.setLineDash([4*r,4*r]);g.beginPath();g.moveTo(L,y85);g.lineTo(W,y85);g.stroke();g.setLineDash([]);
+  const y85=H*(1-(85-lo)/(hi-lo));g.strokeStyle=theme('line');g.setLineDash([4*r,4*r]);g.beginPath();g.moveTo(L,y85);g.lineTo(W,y85);g.stroke();g.setLineDash([]);
   g.strokeStyle=theme('ink');g.lineWidth=2*r;g.beginPath();
   hist.forEach((v,i)=>{const x=L+(W-L)*(i+600-hist.length)/600;const y=H*(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo));i?g.lineTo(x,y):g.moveTo(x,y)});
   g.stroke();

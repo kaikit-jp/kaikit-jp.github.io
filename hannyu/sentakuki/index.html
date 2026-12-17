@@ -6,11 +6,11 @@
 <title>洗濯機の搬入経路チェック｜ドラム式も通るか計算 | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="ドラム式・縦型洗濯機の幅・奥行き・高さを入力して、玄関ドア、廊下、階段、エレベーターの搬入経路を計算。立てたまま運ぶ条件で、通る向きと足りない寸法の目安が分かります。扉の出っ張り、防水パンの内寸、蛇口の高さを測るポイントも紹介します。">
+<meta name="description" content="洗濯機の寸法と、ドア・廊下・階段の寸法から、通る向きや足りない幅を調べられます。">
 <link rel="canonical" href="https://kaikit.net/hannyu/sentakuki/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="洗濯機の搬入経路チェック｜ドラム式も通るか計算 | KAIKIT">
-<meta property="og:description" content="ドラム式・縦型洗濯機の幅・奥行き・高さを入力して、玄関ドア、廊下、階段、エレベーターの搬入経路を計算。立てたまま運ぶ条件で、通る向きと足りない寸法の目安が分かります。扉の出っ張り、防水パンの内寸、蛇口の高さを測るポイントも紹介します。">
+<meta property="og:description" content="洗濯機の寸法と、ドア・廊下・階段の寸法から、通る向きや足りない幅を調べられます。">
 <meta property="og:url" content="https://kaikit.net/hannyu/sentakuki/">
 <meta property="og:site_name" content="KAIKIT">
 <meta property="og:image" content="https://kaikit.net/img/hannyu/sentakuki.jpg">
@@ -20,70 +20,47 @@
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="/hannyu/hannyu.css">
 <script defer src="/hannyu/hannyu.js"></script>
+<style>.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}</style>
 </head>
 <body data-preset="drum" data-page="sentakuki">
-<header class="top"><h1>洗濯機の搬入チェック</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<header class="top"><h1>洗濯機の搬入チェック</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
-<p class="lead">ドラム式・縦型の洗濯機が設置場所まで通るかを確認します。</p>
-<section class="card" aria-labelledby="result-title">
-<h2 id="result-title">全体の結論</h2>
-<div id="conclusion" class="big" role="status" aria-live="polite">寸法を確認しています</div>
-<div class="stats"><div class="stat"><div class="k">○ 通る</div><div class="v" id="count-0">—</div></div><div class="stat"><div class="k">△ 要確認</div><div class="v" id="count-1">—</div></div><div class="stat"><div class="k">× 通らない</div><div class="v" id="count-2">—</div></div></div>
-<p class="note">箱形として扱った目安です。下の各箇所で、向きと足りない寸法を確認してください。</p>
-</section>
 <section class="card">
-<h2>品目の寸法</h2>
-<p class="preset-title">一般的な例（実物を測って直してください）</p>
-<div class="btns" role="group" aria-label="品目の一般的な例">
-<button class="sub" type="button" data-preset="sofa2">ソファ（2人掛けの例）160×85×80</button>
-<button class="sub" type="button" data-preset="sofa3">ソファ（3人掛けの例）200×90×85</button>
-<button class="sub" type="button" data-preset="fridge">冷蔵庫（400L前後の例）65×70×180</button>
-<button class="sub" type="button" data-preset="drum">洗濯機（ドラム式の例）64×72×106</button>
-<button class="sub" type="button" data-preset="washer">洗濯機（縦型の例）60×60×100</button>
-<button class="sub" type="button" data-preset="frame">ベッドフレーム（シングルの例・部品を実測）</button>
-<button class="sub" type="button" data-preset="mattress">マットレス（シングルの例）97×195×20</button>
-</div>
-<p id="frame-note" class="msg" hidden>組立前の一番大きな部品を測ってください。商品によって違うため、例の寸法は入れていません。</p>
+<h2>洗濯機の寸法</h2>
 <div class="row">
-<div><label for="item-width">幅（cm）</label><input id="item-width" type="number" inputmode="decimal" min="0.1" step="any"></div>
-<div><label for="item-depth">奥行き（cm）</label><input id="item-depth" type="number" inputmode="decimal" min="0.1" step="any"></div>
-<div><label for="item-height">高さ（cm）</label><input id="item-height" type="number" inputmode="decimal" min="0.1" step="any"></div>
+<div><label for="item-width">幅（cm）</label><input id="item-width" type="number" inputmode="decimal" min="0.1" step="any" placeholder="例：64"></div>
+<div><label for="item-depth">奥行き（cm）</label><input id="item-depth" type="number" inputmode="decimal" min="0.1" step="any" placeholder="例：72"></div>
+<div><label for="item-height">高さ（cm）</label><input id="item-height" type="number" inputmode="decimal" min="0.1" step="any" placeholder="例：106"></div>
 </div>
+<p class="note">このページは通り道を通るかを調べます。設置場所（防水パン・蛇口・ホース）は別に確認してください。</p>
+<p id="frame-note" class="note" hidden>側板の例を入れました。実物の寸法に直してください。</p>
+<details class="more"><summary>寸法の例を入れる</summary><div class="btns" role="group" aria-label="品目の寸法の例"><button class="sub" type="button" data-preset="drum">洗濯機（ドラム式の例）64×72×106</button>
+<button class="sub" type="button" data-preset="washer">洗濯機（縦型の例）60×60×100</button></div></details>
+<details class="more"><summary>詳しい設定</summary>
 <label class="check"><input id="upright" type="checkbox">立てたまま運ぶ（横に倒さない）</label>
-<label for="margin">余裕（cm）</label><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="10">
-<p class="note">手を入れる分・養生の分として幅から引きます。初期の10cmは目安です。天井や扉の高さからは引きません。エレベーターのかごは幅と奥行きから引きます。</p>
+<label for="margin">手や養生のために空ける幅（cm）</label><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="10">
+<p class="note">通り道の幅から合計で引きます。エレベーター内は奥行きからも引きます。</p>
+</details>
+<p class="note">入力はこの端末のブラウザに保存されます。</p>
 </section>
 <section class="card">
 <h2>通り道（玄関から順に）</h2>
-<p class="note">最初の寸法は入力例です。現場で測り直してください。階段の頭上の高さは、段の先から天井までを測ります。</p>
 <div id="points"></div>
-<label for="point-type">追加する通り道の種類</label>
-<div class="row"><select id="point-type"><option value="door">ドア・開口</option><option value="corner">廊下の曲がり角（L字）</option><option value="straight">階段（まっすぐ）</option><option value="stairs">階段（折り返し・曲がり）</option><option value="elevator">エレベーター</option></select><button id="add" type="button">追加</button></div>
-<p class="note">入力はこの端末のブラウザーにページごとに保存します。経路は50か所まで追加できます。</p>
+<label for="point-type">通り道を追加</label>
+<div class="row"><select id="point-type"><option value="door">ドア・開口</option><option value="corner">廊下の曲がり角（L字）</option><option value="straight">階段（まっすぐ）</option><option value="stairs">階段（折り返し・曲がり）</option><option value="elevator">エレベーター</option></select><button id="add" class="sub" type="button">追加</button></div>
+</section>
+<section class="card" aria-labelledby="result-title">
+<h2 id="result-title">全体の結論</h2>
+<div id="conclusion" class="big" role="status" aria-live="polite">品目と通り道の寸法を入れると、ここに結論が出ます</div>
+<div class="stats" hidden><span id="count-0">—</span><span id="count-1">—</span><span id="count-2">—</span></div>
+<details class="more" id="orientation-panel" hidden><summary>通る向き</summary><ul id="route-orientations"></ul></details>
 </section>
 <noscript><p class="msg">計算にはJavaScriptを有効にしてください。</p></noscript>
-<section class="card"><h2>使い方</h2><ul class="howto"><li>ドラム式か縦型の例を選び、扉・操作部分・梱包の張り出しを含む実際の寸法へ直します。</li><li>立てたまま運ぶ条件を確認し、開けたドアの一番狭い幅をドアノブや蝶番の分も見て測ります。</li><li>廊下は巾木、階段は手すりや照明を確認し、順番に経路を入力します。</li><li>搬入経路の結果とは別に、防水パンの内寸、蛇口の高さ、排水口の位置も測ります。</li></ul></section>
-<section class="card"><h2>結果の見方・注意</h2>
-<p>○は入力した余裕を引いても通る目安、△は余裕を0にすると通る場合や、エレベーターへ斜めに入る可能性がある場合です。×は計算した向きでは通りません。余裕が小さいほど現場での確認が大切です。</p>
-<p>「あと○cm」は、余裕0cmでその箇所の幅・高さ・奥行きを同じだけ広げたと仮定した不足量の目安です。特定の幅だけを広げればよいという意味ではありません。</p>
-<p>一般的に洗濯機も立てたまま運びます。ドラム式は扉の出っ張りを含めて確認してください。防水パンの寸法や蛇口の高さ、輸送用固定部品の扱いは取扱説明書や購入店で確認します。</p>
-<p>計算は箱形として扱った目安です。脚や取っ手の出っ張り、手すり、照明、ドアの厚み・ドアノブで実際は狭くなります。判断に迷うときは購入店に搬入経路の確認を頼んでください。</p>
-<p class="note">ドアとまっすぐの階段は断面の幅・高さ、曲がり角は水平面で回せる長さを調べます。折り返し階段は階段幅と踊り場奥行きの小さい方を使うL字の近似です。段の勾配、連続した動き、向きを変えるための前後の空間、重量や作業人数は計算に含みません。エレベーターの斜め判定はかご内の箱の収まり方だけを調べ、扉からその姿勢へ移る動きは確認できません。</p>
+<section class="card"><h2>運ぶときの寸法</h2>
+<p>運ぶときに付いている扉やホース接続部の張り出しも含めます。梱包したまま運ぶ区間は、梱包の外寸で調べます。</p>
+<p>階段は手すりから反対の壁までの幅と、段の先から天井までの高さを測ります。</p>
+<p class="note">○は手や養生の余裕を含めて通る、△は余裕が足りないか傾ける必要がある、×は通らない判定です。寸法による目安で、曲がりながら傾ける動きや作業人数は含みません。搬入を頼むときは購入店に寸法と経路を伝えてください。</p>
 </section>
-<section class="card"><h2>よくある質問</h2>
-<details><summary>ドラム式は扉の出っ張りも測りますか？</summary><p>閉じた扉や操作部分など、運ぶ状態で最も張り出す所を含めます。本体だけの寸法と外寸が別に書かれている場合は注意してください。</p></details>
-<details><summary>縦型に変えると設定も変わりますか？</summary><p>縦型の一般的な例に切り替えると60×60×100cmになり、立てたまま運ぶ条件が選ばれます。実際の機種の寸法に直してください。</p></details>
-<details><summary>防水パンに収まるかも分かりますか？</summary><p>この計算は通り道の判定です。防水パンの内寸や脚の位置、排水ホースの空間は別に取扱説明書と照らし合わせてください。</p></details>
-<details><summary>蛇口はどこを測りますか？</summary><p>床から蛇口の一番低い部分までの高さや、本体との重なりを確認します。給水ホースの曲げる空間も機種ごとに確かめてください。</p></details>
-<details><summary>輸送用ボルトは必要ですか？</summary><p>ドラム式などでは輸送用の固定部品を使う場合があります。取り付け・取り外しの方法と必要な部品は取扱説明書や購入店で確認してください。</p></details>
-</section>
-<section class="card"><h2>関連ツール</h2><ul class="links">
-<li><a href="/hannyu/">搬入経路チェック（総合）</a></li>
-<li><a href="/hannyu/sofa/">ソファの搬入チェック</a></li>
-<li><a href="/hannyu/reizouko/">冷蔵庫の搬入チェック</a></li>
-<li><a href="/hannyu/bed/">ベッドの搬入チェック</a></li>
-<li><a href="/material/">内装材料の拾い出し</a></li>
-</ul></section>
 </main>
 <div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
 <!-- ツール下 -->
@@ -96,4 +73,3 @@
 </footer>
 </body>
 </html>
-

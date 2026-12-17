@@ -271,10 +271,16 @@
     .js .reveal { opacity: 1; transform: none; transition: none; }
     .btn, .btn:hover { transform: none; transition: none; }
   }
+  .hero { min-height: 440px; }
+  .hero .inner { padding-top: 56px; padding-bottom: 48px; }
+  #covers .grid { display: flex; flex-direction: column; gap: 24px; }
+  #covers .cards { order: -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  #covers .memo { max-width: 680px; }
+  .terms summary { cursor: pointer; padding: 12px 0; }
 </style>
 </head>
 <body>
-  <div class="notice"><b>SAMPLE</b>架空のサービスです｜予約はデモで送信されません</div>
+  <div class="notice"><b>制作サンプル</b>架空のサービスです｜予約はデモで送信されません</div>
 
   <header class="site">
     <div class="wrap">
@@ -283,7 +289,7 @@
         <span>SIGHTLINE</span>
       </a>
       <nav class="nav" aria-label="ページ内"><a href="#covers">内容</a><a href="#coach">コーチ</a><a href="#plans">料金</a><a href="#flow">受講の条件</a><a href="#faq">よくある質問</a></nav>
-      <a class="btn small" href="#contact">無料相談を予約</a>
+      <a class="btn small" href="#contact">相談（デモ）</a>
     </div>
   </header>
 
@@ -292,12 +298,11 @@
       <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=1200&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=800&q=70&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=1200&q=70&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=1800&q=70&auto=format&fit=crop 1800w" sizes="100vw" width="1800" height="1200" fetchpriority="high" alt="ヘッドセットを着けてモニターに向かうプレイヤー">
       <div class="wrap inner">
         <div class="copy">
-          <span class="eyebrow">Online FPS coaching</span>
           <h1>「なんとなく<br>負けた」を、<br><em>言葉にする。</em></h1>
-          <p>架空のバトロワ系FPS<span class="nw">「SIGHT ARENA」</span>専用のオンラインコーチング<span class="nw">「SIGHTLINE」。</span>あなたの録画をコーチと見返して、負けた理由と、次の1試合で試すことを決めます。</p>
-          <ul class="chips"><li>1回60分・オンライン</li><li>PC・家庭用ゲーム機</li><li>無料相談（30分）あり</li></ul>
+          <p>録画をコーチと見返し、負けた理由と次の試合で試すことを決めるオンライン指導です。</p>
+          <ul class="chips"><li>1回60分・オンライン</li><li>PC・家庭用ゲーム機</li></ul>
           <div class="actions">
-            <a class="btn" href="#contact">無料相談を予約する</a>
+            <a class="btn" href="#covers">指導の内容を見る</a>
             <a class="btn ghost" href="#plans">料金を見る</a>
           </div>
           <p class="photo-note">写真はゲームプレイのイメージです。</p>
@@ -305,29 +310,17 @@
       </div>
     </div>
 
-    <section class="worries">
-      <div class="wrap cols">
-        <div class="heading reveal"><h2>負けた理由、<br>説明できますか。</h2></div>
-        <div class="reveal">
-          <ul>
-            <li>撃ち合いで勝ったり負けたり。何が悪かったのか分からない</li>
-            <li>終盤まで残れず、移動の途中で倒されることが多い</li>
-            <li>味方と組むと、報告がうまくかみ合わない</li>
-            <li>毎日プレイしているのに、成績が横ばいのまま</li>
-          </ul>
-          <p class="answer">原因は、たいてい1つではありません。<br><em>録画を見ながら、<span class="nb">ひとつずつ</span></em>ほどいていきます。</p>
-        </div>
-      </div>
-    </section>
+
 
     <section class="covers tone" id="covers">
       <div class="wrap">
         <div class="heading reveal"><h2>録画を見ながら、<span class="nb">確かめる3つのこと</span></h2><p>倒された場面の数秒前まで戻り、どこで判断が分かれたかを探します。1回のセッションでは、このうち<span class="nb">1〜2つに</span>絞ります。</p></div>
         <div class="service-req reveal">
           <p><b>対応：</b><span class="nw">SIGHT ARENA</span>（サイトアリーナ／架空タイトル）のみ。PC・家庭用ゲーム機に対応します。</p>
-          <p><b>準備：</b>PCは録画提出、またはゲームを動かすPCで画面共有。家庭用ゲーム機は1試合分の録画提出が必要です。通話用のPCかスマホと、イヤホンをご用意ください。<a href="#requirements">受講条件を詳しく見る</a></p>
+          <p><a href="#requirements">録画・通話の準備を見る</a></p>
         </div>
         <div class="grid">
+          <details><summary>振り返りメモの見本を見る</summary>
           <figure class="memo reveal" aria-label="セッション後にお送りする振り返りメモの例">
             <span class="label">サンプル</span>
             <h3>振り返りメモ</h3>
@@ -359,6 +352,7 @@
             </ol>
             <p class="next"><b>次の課題：2つ<span>（補充は、この2つに慣れてから）</span></b><span>1. 回復の前に、残り時間と距離を見る</span><span>2. 撃つ前に、出る位置を決める</span></p>
           </figure>
+          </details>
           <div class="cards">
             <div class="cover reveal"><h3>エイム</h3><p>感度を変える前に、まず照準を置く高さから見直します。練習メニューは、あなたの癖に合わせて組みます。</p></div>
             <div class="cover reveal"><h3>立ち回り・位置取り</h3><p>降りる場所、動き出すタイミング、安全地帯が縮むときの位置。振り返りメモのような図で整理します。</p></div>
@@ -370,26 +364,25 @@
 
     <section class="plans tone" id="plans">
       <div class="wrap">
-        <div class="heading reveal"><h2>プランと料金</h2><p>どのプランも、無料相談（30分）のあとで選べます。表示価格はすべて税込です。</p></div>
+        <div class="heading reveal"><h2>プランと料金</h2><p>表示価格はすべて税込です。</p></div>
         <div class="cards reveal">
           <div class="plan"><h3>単発セッション</h3><div class="unit">60分・1回</div><div class="price">4,400<small>円（税込）</small></div><p>まずは1回、試してみたい方に。</p></div>
           <div class="plan pick"><span class="tag">迷ったらこれ</span><h3>月4回プラン</h3><div class="unit">60分×4回・1か月ごとに更新</div><div class="price">15,400<small>円／月（税込）</small></div><p>1回あたり3,850円。週1回のペースで、前回の課題を振り返りながら続けます。</p></div>
           <div class="plan"><h3>チームセッション</h3><div class="unit">90分・3名まで</div><div class="price">9,900<small>円／1組（税込）</small></div><p>3名までの1組の料金です。報告と役割分担の練習が中心です。</p></div>
         </div>
-        <div class="terms reveal" id="terms">
-          <h3>申し込みの条件</h3>
+        <details class="terms reveal" id="terms"><summary>更新・変更・返金の条件</summary>
           <dl>
             <div class="row"><dt>お支払い</dt><dd>クレジットカードか銀行振込。単発・チームは予約のとき、月4回プランは各期間のはじめにお支払いいただきます。</dd></div>
             <div class="row"><dt>月4回の更新</dt><dd>毎月、初回支払日と同じ日付に<span class="nw">15,400円（税込）</span>で自動更新します。同じ日付がない月は月末に更新します。利用期間は支払日から次の更新日の前日まで。最低継続期間はありません。</dd></div>
             <div class="row"><dt>月4回の停止</dt><dd>次の更新日の前日23:59（日本時間）までに、support@sightline.exampleへ停止をご連絡ください（デモ用・受信不可）。次の期間から更新を停止し、解約金はかかりません。利用者都合の停止では支払い済みの期間の料金は返金せず、残りの回はその期間の末日まで使えます。コーチ都合の中止は下記の返金条件が適用されます。</dd></div>
             <div class="row"><dt>未利用回の繰越</dt><dd>継続更新した場合だけ、次の期間に1回まで持ち越せます。持ち越した回は次の期間の末日まで有効で、再繰越はできません。コーチ都合の振替はこの上限の対象外です。</dd></div>
-            <div class="row"><dt>単発・チームの<span class="nw">変更・取消し</span></dt><dd>予約日の前日23:59（日本時間）までなら、無料の日程変更、または単発は<span class="nw">4,400円</span>、チームは1組<span class="nw">9,900円</span>の返金を選べます。当日の取消しはその予約を消化し、返金はありません。金額は税込です。</dd></div>
-            <div class="row"><dt>月4回の<span class="nw">各回の日程変更</span></dt><dd>予約日の前日23:59（日本時間）までなら、利用期間内で無料変更できます。当日の取消しは1回分を消化します。利用者都合での各回の取消しによる返金はありません。期間内に使えなかった回は、上記の繰越条件に従います。</dd></div>
-            <div class="row"><dt>コーチ都合の中止</dt><dd>その回の無料振替、または単発は<span class="nw">4,400円</span>、チームは1組<span class="nw">9,900円</span>、月4回は1回につき<span class="nw">3,850円</span>の返金を選べます。金額は税込です。月4回は返金した回数分だけ、残りの受講回数を減らします。</dd></div>
+            <div class="row"><dt>単発・チームの<span class="nw">変更・取消し</span></dt><dd>予約日の前日23:59（日本時間）までなら、追加料金なしの日程変更、または単発は<span class="nw">4,400円</span>、チームは1組<span class="nw">9,900円</span>の返金を選べます。当日の取消しはその予約を消化し、返金はありません。金額は税込です。</dd></div>
+            <div class="row"><dt>月4回の<span class="nw">各回の日程変更</span></dt><dd>予約日の前日23:59（日本時間）までなら、利用期間内で追加料金なしで変更できます。当日の取消しは1回分を消化します。利用者都合での各回の取消しによる返金はありません。期間内に使えなかった回は、上記の繰越条件に従います。</dd></div>
+            <div class="row"><dt>コーチ都合の中止</dt><dd>その回の追加料金なしの振替、または単発は<span class="nw">4,400円</span>、チームは1組<span class="nw">9,900円</span>、月4回は1回につき<span class="nw">3,850円</span>の返金を選べます。金額は税込です。月4回は返金した回数分だけ、残りの受講回数を減らします。</dd></div>
             <div class="row"><dt>連絡先</dt><dd>日程変更・取消し・停止の窓口はsupport@sightline.exampleです。この窓口は架空の見本で、メールは受け付けていません。</dd></div>
           </dl>
-        </div>
-        <div class="go reveal"><a class="btn" href="#contact">無料相談を予約する</a></div>
+        </details>
+        <div class="go reveal"><a class="btn" href="#contact">相談を試す（デモ）</a></div>
       </div>
     </section>
 
@@ -428,21 +421,21 @@
         <div class="heading reveal"><h2>予約から、<span class="nb">最初のセッションまで</span></h2></div>
         <ol class="reveal">
           <li><h3>希望内容を確認</h3><p>フォームで希望の日時とプレイ環境を入力し、内容を確認します。このデモでは予約は成立せず、確定メールも送られません。</p></li>
-          <li><h3>無料相談（30分）</h3><p>通話で悩みを聞き、PCは画面共有、家庭用ゲーム機は録画の提出方法を確かめます。プランは相談のあとで選べます。</p></li>
+          <li><h3>プレイ環境の確認</h3><p>通話で悩みを聞き、PCは画面共有、家庭用ゲーム機は録画の提出方法を確かめます。プランは相談のあとで選べます。</p></li>
           <li><h3>セッション</h3><p>プランと日時を決めて、お支払いのあとに始めます。録画を見ながら、課題を<span class="nb">1〜2つに</span>絞ります。</p></li>
           <li><h3>振り返りメモ</h3><p>話した内容と次の課題を、セッションの翌日までにテキストでお送りします。</p></li>
         </ol>
         <div class="req reveal" id="requirements">
           <h3>受講の条件</h3>
           <dl>
-            <div class="row"><dt>対象のゲーム</dt><dd><span class="nw">SIGHT ARENA</span>（サイトアリーナ／架空のバトロワ系FPS）のみ。ソロ・2〜3人のチーム戦を扱います。</dd></div>
+            <div class="row"><dt>対象の遊び方</dt><dd>ソロ・2〜3人のチーム戦を扱います。</dd></div>
             <div class="row"><dt>対象の方</dt><dd>始めたばかりの方から、ランク戦を続けている方まで。大会に出るチームの戦術づくりは扱っていません。</dd></div>
             <div class="row"><dt>入力機器</dt><dd>マウスとキーボード、コントローラーのどちらでも受けられます。</dd></div>
             <div class="row"><dt>PCでの受講</dt><dd>録画の提出を基本とし、録画がない場合は、ゲームを動かすPCでゲーム画面を共有します。そのPCで通話・画面共有アプリを使える環境が必要です。</dd></div>
             <div class="row"><dt>家庭用ゲーム機での受講</dt><dd>1試合分を録画・書き出しできる環境が必要です。本体の録画機能、またはお持ちの録画機器で保存し、スマホかPCへ移してください。リアルタイムのゲーム画面共有は扱わず、事前の録画提出を受講条件とします。</dd></div>
             <div class="row"><dt>録画の渡し方</dt><dd>1試合分の録画をクラウドに置き、共有リンクをセッションの前日までにお送りください。家庭用ゲーム機は提出が必要です。PCは録画の代わりに当日のゲーム画面共有も選べます。</dd></div>
-            <div class="row"><dt>共通で用意するもの</dt><dd>通話用のPCかスマホと、イヤホンかヘッドセット。家庭用ゲーム機の方も、通話と提出した録画の確認にPCかスマホを使います。無料の通話アプリは、無料相談のときに一緒に設定します。</dd></div>
-            <div class="row"><dt>対応時間</dt><dd>日本時間で<span class="nw">平日 20:00〜23:00</span>／<span class="nw">土日 10:00〜22:00</span>。終了時刻までに収まる枠をご案内します。無料相談の開始時間は<span class="nw">平日 20:00〜22:00</span>、<span class="nw">土日 10:00〜21:00</span>です。</dd></div>
+            <div class="row"><dt>共通で用意するもの</dt><dd>通話用のPCかスマホと、イヤホンかヘッドセット。家庭用ゲーム機の方も、通話と提出した録画の確認にPCかスマホを使います。通話アプリは、相談のときに一緒に設定します。</dd></div>
+            <div class="row"><dt>対応時間</dt><dd>日本時間で<span class="nw">平日 20:00〜23:00</span>／<span class="nw">土日 10:00〜22:00</span>。終了時刻までに収まる枠をご案内します。相談の開始時間は<span class="nw">平日 20:00〜22:00</span>、<span class="nw">土日 10:00〜21:00</span>です。</dd></div>
           </dl>
         </div>
       </div>
@@ -463,7 +456,7 @@
 
     <section class="book" id="contact">
       <div class="wrap">
-        <div class="heading reveal"><h2>まずは30分、<br>今の悩みを<span class="nb">聞かせてください。</span></h2><p>無料相談（30分）の予約フォームです。プランは、相談のあとで決めて大丈夫です。</p></div>
+        <div class="heading reveal"><h2>30分の相談（デモ）</h2><p>相談は0円です。プランは相談後に選びます。</p></div>
         <form class="form reveal" id="booking" method="dialog">
           <p class="demo-flag"><b>デモ</b>　入力内容の確認を体験できます。予約・送信・保存は行いません。架空の名前・メールアドレスでお試しください。</p>
           <noscript><p class="hint">確認表示にはJavaScriptが必要です。無効の状態でも入力内容は送信されません。</p></noscript>
@@ -477,7 +470,7 @@
               <option value="2026-11-07T10:00">2026/11/07（土）10:00</option>
               <option value="2026-11-08T21:00">2026/11/08（日）21:00</option>
             </select>
-            <p class="hint" id="slot-hint">無料相談は30分・日本時間です。<span class="nw">平日20:00〜22:00</span>、<span class="nw">土日10:00〜21:00</span>開始の条件に合わせた架空の候補を固定表示しています。実際のカレンダーや空き状況には連動しません。</p>
+            <p class="hint" id="slot-hint">相談は30分・日本時間です。<span class="nw">平日20:00〜22:00</span>、<span class="nw">土日10:00〜21:00</span>開始の条件に合わせた架空の候補を固定表示しています。実際のカレンダーや空き状況には連動しません。</p>
           </div>
 
           <fieldset class="field">
@@ -536,7 +529,7 @@
           <button class="btn" id="confirm" type="button" aria-controls="confirmation" aria-expanded="false">入力内容を確認する（デモ）</button>
           <div class="confirmation" id="confirmation" role="region" aria-labelledby="confirmation-title" hidden>
             <h3 id="confirmation-title" tabindex="-1">入力内容の確認</h3>
-            <p>無料相談（30分・0円）の希望内容です。プランは検討用で、料金は発生しません。</p>
+            <p>相談（30分・0円）の希望内容です。プランは検討用で、料金は発生しません。</p>
             <dl id="summary"></dl>
             <button class="btn ghost" id="edit" type="button">修正する</button>
             <button class="btn" id="complete" type="button">デモを完了する</button>
@@ -556,9 +549,9 @@
         <p>架空のサービスの表記見本です。実際の申し込み・情報開示の請求・メールの受付は行っていません。</p>
         <dl>
           <div class="row"><dt>販売事業者</dt><dd>SIGHTLINE（架空の個人事業）</dd></div>
-          <div class="row"><dt>事業者情報の開示</dt><dd>販売事業者の氏名・所在地・電話番号は、下記の窓口への請求を受け次第、記載書面をメールに添付して遅滞なく無料提供します。申し込みの判断に先立ち、十分な時間をとって情報を確認いただけます。</dd></div>
+          <div class="row"><dt>事業者情報の開示</dt><dd>販売事業者の氏名・所在地・電話番号は、下記の窓口への請求を受け次第、記載書面をメールに添付して遅滞なく提供します。申し込みの判断に先立ち、十分な時間をとって情報を確認いただけます。</dd></div>
           <div class="row"><dt>開示請求・連絡窓口</dt><dd>support@sightline.example（デモ用・受信不可）。開示請求・日程変更・取消し・更新停止をメールで受け付ける窓口の見本です。</dd></div>
-          <div class="row"><dt>販売価格</dt><dd>単発60分は<span class="nw">4,400円</span>、月4回（各60分）は月額<span class="nw">15,400円</span>、チーム90分・3名までは1組<span class="nw">9,900円</span>。すべて税込です。無料相談は30分・0円です。</dd></div>
+          <div class="row"><dt>販売価格</dt><dd>単発60分は<span class="nw">4,400円</span>、月4回（各60分）は月額<span class="nw">15,400円</span>、チーム90分・3名までは1組<span class="nw">9,900円</span>。すべて税込です。相談は30分・0円です。</dd></div>
           <div class="row"><dt>料金以外にかかる費用</dt><dd>通話・通信の費用と、銀行振込の手数料はお客様のご負担です。</dd></div>
           <div class="row"><dt>支払方法・支払時期</dt><dd>クレジットカード・銀行振込。単発・チームは予約時、月4回プランは各期間のはじめ。</dd></div>
           <div class="row"><dt>提供の時期</dt><dd>予約した日時にオンラインで行います。振り返りメモは翌日までにお送りします。</dd></div>
@@ -572,7 +565,7 @@
 
   <nav class="sticky" aria-label="予約">
     <a class="sub" href="#plans">料金を見る</a>
-    <a class="main" href="#contact">無料相談を予約</a>
+    <a class="main" href="#contact">相談（デモ）</a>
   </nav>
 
 <script>

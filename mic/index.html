@@ -6,9 +6,9 @@
 <title>マイクテスト｜声を拾うか確かめて5秒録音で聴き返す | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="通話の前に、マイクが声を拾っているか確かめませんか？マイクテストで入力レベルを見たり、5秒録音して聴き返したりできます。録音はサーバーに送りません。">
+<meta name="description" content="マイクが声を拾っているか、メーターで確認できます。5秒録音して、自分の声を聴き返せます。">
 <meta property="og:title" content="マイクテスト">
-<meta property="og:description" content="通話の前に、マイクが声を拾っているか確かめませんか？マイクテストで入力レベルを見たり、5秒録音して聴き返したりできます。録音はサーバーに送りません。">
+<meta property="og:description" content="マイクが声を拾っているか、メーターで確認できます。5秒録音して、自分の声を聴き返せます。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit.net/mic/">
 <meta property="og:url" content="https://kaikit.net/mic/">
@@ -101,44 +101,43 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--fill);border
 .info details p{color:var(--sub)}
 .info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
+.meter.off{padding:18px 20px}.meter.off .live{display:flex}.meter.off .track,.meter.off .band{display:none}.meter.off .state{color:var(--sub);font-size:18px}
+.start{flex:none;min-height:52px;background:var(--accent);color:var(--on-accent);border:1px solid var(--ring)}
+.sub{padding:10px 14px;border:1px solid var(--line);border-radius:10px}
+.pads button.sub{background:transparent;font-size:18px;height:72px;border:1px solid var(--line)}
 </style>
 </head>
 <body>
 
 <main class="app">
-  <header class="top"><h1>マイクテスト</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <header class="top"><h1>マイクテスト</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
   <div class="main">
     <div class="bar" id="bar" hidden><label for="dev">使用するマイク</label><select id="dev" aria-label="使用するマイク"></select></div>
     <section>
-      <h2>声が入っているか確かめる</h2>
-      <p>録音はサーバーに送りません。</p>
+      <button class="start" id="start">マイクをオン</button>
       <div class="meter off" id="meter">
-        <button class="start" id="start">マイクをオンにする</button>
         <div class="live">
-          <p class="state" id="state">ほぼ無音</p>
+          <p class="state" id="state">マイクがオフです</p>
           <div class="track"><div class="lv" id="lv"></div><div class="pk" id="pk"></div></div>
           <div class="band"></div>
         </div>
       </div>
-      <p class="msg" id="msg" role="status">マイクはオフです</p>
+      <button id="stop" class="sub" hidden>停止</button>
+      <p class="msg" id="msg" role="status"></p>
     </section>
-    <section>
+    <section id="recording" hidden>
       <h2>5秒録音して聴き返す</h2>
       <div class="pads">
-        <button id="rec" aria-pressed="false">録音</button>
-        <button id="play" aria-pressed="false" disabled>聴き返す</button>
+        <button id="rec" class="sub" aria-pressed="false">5秒録音</button>
+        <button id="play" class="sub" aria-pressed="false" disabled>再生</button>
       </div>
     </section>
   </div>
 </main>
 <section class="info">
-  <h2>使い方</h2>
-  <ol>
-    <li>「マイクをオンにする」を押して、ブラウザに聞かれたら許可します。</li>
-    <li>いつもの声で話して、メーターが動けばマイクに声が入っています。</li>
-    <li>「録音」を押すと5秒録音して、そのあと自動で再生されます。もう一度聴くなら「聴き返す」。</li>
-  </ol>
-  <p>マイクが2つ以上あるときは「使用するマイク」で選べます。録音はサーバーに送らず、ページを閉じると消えます。終わったらページを閉じれば、マイクもオフになります。</p>
+  <h2>声が入らないとき</h2>
+  <p>複数のマイクがある端末では、オンにすると「使用するマイク」が表示されます。声を出しても動かなければ、別のマイクを選んでください。</p>
+  <p>録音は5秒後に自動で再生されます。音声は端末の外へ送らず、ページを閉じると消えます。</p>
   <h2>音の出方も確かめたいときは</h2>
   <ul class="rel"><li><a href="/check/">スピーカーの左右を確かめる</a></li><li><a href="/latency/">Bluetoothの音の遅れを比べる</a></li></ul>
 </section>
@@ -203,13 +202,16 @@ async function start(id) {
   src = ctx.createMediaStreamSource(stream);
   src.connect(an); src.connect(sp);
   $('meter').classList.remove('off');
-  hold = -99; tick();
+  $('start').hidden = true; $('stop').hidden = false; $('recording').hidden = false;
+  hold = -99; s = -1; tick();
   devices();
   return true;
 }
 
 function off() {
   if (rec) endRec(false);
+  $('state').textContent = 'マイクがオフです';
+  $('start').hidden = false; $('stop').hidden = true; $('recording').hidden = true;
   if (!stream) return;
   stream.getTracks().forEach(t => t.stop());
   src.disconnect(); cancelAnimationFrame(raf);
@@ -242,26 +244,26 @@ function tick() {
 function stopPlay() {
   if (!player) return;
   player.onended = null; player.stop(); player = null;
-  $('play').textContent = '聴き返す'; $('play').setAttribute('aria-pressed', false);
+  $('play').textContent = '再生'; $('play').setAttribute('aria-pressed', false);
 }
 
 function play() {
   stopPlay();
   player = ctx.createBufferSource(); player.buffer = take; player.connect(ctx.destination);
   player.onended = stopPlay; player.start();
-  $('play').textContent = '再生を止める'; $('play').setAttribute('aria-pressed', true);
+  $('play').textContent = '停止'; $('play').setAttribute('aria-pressed', true);
 }
 
 async function beginRec() {
   stopPlay();
   if (!stream && !(await start())) return;
   rec = [];
-  $('rec').textContent = '録音を終える'; $('rec').setAttribute('aria-pressed', true);
+  $('rec').textContent = '停止'; $('rec').setAttribute('aria-pressed', true);
 }
 
 function endRec(listen = true) {
   const chunks = rec; rec = null;
-  $('rec').textContent = '録音'; $('rec').setAttribute('aria-pressed', false); $('rec').style.setProperty('--p', 0);
+  $('rec').textContent = '5秒録音'; $('rec').setAttribute('aria-pressed', false); $('rec').style.setProperty('--p', 0);
   const n = chunks.reduce((a, c) => a + c.length, 0);
   if (!n) return;
   take = ctx.createBuffer(1, n, ctx.sampleRate);
@@ -272,6 +274,7 @@ function endRec(listen = true) {
 }
 
 $('start').addEventListener('click', () => start());
+$('stop').addEventListener('click', () => { stopPlay(); off(); });
 $('dev').addEventListener('change', e => start(e.target.value));
 $('rec').addEventListener('click', () => rec ? endRec() : beginRec());
 $('play').addEventListener('click', () => player ? stopPlay() : play());

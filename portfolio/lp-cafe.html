@@ -263,6 +263,10 @@
     html { scroll-behavior: auto; }
     .btn, .btn:active { transition: none; transform: none; }
   }
+  .hero { padding-bottom: 28px; }
+  .hero-visual { order: 1; }
+  .hero .photo { max-height: 260px; }
+  @media (min-width: 900px) { .hero .photo { max-height: 400px; } }
 </style>
 <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
 </head>
@@ -292,39 +296,27 @@
         <div class="copy">
           <h1>朝7時半、<br><span class="nw"><em>スコーン</em>と一杯を。</span></h1>
           <p>こむぎ台駅の西口から<span class="nw">徒歩2分。</span>毎朝焼くスコーンと食パン、ハンドドリップの珈琲で朝ごはんを出しているカフェです。</p>
-          <ul class="chips"><li><span class="nw">7:30〜18:00</span>・火曜定休</li><li>モーニング <span class="nw">715円〜</span>（<span class="nw">10:30 L.O.</span>）</li></ul>
+          <ul class="chips"><li>営業時間 7:30〜18:00（注文は17:30まで）・火曜定休</li><li>モーニング 7:30〜10:30（注文受付）・715円〜</li></ul>
           <div class="actions">
-            <a class="btn" href="#reserve">席の予約・取り置き（デモ）</a>
-            <a class="link" href="#morning">モーニングを見る</a>
+            <a class="btn" href="#morning">モーニングと料金</a>
+            <a class="link" href="#reserve">席の予約・取り置き（デモ）</a>
           </div>
         </div>
       </div>
     </div>
 
-    <section class="concept">
-      <div class="wrap grid">
-        <div class="photo reveal"><img src="https://images.unsplash.com/photo-1594753286464-628d797fd5f7?w=900&q=70&auto=format&fit=crop" width="900" height="600" alt="天板に並んだスコーンの素材写真" loading="lazy"></div>
-        <div class="reveal">
-          <span class="eyebrow">CONCEPT</span>
-          <h2>開店の2時間前から、<br>店の奥でスコーンを焼いています。</h2>
-          <p>スコーンは、外がさくっと、中はしっとり。店内でお出しするときは、ご注文を受けてからオーブンで温め直します。</p>
-          <p>モーニングは、ご注文から<span class="nw">およそ5分</span>でお出しします。出勤前でも寄っていただけます。</p>
-          <p class="photo-note">写真はスコーンづくりのイメージです。形・焼き色は写真ごとに異なります。</p>
-        </div>
-      </div>
-    </section>
+
 
     <section class="morning" id="morning">
       <div class="wrap">
         <div class="head reveal">
           <div><h2>モーニングセット</h2><p>どのセットも、ドリンクをブレンド・紅茶・カフェオレから<span class="nw">1杯</span>選べます。</p></div>
-          <span class="time">毎朝 7:30〜10:30 L.O.</span>
         </div>
         <div class="sets reveal">
           <div class="set"><div class="ph"><img src="https://images.unsplash.com/photo-1763390896467-1ca4a95c6261?rect=0.04,0.02,0.66,0.743&w=700&q=70&auto=format&fit=crop" width="700" height="525" alt="皿にのったスコーンと、クロテッドクリーム、いちごジャム" loading="lazy"></div><span class="badge">A</span>
             <div class="body"><h3>スコーンセット</h3><p>温め直したスコーンに、クロテッドクリームといちごジャムが付きます。</p><p class="what">スコーン<span class="nw">1個</span>＋ドリンク<span class="nw">1杯</span></p><p class="photo-note">素材写真：形・焼き色・食器はイメージです。</p><div class="yen">770<small>円（税込）</small></div></div></div>
           <div class="set"><div class="ph"><img src="https://images.unsplash.com/photo-1763647872237-c76e660cf38b?w=700&q=70&auto=format&fit=crop" width="700" height="525" alt="複数のパンと、ラテアートのあるミルク入り珈琲の素材写真" loading="lazy"></div><span class="badge">B</span>
-            <div class="body"><h3>パン・オ・ショコラセット</h3><p>バターを折り込んだ生地で、チョコレートを包んでいます。</p><p class="what">パン・オ・ショコラ<span class="nw">1個</span>＋ドリンク<span class="nw">1杯</span></p><p class="photo-note">素材写真のパンの数量はセットと異なります。カフェラテに変更すると<span class="nw">825円（税込）</span>（<span class="nw">＋110円</span>）です。</p><div class="yen">715<small>円（税込）</small></div></div></div>
+            <div class="body"><h3>パン・オ・ショコラセット</h3><p>バターを折り込んだ生地で、チョコレートを包んでいます。</p><p class="what">パン・オ・ショコラ<span class="nw">1個</span>＋ドリンク<span class="nw">1杯</span></p><p class="photo-note">素材写真のパンの数量はセットと異なります。</p><div class="yen">715<small>円（税込）</small></div></div></div>
           <div class="set"><div class="ph"><img src="https://images.unsplash.com/photo-1559329607-43c470fd9aac?rect=0.04,0.37,0.9,0.45&w=700&q=70&auto=format&fit=crop" width="700" height="525" alt="角切りのりんごとシナモンをのせた、白いボウルのオートミール" loading="lazy"></div><span class="badge">C</span>
             <div class="body"><h3>オートミールセット</h3><p>温かいオートミールに、角切りのりんごとシナモンをのせています。</p><p class="what">オートミール<span class="nw">1皿</span>＋ドリンク<span class="nw">1杯</span></p><p class="photo-note">素材写真：盛り付け・食器はイメージです。</p><div class="yen">880<small>円（税込）</small></div></div></div>
         </div>
@@ -400,7 +392,7 @@
               <li><span class="name">ブレンド珈琲（カップ）</span><span class="yen">486円</span></li>
             </ul>
             <p class="note" style="margin:12px 0 0">税込価格（消費税<span class="nw">8%</span>）です。本体価格は店内と同じです（<span class="nw">1円未満</span>切り捨て）。スコーンは店内と付属品が異なります。</p>
-            <p class="note" style="margin:8px 0 0">保存方法・期限は袋と箱のシールでご確認ください。翌日召し上がる場合も、表示された保存方法・期限に従ってください。原材料・アレルゲンは上のメニュー欄をご確認ください。</p>
+            <p class="note" style="margin:8px 0 0">保存方法・期限は袋と箱のシールに、原材料・アレルゲンは上のメニュー欄に記載します。</p>
           </div>
         </div>
       </div>
@@ -416,7 +408,7 @@
             <li><b>ベビーカー可</b>ベンチ席のまわり</li>
             <li><b>全席禁煙</b></li>
             <li><b>電源あり</b>壁ぎわの4席</li>
-            <li><b>Wi-Fi</b>無料</li>
+            <li><b>Wi-Fi</b>追加料金なし</li>
           </ul>
         </div>
       </div>
@@ -425,12 +417,10 @@
     <section class="access" id="access">
       <div class="wrap grid">
         <div class="reveal">
-          <h2>アクセス・営業時間</h2>
+          <h2>アクセス</h2>
           <dl>
             <dt>住所</dt><dd>こむぎ台市本町4-5-6 1F</dd>
             <dt>最寄り</dt><dd>こむぎ台駅 西口から徒歩2分</dd>
-            <dt>営業時間</dt><dd>7:30〜18:00（L.O. 17:30）<br>モーニングは 10:30 L.O.</dd>
-            <dt>定休日</dt><dd>毎週火曜日</dd>
             <dt>お支払い</dt><dd>現金・カード・QR決済</dd>
             <dt>駐車場</dt><dd>なし（近くにコインパーキング）</dd>
             <dt>自転車</dt><dd>店の前に4台まで</dd>

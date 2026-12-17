@@ -6,11 +6,11 @@
 <title>モルタル・コンクリートの量計算（何袋いる？）｜KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="面積と厚みを入れるだけで、インスタントモルタルやインスタントコンクリートが何袋いるか、生コンなら何㎥かを計算。重さの合計も出るので車で運べるかの目安にも。">
+<meta name="description" content="広さと厚みから、モルタル・コンクリートの袋数と生コンの量を計算します。四角い場所や丸い場所の寸法からも求められます。">
 <link rel="canonical" href="https://kaikit.net/concrete/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="モルタル・コンクリートの量計算（何袋いる？）｜KAIKIT">
-<meta property="og:description" content="面積と厚みを入れるだけで、インスタントモルタルやインスタントコンクリートが何袋いるか、生コンなら何㎥かを計算。重さの合計も出るので車で運べるかの目安にも。">
+<meta property="og:description" content="広さと厚みから、モルタル・コンクリートの袋数と生コンの量を計算します。四角い場所や丸い場所の寸法からも求められます。">
 <meta property="og:url" content="https://kaikit.net/concrete/">
 <meta property="og:site_name" content="KAIKIT">
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
@@ -80,12 +80,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .foot{max-width:720px}
 }
 .readout{text-align:center}
+.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
+.with-unit{display:flex;align-items:center;gap:8px}.with-unit input{flex:1;width:0}.with-unit span{min-width:1.8em;color:var(--sub)}
 </style>
 </head>
 <body>
-<header class="top"><h1>モルタル・コンクリートの量計算</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<header class="top"><h1>モルタル・コンクリートの量計算</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
-<p class="lead">面積と厚みを入れると、何袋いるか、生コンなら何㎥かを出します。重さの合計も出るので、車で運べるかの目安にも。</p>
+<p class="lead">広さと厚みから、必要な袋数と生コンの量を出します。</p>
 
 <section class="card">
   <h2>打つ場所</h2>
@@ -95,48 +97,55 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <button id="tCircle" type="button">丸（束石など）</button>
   </div>
   <div class="row" id="gRect">
-    <div><label for="w">幅（m）</label><input id="w" type="number" inputmode="decimal" step="any" value="1.0"></div>
-    <div><label for="d">奥行き（m）</label><input id="d" type="number" inputmode="decimal" step="any" value="2.0"></div>
+    <div><label for="w">幅（m）</label><div class="with-unit"><input id="w" type="number" inputmode="decimal" step="any" placeholder="例 1.0"><span>m</span></div></div>
+    <div><label for="d">奥行き（m）</label><div class="with-unit"><input id="d" type="number" inputmode="decimal" step="any" placeholder="例 2.0"><span>m</span></div></div>
   </div>
   <div class="row" id="gArea" hidden>
-    <div><label for="a">面積（㎡）</label><input id="a" type="number" inputmode="decimal" step="any" value="2.0"></div>
+    <div><label for="a">面積（㎡）</label><div class="with-unit"><input id="a" type="number" inputmode="decimal" step="any" placeholder="例 2.0"><span>㎡</span></div></div>
   </div>
   <div class="row" id="gCircle" hidden>
-    <div><label for="dia">直径（cm）</label><input id="dia" type="number" inputmode="decimal" step="any" value="30"></div>
+    <div><label for="dia">直径（cm）</label><div class="with-unit"><input id="dia" type="number" inputmode="decimal" step="any" placeholder="例 30"><span>cm</span></div></div>
   </div>
-  <div class="row">
-    <div><label for="t">厚み（mm）</label><input id="t" type="number" inputmode="decimal" step="any" value="50"></div>
-    <div><label for="cnt">個数（同じものがいくつか）</label><input id="cnt" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
-    <div><label for="loss">ロス（％）</label><input id="loss" type="number" inputmode="decimal" step="any" value="10"></div>
-  </div>
-</section>
-
-<section class="card">
-  <h2>使う材料</h2>
   <div class="row">
     <div><label for="mat">材料</label>
       <select id="mat">
         <option value="m">インスタントモルタル</option>
         <option value="c">インスタントコンクリート</option>
       </select></div>
-    <div><label for="kg">1袋の重さ（kg）</label><input id="kg" type="number" inputmode="decimal" step="any" value="25"></div>
-    <div><label for="yl">1袋でできる量（L）</label><input id="yl" type="number" inputmode="decimal" step="any" value="13"></div>
+    <div><label for="t">厚み（mm）</label><div class="with-unit"><input id="t" type="number" inputmode="decimal" step="any" placeholder="例 50"><span>mm</span></div></div>
+    <div><label for="cnt">個数（同じものがいくつか）</label><div class="with-unit"><input id="cnt" type="number" inputmode="numeric" min="1" step="1" value="1"><span>個</span></div></div>
+
   </div>
-  <p class="note">「1袋でできる量」は商品で違います。袋の裏の「できあがり量」「施工面積」を見て直すと正確になります。最初の値はモルタル25kgで約13L、コンクリート25kgで約12Lの目安です。</p>
 </section>
+
+
 
 <section class="card">
   <h2>結果</h2>
+  <p class="note" id="emptyResult">広さと厚みを入れると、ここに出ます</p>
+  <div id="resultValues" hidden>
   <div class="readout"><span class="big" id="bags">—</span><small>袋</small></div>
   <div class="stats">
     <div class="stat"><div class="k">必要な量（ロス込み）</div><div class="v" id="vol">—</div></div>
     <div class="stat"><div class="k">生コンなら</div><div class="v" id="m3">—</div></div>
     <div class="stat"><div class="k">袋の重さの合計</div><div class="v" id="wt">—</div></div>
   </div>
+  </div>
   <div class="msg" id="msg"></div>
-  <p class="note">厚みが場所で違うときは、一番厚いところと薄いところの平均で入れてください。生コンは最低注文量や運搬費がかかることが多いので、少量なら袋物、まとまった量なら生コンが目安です。</p>
+
 </section>
 
+<details class="more"><summary>詳しい設定</summary>
+  <h2>袋の表示に合わせる</h2>
+  <div class="row">
+    <div><label for="loss">ロス（％）</label><div class="with-unit"><input id="loss" type="number" inputmode="decimal" step="any" value="10"><span>％</span></div></div>
+
+    <div><label for="kg">1袋の重さ（kg）</label><div class="with-unit"><input id="kg" type="number" inputmode="decimal" step="any" value="25"><span>kg</span></div></div>
+    <div><label for="yl">1袋でできる量（L）</label><div class="with-unit"><input id="yl" type="number" inputmode="decimal" step="any" value="13"><span>L</span></div></div>
+  </div>
+  <p class="note">「1袋でできる量」は、袋に書かれた「できあがり量」に合わせます。</p>
+</details>
+<p class="note">厚みがそろわない場所は、厚い所と薄い所の平均を入れます。</p>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -147,6 +156,9 @@ function setShape(s){shape=s;
   [['rect','tRect','gRect'],['area','tArea','gArea'],['circle','tCircle','gCircle']].forEach(([k,t,g])=>{$(t).classList.toggle('on',k===s);$(g).hidden=k!==s});
   calc();}
 function calc(){
+  const ready=(shape==='rect'?n('w')>0&&n('d')>0:shape==='area'?n('a')>0:n('dia')>0)&&n('t')>0;
+  $('emptyResult').hidden=ready;$('resultValues').hidden=!ready;
+  if(!ready){$('msg').textContent='';return}
   let area=0;
   if(shape==='rect')area=n('w')*n('d');
   if(shape==='area')area=n('a');
@@ -154,7 +166,7 @@ function calc(){
   const cnt=Math.max(1,Math.round(n('cnt')));
   const vol=area*n('t')/1000*cnt*(1+n('loss')/100);
   const L=vol*1000,yl=n('yl'),kg=n('kg');
-  if(vol<=0||yl<=0){['bags','vol','m3','wt'].forEach(i=>$(i).textContent='—');$('msg').textContent='寸法・厚み・1袋でできる量を入れてください。';return}
+  if(vol<=0||yl<=0){['bags','vol','m3','wt'].forEach(i=>$(i).textContent='—');$('msg').textContent='詳しい設定の「1袋でできる量」に、0より大きい数字を入れてください。';return}
   const bags=Math.ceil(L/yl);
   $('bags').textContent=bags;
   $('vol').textContent=L<1000?L.toFixed(1)+' L':vol.toFixed(2)+' ㎥';

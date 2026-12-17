@@ -6,11 +6,11 @@
 <title>履歴書の学歴 年号 自動計算｜入学・卒業の年を和暦・西暦で一覧 | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="生年月日と最終学歴から、小学校から大学院までの入学・卒業年を西暦・和暦で一覧にします。4月1日生まれなどの早生まれに対応し、浪人・留年の年数も反映。今の年齢や生まれ年別の早見表を確認でき、結果は学校名を「○○」にしたテキストでコピーできます。">
+<meta name="description" content="生年月日と最終学歴から、履歴書に使う入学・卒業年を一覧にします。西暦・和暦を切り替えてコピーできます。">
 <link rel="canonical" href="https://kaikit.net/school-years/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="履歴書の学歴 年号 自動計算｜入学・卒業の年を和暦・西暦で一覧 | KAIKIT">
-<meta property="og:description" content="生年月日と最終学歴から、小学校から大学院までの入学・卒業年を西暦・和暦で一覧にします。4月1日生まれなどの早生まれに対応し、浪人・留年の年数も反映。今の年齢や生まれ年別の早見表を確認でき、結果は学校名を「○○」にしたテキストでコピーできます。">
+<meta property="og:description" content="生年月日と最終学歴から、履歴書に使う入学・卒業年を一覧にします。西暦・和暦を切り替えてコピーできます。">
 <meta property="og:url" content="https://kaikit.net/school-years/">
 <meta property="og:site_name" content="KAIKIT">
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
@@ -99,10 +99,11 @@ a{color:var(--ink)}
 section p:last-child{margin-bottom:0}
 @media(max-width:400px){.history th,.history td{padding:8px 3px;font-size:.85rem}.history th:first-child{width:35%}}
 
+.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
 </style>
 </head>
 <body>
-<header class="top"><h1>履歴書の学歴 年号計算</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<header class="top"><h1>履歴書の学歴 年号計算</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
 <section class="card" aria-labelledby="input-heading">
   <h2 id="input-heading">生年月日と学歴を入力</h2>
@@ -115,17 +116,20 @@ section p:last-child{margin-bottom:0}
       <option value="master">大学院修士</option><option value="doctor">大学院博士</option>
     </select></div>
   </div>
+  <p class="note">生年月日などの入力は、この端末のブラウザに保存されます。</p>
+  <details class="more"><summary>詳しい設定</summary>
   <div class="row">
     <div><label for="ronin">浪人の年数</label><input id="ronin" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
     <div><label for="repeat">留年の年数</label><input id="repeat" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
     <div><label for="notation">表記</label><select id="notation"><option value="western">西暦</option><option value="japanese">和暦</option></select></div>
   </div>
-  <p class="note">浪人は高校卒業後の進学に、留年は最終の学校の卒業・修了に反映します。最終学歴が中学・高校の場合、浪人の年数は使いません。</p>
+  </details>
   <div class="msg" id="message" role="status"></div>
 </section>
 <section class="card" aria-labelledby="result-heading">
   <h2 id="result-heading">入学・卒業年の一覧</h2>
-  <p id="age" class="note">生年月日を入力すると、今の年齢と学歴を表示します。</p>
+  <p id="age" class="note">生年月日を入れると、ここに入学・卒業年が出ます。</p>
+  <p class="note">コピーして、「○○」を学校名に直して使ってください。</p>
   <table class="history">
     <thead><tr><th scope="col">年</th><th scope="col">月</th><th scope="col">学歴</th></tr></thead>
     <tbody id="history"></tbody>
@@ -137,21 +141,10 @@ section p:last-child{margin-bottom:0}
   <noscript><p class="note">計算とコピーにはJavaScriptを有効にしてください。下の早見表はそのまま確認できます。</p></noscript>
 </section>
 <section class="card">
-  <h2>使い方</h2>
-  <ul class="howto">
-    <li>生年月日を入力します。</li>
-    <li>最終学歴と、浪人・留年の年数を選びます。</li>
-    <li>西暦か和暦を選び、入学・卒業年を確認します。</li>
-    <li>「コピー」で一覧を写し、「○○」を実際の学校の正式名称に直します。</li>
-  </ul>
-</section>
-<section class="card">
-  <h2>結果の見方・注意</h2>
-  <p>4月2日から翌年4月1日までに生まれた人を同じ学年として計算します。1月1日〜4月1日生まれは生まれ年に6を足した年、4月2日〜12月31日生まれは7を足した年の4月が、小学校入学の目安です。</p>
-  <p>小学校6年、中学校3年、高校3年を目安に、入学を4月、卒業を3月として計算します。大学院は大学4年・修士2年・博士3年として、直前の課程を卒業・修了する年の4月に進学します。大学院の終わりは「修了」と表示します。</p>
-  <p>浪人は高校卒業後の最初の進学を遅らせます。留年は最終の学校にまとめて加えます。高校での留年後に大学へ進学した場合や、休学・編入・秋入学などは、実際の在籍期間に合わせて直してください。学校や課程によって年数・入学時期が違うことがあります。</p>
-  <p>和暦は各年月の1日時点で判定します。2019年3月・4月は平成31年、2020年3月は令和2年、1989年3月・4月は平成元年です。昭和より前の年月は西暦で表示します。将来の年月は現在の元号が続く前提の目安です。</p>
-  <p>今の年齢は端末の日付と誕生日で計算します。未来の卒業・修了年も通常の一覧として出るため、在学中なら「卒業見込み」「修了見込み」など、状況に合わせて直してください。入力内容はこのブラウザに保存します。</p>
+  <h2>早生まれ・浪人・留年があるとき</h2>
+  <p>1月1日〜4月1日生まれは、前年の4月2日以降に生まれた人と同じ学年です。4月1日生まれも含みます。</p>
+  <p>浪人は高校卒業後の最初の進学に、留年は最終の学校の卒業・修了に加えます。別の学校での留年、休学、編入、秋入学は、実際の年月に直してください。在学中なら「卒業見込み」「修了見込み」に直します。</p>
+  <p>和暦はその月の1日時点で表示します。1989年3月・4月は平成元年、2019年3月・4月は平成31年です。将来は令和が続く前提です。</p>
 </section>
 <section class="card">
   <h2>生まれ年別 入学・卒業年 早見表</h2>
@@ -211,21 +204,8 @@ section p:last-child{margin-bottom:0}
       </tbody>
     </table>
   </div>
-  <p class="note">2019年の欄は3月・4月とも平成31年です。将来の和暦は令和が続く前提の目安です。</p>
-</section>
-<section class="card">
-  <h2>よくある質問</h2>
-  <details><summary>早生まれの場合は？</summary><p>1月1日〜4月1日生まれは、前年の4月2日以降に生まれた人と同じ学年です。4月1日生まれも早生まれとして、この計算に反映しています。</p></details>
-  <details><summary>浪人・留年がある場合は？</summary><p>浪人の年数は高校卒業後の入学に、留年の年数は選んだ最終の学校の卒業・修了に加えます。複数の学校で留年した場合や大学院の入学前に間がある場合は、結果を実際の年月に直してください。</p></details>
-  <details><summary>和暦と西暦どちらで書く？</summary><p>一般的には、履歴書全体で統一すればどちらでもよいとされています。提出先や用紙に指定があれば、その指定に合わせてください。</p></details>
-  <details><summary>中退の書き方は？</summary><p>一般的には、実際に退学した年月に学校の正式名称と「中途退学」を記入します。このツールは卒業する前提の計算なので、中退の年月は学校の記録を確認して直してください。</p></details>
-  <details><summary>卒業見込みの書き方は？</summary><p>在学中で卒業を予定している場合は、予定の年月に学校名と「卒業見込み」を記入するのが一般的です。大学院は「修了見込み」など、学校の案内や提出先の指定に合わせてください。</p></details>
-</section>
-<section class="card">
-  <h2>関連ツール</h2>
-  <ul class="howto"><li><a href="/houyou/">法要の年 早見表</a></li><li><a href="/heic-to-jpg/">HEICをJPGに変換</a></li></ul>
-</section>
 
+</section>
 <script>
 (function(){
 'use strict';
@@ -287,7 +267,7 @@ function calc(){
   clearCopy();
   $('history').replaceChildren();
   $('copy').disabled=true;
-  $('age').textContent='生年月日を入力すると、今の年齢と学歴を表示します。';
+  $('age').textContent='生年月日を入れると、ここに入学・卒業年が出ます。';
   $('message').textContent='';
   if(!$('birth').value)return;
   const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec($('birth').value);
@@ -335,7 +315,7 @@ $('copy').addEventListener('click',async()=>{
   const text=$('copy-text').value;
   try{
     await navigator.clipboard.writeText(text);
-    $('copy-message').textContent='学歴の一覧をコピーしました。学校名を直してお使いください。';
+    $('copy-message').textContent='学歴の一覧をコピーしました。';
   }catch{
     if($('copy-text').value!==text||!text)return;
     $('copy-text').hidden=false;

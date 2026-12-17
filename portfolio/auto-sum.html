@@ -124,6 +124,9 @@
     .actions > button { flex: 1 1 135px; }
     section { padding: 28px 0; }
   }
+  .hero { padding: 8px 0 20px; }
+  #demo { padding-top: 20px; }
+  .setup-details { padding: 0 16px 16px; }
 </style>
 </head>
 <body>
@@ -132,32 +135,28 @@
   <header class="hero"><div class="wrap">
     <p class="eyebrow">KAIKIT / 業務の自動化 / 集計</p>
     <h1>分かれた売上を、<br>ひとつの集計表に。</h1>
-    <p class="lead">店舗ごと・月ごとの売上シートを開き、数字を写して足し合わせる作業をまとめます。集計結果をその場で確認し、CSVで保存できます。</p>
-    <a class="jump" href="#demo">デモを試す ↓</a>
+
   </div></header>
   <main>
-    <section aria-label="手作業と自動化の比較"><div class="wrap compare">
-      <div><h3>手作業だと</h3><ul><li>店舗ごとのシートを順に開きます。</li><li>月ごとに数字を写し、合計を計算します。</li></ul></div>
-      <div class="after"><h3>自動化すると</h3><ul><li>元のシートをまとめて読み込みます。</li><li>店舗別・月別の表と合計を作ります。</li></ul></div>
-    </div></section>
+
     <section id="demo" aria-labelledby="demo-title"><div class="wrap">
-      <h2 id="demo-title">ブラウザで動くデモ</h2>
-      <p>下の売上を変えて、「実行」を押してみてください。</p>
+      <h2 id="demo-title">売上の集計を試す</h2>
       <noscript><p>このデモを動かすには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
       <div class="demo-panel">
-        <div id="source-sheets" class="sheet-grid"></div><p class="note">売上は税込・税抜をそろえた整数（円）で入力し、そのまま合算します。品名と売上が両方空の行は読み飛ばします。</p>
-        <div class="actions"><button type="button" id="run">実行</button><button type="button" id="reset" class="secondary">ダミーデータに戻す</button><button type="button" id="download" class="secondary" disabled>結果をCSVで保存</button></div>
+        <div class="actions"><button type="button" id="run">売上を集計する</button><button type="button" id="reset" class="secondary">お試しデータに戻す</button><button type="button" id="download" class="secondary" disabled>結果をCSVで保存</button></div>
         <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">デモを準備しています。</p>
         <div id="result" class="result" hidden><h3>集計結果</h3><p class="result-total"><small>売上の合計</small><span id="sum-total"></span></p><div id="result-table"></div></div>
+        <details><summary>お試しデータの売上を編集する</summary><div class="setup-details"><p class="note">金額は税込・税抜をそろえた整数（円）で入力します。</p><div id="source-sheets" class="sheet-grid"></div></div></details>
       </div>
     </div></section>
     <section aria-labelledby="gas-title"><div class="wrap">
-      <h2 id="gas-title">実際の納品で使うコード</h2>
+      <h2 id="gas-title">スプレッドシートで使うには</h2>
+      <details><summary>組み込み方とコードを見る</summary><div class="setup-details">
       <p>Google Apps Scriptで、スプレッドシートに組み込む例です。下の準備をしてから、コードを貼り付けて使います。</p>
       <ol class="setup"><li>同じスプレッドシートに「売上_架空店A_2026-09」のような名前で元シートを用意します。</li><li>各シートの1行目に「品名」「売上」を置きます。売上は0以上の整数（円）です。</li><li>「拡張機能 → Apps Script」にコードを貼り、<code>summarizeSalesSheets</code>を実行します。「売上集計」シートを出力専用として更新します。</li></ol>
       
-      <p class="note">初回実行では、ご自身のGoogleアカウントで使用するサービスの権限を承認します。コードの構文を確認済みです。Google環境での動作確認は、納品時にご利用のシートに合わせて行います。</p>
-      <details><summary>Google Apps Scriptのコードを見る</summary><pre><code id="gas-code">/** @OnlyCurrentDoc */
+      <p class="note">初回実行時はGoogleアカウントの権限承認が必要です。組み込み後の動作は、ご利用のシートで確認します。</p>
+<pre><code id="gas-code">/** @OnlyCurrentDoc */
 // スプレッドシートに紐づけて使います。金額は入力済みの売上をそのまま合算します。
 // 元シート名：売上_架空店A_2026-09。1行目：品名、売上（列順は変更できます）。
 function summarizeSalesSheets() {
@@ -231,7 +230,7 @@ function sumSafe(value) {
 function sumText(value) {
   return /^(?:\s*[=+@-]|[\t\r\n])/.test(value) ? &quot;'&quot; + value : value;
 }
-</code></pre></details>
+</code></pre></div></details>
       
     </div></section>
     <section><div class="wrap"><div class="custom-note"><h3>実際の案件では</h3><p>項目名、集計の単位、売上の税込・税抜、出力先をご要望に合わせます。通知が必要な場合は、通知先と実行のタイミングも相談して決めます。</p></div></div></section>
@@ -291,7 +290,7 @@ function sumText(value) {
     $('status').textContent = message;
     $('status').className = 'status ' + type;
   }
-  function invalidate(message = '入力を変更しました。「実行」で結果を更新できます。') {
+  function invalidate(message = '入力を変更しました。「売上を集計する」で結果を更新できます。') {
     $('result').hidden = true;
     $('download').disabled = true;
     status(message);
@@ -329,7 +328,7 @@ function sumText(value) {
       card.append(table(['品名', '売上（円）'], fields, '元の売上シート'));
       $('source-sheets').append(card);
     });
-    invalidate('ダミーデータが入っています。「実行」で集計できます。');
+    invalidate('お試しデータが入っています。「売上を集計する」で集計できます。');
   }
   $('source-sheets').addEventListener('input', () => invalidate());
   $('run').addEventListener('click', () => {

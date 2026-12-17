@@ -6,9 +6,9 @@
 <title>スピーカー周波数テスト｜低音から高音まで聞こえ方を試す | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="スピーカーの低音、どこから聞こえる？ スピーカー周波数テストで20 Hzから20,000 Hzまで音を鳴らし、聞こえ始めたところと聞こえなくなったところを記録してみてください。">
+<meta name="description" content="20〜20,000 Hzを低い音から順に再生し、今の機器と音量で聞こえた範囲を記録できます。決めた高さの音を続けて再生することもできます。">
 <meta property="og:title" content="スピーカー周波数テスト">
-<meta property="og:description" content="スピーカーの低音、どこから聞こえる？ スピーカー周波数テストで20 Hzから20,000 Hzまで音を鳴らし、聞こえ始めたところと聞こえなくなったところを記録してみてください。">
+<meta property="og:description" content="20〜20,000 Hzを低い音から順に再生し、今の機器と音量で聞こえた範囲を記録できます。決めた高さの音を続けて再生することもできます。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit.net/sweep/">
 <meta property="og:url" content="https://kaikit.net/sweep/">
@@ -101,17 +101,20 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 .info details p{color:var(--sub)}
 .info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
+.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
+.tone{padding-top:8px;border-top:0}.tone section{margin-top:12px}.sub{background:var(--fill);color:var(--fg)}.main>section h2{margin:0;font-size:16px}
 </style>
 </head>
 <body>
 
 <div class="app">
-  <header class="top"><h1>スピーカー周波数テスト</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <header class="top"><h1>スピーカー周波数テスト</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
   <main class="main">
     <div class="bar">
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="30"></label>
     </div>
     <section>
+      <h2>低い音から高い音へ順に再生（20秒）</h2>
       <p class="hz"><span id="hz">20</span><small>Hz</small></p>
       <div>
         <div class="scale" id="scale"><i id="fill"></i></div>
@@ -125,28 +128,23 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
         <button id="hi" disabled><span>② 聞こえなくなったら記録</span><b>—</b></button>
       </div>
     </section>
-    <section class="tone" aria-labelledby="tone-label">
-      <h2 id="tone-label">好きな高さで鳴らす</h2>
+    <details class="more tone"><summary id="tone-label">決めた高さの音を続けて再生</summary>
+    <section aria-labelledby="tone-label">
       <p class="hz"><span id="tone-hz">1,000</span><small>Hz</small></p>
       <div class="tone-controls">
         <button id="tone-down" aria-label="半音下げる">−</button>
         <input id="tone-freq" type="range" min="0" max="1000" step="any" value="566.3233348" aria-label="音の高さ" aria-valuetext="1,000 Hz">
         <button id="tone-up" aria-label="半音上げる">+</button>
       </div>
-      <button class="play" id="tone-play" aria-pressed="false">鳴らす</button>
+      <button class="play sub" id="tone-play" aria-pressed="false">再生</button>
     </section>
+    </details>
   </main>
 </div>
 <section class="info" id="howto">
-  <h2>使い方</h2>
-  <ol>
-    <li>音量を小さめにして「再生」を押します。20秒くらいかけて、低い音から高い音に上がっていきます。</li>
-    <li>聞こえ始めたら①、聞こえなくなったら②を押します。</li>
-    <li>ボタンに残った数字が、今の機器と音量で聞こえた範囲の目安です。もう一度「再生」を押すとやり直せます。</li>
-  </ol>
-  <p>「好きな高さで鳴らす」は、スライダーや−/+で高さを選び、「鳴らす」を押します。鳴らしながら高さも変えられます。</p>
-  <p>出せる音の範囲は、スピーカーやイヤホンの性能で変わります。</p>
-  <p>聞こえなくても、音量は上げないでください。高い音は大きくしても聞こえないことが多いです。</p>
+  <h2>記録した範囲の読み方</h2>
+  <p>2つの数字は、今の機器・音量・聴く場所で聞こえた範囲です。部屋の響きでも変わるため、スピーカー単体の性能を示す数字ではありません。</p>
+  <p>小さな音量で試し、聞こえなくても音量を上げないでください。</p>
   <h2>ほかに気になる音があれば</h2>
   <ul class="rel"><li><a href="/rattle/">物がビリビリ鳴ったら：ビビり音チェック</a></li><li><a href="/check/">左右が気になったら：スピーカーチェック</a></li><li><a href="/eq/">音の好みを調整する：スピーカーEQ</a></li></ul>
 </section>
@@ -241,7 +239,7 @@ function startTone() {
   toneGain.gain.setTargetAtTime(level() * safe(toneHz), t, 0.02);
   tone.connect(toneGain); toneGain.connect(ctx.destination);
   tone.start(t);
-  $('tone-play').textContent = '止める';
+  $('tone-play').textContent = '停止';
   $('tone-play').setAttribute('aria-pressed', 'true');
 }
 
@@ -253,7 +251,7 @@ function stopTone() {
     o.stop(t + 0.1);
     tone = null;
   }
-  $('tone-play').textContent = '鳴らす';
+  $('tone-play').textContent = '再生';
   $('tone-play').setAttribute('aria-pressed', 'false');
 }
 

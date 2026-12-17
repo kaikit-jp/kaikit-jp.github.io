@@ -6,9 +6,9 @@
 <title>Bluetooth遅延テスト｜有線と比べて音の遅れを確かめる | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="Bluetoothの音、少し遅れていませんか？Bluetooth遅延テストで音に合わせてタップし、有線や本体スピーカーとの差を比べられます。反応時間も含む目安です。">
+<meta name="description" content="有線とBluetoothで音に合わせてタップし、音の遅れの差をmsで比べられます。1回目と2回目を順に測定します。">
 <meta property="og:title" content="Bluetooth遅延テスト">
-<meta property="og:description" content="Bluetoothの音、少し遅れていませんか？Bluetooth遅延テストで音に合わせてタップし、有線や本体スピーカーとの差を比べられます。反応時間も含む目安です。">
+<meta property="og:description" content="有線とBluetoothで音に合わせてタップし、音の遅れの差をmsで比べられます。1回目と2回目を順に測定します。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit.net/latency/">
 <meta property="og:url" content="https://kaikit.net/latency/">
@@ -94,36 +94,35 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 .info details p{color:var(--sub)}
 .info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
+.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
+.bar{display:block}.sub{padding:8px 12px;border:1px solid var(--line);border-radius:10px}.steps{margin:0 0 12px;padding-left:1.5em;font-size:14px}.steps .current{font-weight:700;color:var(--ink)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 
 <div class="app">
-  <header class="top"><h1>Bluetooth遅延テスト</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <header class="top"><h1>Bluetooth遅延テスト</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
   <main class="main">
     <div class="bar">
-      <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="40"></label>
+      <ol class="steps"><li id="step1" class="current">1回目：有線イヤホン（または本体スピーカー）で測る</li><li id="step2">2回目：Bluetoothにつなぎ替えて測る</li></ol>
+      <details class="more"><summary>詳しい設定</summary><label class="vol">音量<input id="vol" type="range" min="0" max="100" value="40"></label></details>
+      <button class="sub" id="stop" hidden>停止</button>
     </div>
     <div class="meter" aria-live="polite">
-      <p class="note">反応時間も含む平均</p>
-      <p class="num"><b id="ms" class="none">–</b>ms</p>
-      <p class="note" id="note">まだ測っていません</p>
+      <p class="note">Bluetoothで増えた遅れ（2回目 − 1回目）</p>
+      <p class="num"><b id="difference" class="none">–</b>ms</p>
+      <p class="note" id="note">2回測ると、ここに差が出ます</p>
+      <p class="note">今回のタップ平均：<span id="ms">–</span> ms</p>
       <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
-    <button class="tap" id="tap">測定を始める</button>
+    <button class="tap" id="tap">測定開始（1回目・有線）</button>
     <ol class="log" id="log"></ol>
   </main>
 </div>
 <section class="info">
-  <h2>使い方</h2>
-  <ol>
-    <li>まず有線イヤホンかスマホ本体のスピーカーで「測定を始める」。音が鳴るたびに「タップ」を押します。終わると自動で止まります。</li>
-    <li>次にBluetoothにつないで「もう一度測る」。</li>
-    <li>有線とBluetoothの結果を見比べます。その差が、Bluetoothで増えた遅れの目安です。</li>
-  </ol>
-  <p>数字には、自分がタップするまでの時間も入っています。1回の数字より、有線との差を見てください。</p>
-  <h2>通話の準備もしたいときは</h2>
-  <ul class="rel"><li><a href="/mic/">マイクが声を拾うか確かめる</a></li><li><a href="/check/">スピーカーの左右を確かめる</a></li></ul>
+  <h2>差が小さい・マイナスになったら</h2>
+  <p>タップの反応時間も含む参考値です。同じ姿勢と押し方で測り直すと比べやすくなります。最初の4拍は聞くだけで、その後の16拍に合わせてタップします。</p>
 </section>
 <div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
 <!-- ツール下 -->
@@ -161,6 +160,7 @@ function beep(b) {
 }
 
 function start() {
+  if (results.length >= 2) results = [];
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
@@ -222,16 +222,24 @@ function show() {
     $('ms').textContent = has ? r.mean : '–'; $('ms').classList.toggle('none', !has);
     $('note').textContent = run ? '聞こえるたびに1回ずつタップしてください' : short ? '有効なタップが8回未満でした。もう一度測ってみてください' : r ? 'ばらつき：±' + r.sd + ' ms' : 'まだ結果はありません。画面を離れた回は数えません';
   }
-  $('tap').textContent = run ? 'タップ' : results.length || short ? 'もう一度測る' : '測定を始める';
+  $('tap').textContent = run ? 'タップ' : results.length >= 2 ? '測定開始（1回目から測り直す）' : results.length === 1 ? '測定開始（2回目・Bluetooth）' : '測定開始（1回目・有線）';
+  $('stop').hidden = !run;
+  $('step1').classList.toggle('current', results.length === 0);
+  $('step2').classList.toggle('current', results.length === 1);
+  const paired = results.length >= 2;
+  const difference = paired ? results[1].mean - results[0].mean : null;
+  $('difference').textContent = paired ? (difference > 0 ? '+' : '') + difference : '–';
+  $('difference').classList.toggle('none', !paired);
+  if (!run && !short) $('note').textContent = paired ? '有線とBluetoothの比較結果' : results.length ? 'Bluetoothにつなぎ替えて、2回目を測定します' : '2回測ると、ここに差が出ます';
   $('tap').classList.toggle('on', run);
   if (run) [...$('dots').children].forEach(d => d.className = '');
-  // 2回目からは一覧に。いちばん小さい回との差を添える（有線とBluetoothの差を見る）
-  const min = Math.min(...results.map(x => x.mean));
-  $('log').innerHTML = results.length < 2 ? '' : results.map(x =>
-    `<li><span><b>${x.mean}</b> ms</span><span>ばらつき ±${x.sd} ms</span><span class="d">最小値との差 ${x.mean > min ? '+' + (x.mean - min) : '0'} ms</span></li>`).join('');
+  // 各回のタップ平均とばらつきを補足として表示
+  $('log').innerHTML = results.map((x, i) =>
+    `<li><span>${i === 0 ? '有線／本体' : 'Bluetooth'} <b>${x.mean}</b> ms</span><span>ばらつき ±${x.sd} ms</span></li>`).join('');
 }
 
 const pad = $('tap');
+$('stop').onclick = () => { if (run) finish(true); };
 pad.addEventListener('pointerdown', e => { if (run) { e.preventDefault(); tap(e.timeStamp); } });
 pad.addEventListener('click', () => { if (!run && performance.now() > quiet) start(); });
 document.addEventListener('keydown', e => {

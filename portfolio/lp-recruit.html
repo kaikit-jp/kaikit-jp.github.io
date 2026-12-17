@@ -257,6 +257,8 @@
     .js .reveal { opacity: 1; transform: none; transition: none; }
     .btn, .btn:hover { transition: none; transform: none; }
   }
+  @media (max-width: 899px) { .hero .copy { order: -1; padding-top: 24px; } .hero .photo { max-height: 200px; } }
+  @media (min-width: 900px) { .hero { min-height: 480px; } }
 </style>
 </head>
 <body>
@@ -266,7 +268,7 @@
     <div class="wrap">
       <a class="logo" href="#top">クサビ住建<small>RENOVATION</small></a>
       <nav class="nav" aria-label="ページ内"><a href="#day">仕事の一日</a><a href="#learn">覚えること</a><a href="#youkou">募集要項</a><a href="#faq">よくある質問</a></nav>
-      <a class="btn small" href="#apply">応募・見学</a>
+      <a class="btn small" href="#apply">応募・見学（デモ）</a>
     </div>
   </header>
 
@@ -286,29 +288,34 @@
           <li><b>114<small>日</small></b><span>年間休日<small>2026年の設定</small></span></li>
         </ul>
         <div class="actions">
-          <a class="btn" href="#apply">応募・見学を申し込む</a>
-          <a class="btn ghost" href="#youkou">募集要項を見る</a>
+          <a class="btn" href="#youkou">募集要項を見る</a>
+          <a class="btn ghost" href="#apply">応募・見学（デモ）</a>
         </div>
       </div>
     </div>
     <div class="stripe" aria-hidden="true"></div>
 
-    <section class="message">
-      <div class="wrap grid">
-        <figure class="reveal">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1659930087003-2d64e33181f7?w=900&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1659930087003-2d64e33181f7?w=600&q=70&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1659930087003-2d64e33181f7?w=900&q=70&auto=format&fit=crop 900w" sizes="(min-width: 900px) 460px, 100vw" width="900" height="600" alt="木くずの残る作業台で、板に鉛筆で印を付ける手元" loading="lazy"></div>
-          <figcaption>板に印を付ける木工作業のイメージです。掲載写真は、この架空の会社の社員・施工現場・指導風景を撮影したものではありません。</figcaption>
-        </figure>
-        <div class="reveal">
-          <span class="label">MESSAGE</span>
-          <h2>うまい人より、<br><mark>ていねいな人</mark>と働きたい。</h2>
-          <p>クサビ住建は、床の張り替えや手すりの取り付け、キッチンまわりの内装など、住まいの小さなリフォームを中心に請け負っている会社です。社員は8人。1つの現場に、2〜3人で入ります。</p>
-          <p>技術は、毎日現場に出ていれば少しずつ身につきます。それより大切にしていることが3つあります。養生をきちんとする。使った場所を掃除して帰る。分からないことは、そのままにしない。</p>
-          <p>前の仕事は問いません。一緒に、住む人に喜ばれる仕事をしましょう。</p>
-          <p class="sign">株式会社クサビ住建　代表取締役　楔田 健</p>
-        </div>
+    <section class="req" id="youkou">
+      <div class="wrap">
+        <div class="heading reveal"><h2>募集要項</h2></div>
+        <table class="reveal">
+          <tr><th scope="row">募集職種</th><td>大工・内装スタッフ（2名）</td></tr>
+          <tr><th scope="row">雇用形態</th><td><p>正社員（契約期間の定めなし）</p></td></tr>
+          <tr><th scope="row">仕事内容</th><td><p>住宅のリフォーム工事（床・壁・建具の交換、クロスの張り替え、手すりの取り付けなど）。入社後しばらくは、資材の運搬、現場の養生・清掃、材料の採寸とカットなど、先輩の補助から始めます。</p><p class="note">業務の変更範囲：変更なし</p></td></tr>
+          <tr><th scope="row">給与</th><td><p>月給 <span class="nw">22万円</span>〜<span class="nw">30万円</span>（経験・資格により決定。未経験の方は<span class="nw">22万円</span>から）</p><p>内訳はすべて基本給です。<strong>固定残業代はありません。</strong>時間外・休日の労働には、<span class="nw">1分単位</span>で割増賃金を全額支給します。</p><p>昇給 <span class="nw">年1回</span>（評価による）／賞与 <span class="nw">年2回</span>（業績による）</p><p>通勤手当 実費支給（月<span class="nw">3万円</span>まで）</p></td></tr>
+          <tr><th scope="row">勤務時間</th><td><p><span class="nw">8:00</span>〜<span class="nw">17:00</span>（休憩<span class="nw">90分</span>：昼<span class="nw">60分</span>・午前と午後に<span class="nw">15分</span>ずつ）実働<span class="nw">7時間30分</span></p><p class="note">時間外労働は月平均<span class="nw">10時間</span>ほど</p></td></tr>
+          <tr><th scope="row">休日・休暇</th><td><p>完全週休2日制（日曜・水曜）。夏季休暇・年末年始休暇は各<span class="nw">5日</span>を追加（日曜・水曜との重複なし）。祝日は、日曜・水曜および上記休暇に重なる日を除き出勤日です。</p><p>年間休日<span class="nw">114日</span>（2026年の設定。年次有給休暇は含みません）</p><p>年次有給休暇（入社<span class="nw">6か月後</span>に<span class="nw">10日</span>。労働基準法による）</p></td></tr>
+          <tr><th scope="row">勤務地</th><td><p>本社：ささめ市みなと町1-2-3（架空の住所）。現場へは本社から社用車で移動します（ささめ市・かやの市・うしお市）。転勤はありません。</p><p class="note">就業場所の変更範囲：変更なし（本社および上記3市の現場）</p></td></tr>
+          <tr><th scope="row">試用期間</th><td>3か月。期間中の給与・勤務時間などの条件は、本採用と同じです。</td></tr>
+          <tr><th scope="row">社会保険</th><td>健康保険・厚生年金保険・雇用保険・労災保険</td></tr>
+          <tr><th scope="row">応募資格</th><td><p>普通自動車免許（AT限定可）をお持ちの方。学歴・経験は問いません。</p></td></tr>
+          <tr><th scope="row">受動喫煙対策</th><td>屋内禁煙（本社・作業場・社用車内）。現場では、お客様の敷地内で喫煙しません。</td></tr>
+          <tr><th scope="row">募集者</th><td><p>株式会社クサビ住建（本社：ささめ市みなと町1-2-3）</p><p>連絡先：採用担当（このページの<a href="#apply">応募フォーム</a>から受け付けます）</p></td></tr>
+        </table>
       </div>
     </section>
+
+
 
     <section class="day dark slant" id="day">
       <div class="wrap">
@@ -344,30 +351,12 @@
         </div>
         <div class="mentor reveal">
           <span class="ini" aria-hidden="true">柱</span>
-          <div><h3>教える人：柱谷 誠<small>大工・入社12年目</small></h3><p>最初の<span class="nw">3か月</span>、<span class="nw">2人1組</span>で現場に出る先輩です。測る・切るは、まず目の前でやって見せてから、同じことをしてもらいます。</p></div>
+          <div><h3>教える人：柱谷 誠<small>架空の人物・入社12年目の設定</small></h3><p>最初の<span class="nw">3か月</span>、<span class="nw">2人1組</span>で現場に出る先輩です。測る・切るは、まず目の前でやって見せてから、同じことをしてもらいます。</p></div>
         </div>
       </div>
     </section>
 
-    <section class="req" id="youkou">
-      <div class="wrap">
-        <div class="heading reveal"><h2>募集要項</h2></div>
-        <table class="reveal">
-          <tr><th scope="row">募集職種</th><td>大工・内装スタッフ（2名）</td></tr>
-          <tr><th scope="row">雇用形態</th><td><p>正社員（契約期間の定めなし）</p></td></tr>
-          <tr><th scope="row">仕事内容</th><td><p>住宅のリフォーム工事（床・壁・建具の交換、クロスの張り替え、手すりの取り付けなど）。入社後しばらくは、資材の運搬、現場の養生・清掃、材料の採寸とカットなど、先輩の補助から始めます。</p><p class="note">業務の変更範囲：変更なし</p></td></tr>
-          <tr><th scope="row">給与</th><td><p>月給 <span class="nw">22万円</span>〜<span class="nw">30万円</span>（経験・資格により決定。未経験の方は<span class="nw">22万円</span>から）</p><p>内訳はすべて基本給です。<strong>固定残業代はありません。</strong>時間外・休日の労働には、<span class="nw">1分単位</span>で割増賃金を全額支給します。</p><p>昇給 <span class="nw">年1回</span>（評価による）／賞与 <span class="nw">年2回</span>（業績による）</p><p>通勤手当 実費支給（月<span class="nw">3万円</span>まで）</p></td></tr>
-          <tr><th scope="row">勤務時間</th><td><p><span class="nw">8:00</span>〜<span class="nw">17:00</span>（休憩<span class="nw">90分</span>：昼<span class="nw">60分</span>・午前と午後に<span class="nw">15分</span>ずつ）実働<span class="nw">7時間30分</span></p><p class="note">時間外労働は月平均<span class="nw">10時間</span>ほど</p></td></tr>
-          <tr><th scope="row">休日・休暇</th><td><p>完全週休2日制（日曜・水曜）。夏季休暇・年末年始休暇は各<span class="nw">5日</span>を追加（日曜・水曜との重複なし）。祝日は、日曜・水曜および上記休暇に重なる日を除き出勤日です。</p><p>年間休日<span class="nw">114日</span>（2026年の設定。年次有給休暇は含みません）</p><p>年次有給休暇（入社<span class="nw">6か月後</span>に<span class="nw">10日</span>。労働基準法による）</p></td></tr>
-          <tr><th scope="row">勤務地</th><td><p>本社：ささめ市みなと町1-2-3（架空の住所）。現場へは本社から社用車で移動します（ささめ市・かやの市・うしお市）。転勤はありません。</p><p class="note">就業場所の変更範囲：変更なし（本社および上記3市の現場）</p></td></tr>
-          <tr><th scope="row">試用期間</th><td>3か月。期間中の給与・勤務時間などの条件は、本採用と同じです。</td></tr>
-          <tr><th scope="row">社会保険</th><td>健康保険・厚生年金保険・雇用保険・労災保険</td></tr>
-          <tr><th scope="row">応募資格</th><td><p>普通自動車免許（AT限定可）をお持ちの方。学歴・経験は問いません。</p></td></tr>
-          <tr><th scope="row">受動喫煙対策</th><td>屋内禁煙（本社・作業場・社用車内）。現場では、お客様の敷地内で喫煙しません。</td></tr>
-          <tr><th scope="row">募集者</th><td><p>株式会社クサビ住建（本社：ささめ市みなと町1-2-3）</p><p>連絡先：採用担当（このページの<a href="#apply">応募フォーム</a>から受け付けます）</p></td></tr>
-        </table>
-      </div>
-    </section>
+
 
     <section class="benefits dark slant">
       <div class="wrap">
@@ -380,16 +369,7 @@
       </div>
     </section>
 
-    <section class="voices">
-      <div class="wrap">
-        <div class="heading reveal"><h2>先輩スタッフの話<small>架空の例</small></h2><p>実際のページでは、ご本人の許可を得た声だけを載せます。</p></div>
-        <div class="cards reveal">
-          <blockquote class="voice"><p>「最初の1か月は、材料を運んで掃除をする毎日でした。そのあいだに先輩が道具の使い方を一つずつ見せてくれて、4か月目に初めて床材のカットを任されました。」</p><footer>入社1年目・前職 飲食店</footer></blockquote>
-          <blockquote class="voice"><p>「現場ごとに家の形が違うので、毎回考えることがあります。手すりを付けたお客様に、廊下を歩くのが楽になったと言ってもらえた日のことは覚えています。」</p><footer>入社3年目・前職 工場勤務</footer></blockquote>
-          <blockquote class="voice"><p>「前は販売の仕事だったので、お客様へのごあいさつや説明は、今でも役に立っています。分からないことは、その場ですぐ聞ける距離にいつも先輩がいます。」</p><footer>入社2年目・前職 販売</footer></blockquote>
-        </div>
-      </div>
-    </section>
+
 
     <section class="flow">
       <div class="wrap">
@@ -450,7 +430,7 @@
   <footer>
     <a class="logo" href="#top">クサビ住建<small>RENOVATION</small></a>
     <p>制作サンプル　写真：<a href="https://unsplash.com/">Unsplash</a>（イメージ）</p>
-    <!-- 写真の出典（すべて Unsplash License の無料写真。Unsplash+ ではない）
+    <!-- 写真の出典（すべて Unsplash License の追加料金なし写真。Unsplash+ ではない）
       FV       https://unsplash.com/photos/aTWyvqRJoYY  （images: photo-1779031242528-da09f3af18c7、2026-10-23 確認）
       MESSAGE  https://unsplash.com/photos/GfYA6q5ESLI  （images: photo-1659930087003-2d64e33181f7、2026-10-23 確認）
       一日     https://unsplash.com/photos/cfNchb3VAI8  （images: photo-1615974679600-665fb9468c4f、撮影地 Zürich、2026-10-24 確認。

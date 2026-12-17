@@ -6,11 +6,11 @@
 <title>HEICをJPGに変換｜iPhoneの写真をアップロードせずに変換 | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="iPhoneで撮ったHEIC・HEIFの写真を、アップロードせずブラウザの中でJPGに変換。複数枚の選択やドラッグ＆ドロップに対応し、画質や長い辺の最大サイズを選べます。小さなプレビューで確認して1枚ずつ保存でき、位置情報などの付加情報も取り除きます。">
+<meta name="description" content="HEIC・HEIFの写真をJPGに変換します。複数枚をまとめて選び、変換した写真を保存できます。">
 <link rel="canonical" href="https://kaikit.net/heic-to-jpg/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HEICをJPGに変換｜iPhoneの写真をアップロードせずに変換 | KAIKIT">
-<meta property="og:description" content="HEIC・HEIFの写真を端末内でJPGに変換。複数枚の選択、画質と最大サイズの調整、プレビューと保存に対応します。">
+<meta property="og:description" content="HEIC・HEIFの写真をJPGに変換します。複数枚をまとめて選び、変換した写真を保存できます。">
 <meta property="og:url" content="https://kaikit.net/heic-to-jpg/">
 <meta property="og:image" content="https://kaikit.net/img/heic-to-jpg.jpg">
 <meta property="og:site_name" content="KAIKIT">
@@ -79,28 +79,30 @@ details p{margin:8px 0 0}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
 @media (min-width:900px){body>.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}.top h1{font-size:20px}.foot{max-width:720px}}
+.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
+.drop{min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px 20px}.drop label{font-size:1.1rem;font-weight:700;color:var(--fg)}
 </style>
 </head>
 <body>
-<header class="top"><h1>HEIC→JPG 変換</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<header class="top"><h1>HEIC→JPG 変換</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
 <section class="card" aria-labelledby="toolTitle">
   <h2 id="toolTitle">写真を選んでJPGに変換</h2>
-  <p class="note">写真はこの端末の外に送りません。変換用のプログラムだけを読み込みます。</p>
-  <div class="row">
-    <div><label for="quality">画質：<output id="qualityValue" for="quality">90</output></label><input id="quality" type="range" min="50" max="100" step="1" value="90"></div>
-    <div><label for="maxSize">長い辺の最大サイズ</label><select id="maxSize"><option value="0">元のまま</option><option value="4000">4000px</option><option value="2000">2000px</option><option value="1200">1200px</option></select></div>
-  </div>
+
   <div class="drop" id="dropZone">
     <p class="note">ここにHEIC・HEIFの写真をドロップ</p>
     <label for="files">または写真を選ぶ（複数可）</label>
     <input id="files" type="file" accept=".heic,.heif,image/heic,image/heif" multiple>
   </div>
-  <p class="note">設定を選んでから写真を入れてください。大きいファイルは時間がかかります。変換中はこのページを開いたままお待ちください。</p>
+  <p class="note">写真は端末の外に送りません。</p>
+  <details class="more"><summary>詳しい設定</summary>  <div class="row">
+    <div><label for="quality">画質：<output id="qualityValue" for="quality">90</output></label><input id="quality" type="range" min="50" max="100" step="1" value="90"></div>
+    <div><label for="maxSize">長い辺の最大サイズ</label><select id="maxSize"><option value="0">元のまま</option><option value="4000">4000px</option><option value="2000">2000px</option><option value="1200">1200px</option></select></div>
+  </div><p class="note">設定を変えてやり直すときは、写真を選び直してください。</p></details>
   <div class="msg" id="libraryMsg" role="status"></div>
-  <div class="msg" id="progress" role="status" aria-live="polite">写真を選ぶと変換を始めます。</div>
+  <div class="msg" id="progress" role="status" aria-live="polite"></div>
   <div class="btns"><button id="saveAll" type="button" disabled>すべて保存</button><button id="clear" class="sub" type="button" disabled>結果を消す</button></div>
-  <p class="note">「すべて保存」は1枚ずつ順番に保存します。ブラウザで複数ファイルの保存を許可する必要がある場合があります。保存されないときは各写真の「保存」を使ってください。</p>
+
   <div id="resultArea" hidden>
     <h2>変換結果</h2>
     <div class="stats"><div class="stat"><div class="k">変換できた写真</div><div class="v" id="successCount">0枚</div></div><div class="stat"><div class="k">変換後の合計サイズ</div><div class="v" id="totalSize">0 B</div></div></div>
@@ -109,30 +111,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   <noscript><p class="msg">変換にはJavaScriptを有効にしてください。</p></noscript>
 </section>
 
-<section class="card"><h2>使い方</h2>
-<ul class="howto">
-  <li>画質と、長い辺の最大サイズを選びます。初期の画質は90です。</li>
-  <li>HEIC・HEIFの写真を選ぶか、枠の中にドラッグ＆ドロップします。複数枚も選べます。</li>
-  <li>変換の進み具合を見ながら待ち、プレビューと変換後のサイズを確認します。</li>
-  <li>各写真の「保存」か「すべて保存」を押します。設定を変えてやり直すときは、写真をもう一度選びます。</li>
-</ul>
+<section class="card"><h2>HEICとJPGの違い</h2>
+<p>HEICはiPhoneなどで使われる写真の形式です。対応していない機器で開きたいときに、JPGへ変換して使えます。</p>
+<p>変換後は位置情報や撮影日時を引き継ぎません。元の写真は変わりません。JPGでは容量や色・明るさが変わることがあるので、保存前にプレビューを確認してください。</p>
+<details><summary>iPhoneでこれから撮る写真をJPGにするには？</summary><p>「設定 → カメラ → フォーマット → 互換性優先」を選びます。すでに撮ったHEICは変わりません。</p></details>
+<details><summary>Live Photosや連写も変換できますか？</summary><p>1ファイルから静止画1枚を変換します。Live Photosの動画部分や、連写の全コマは対象外です。</p></details>
+<details><summary>写真が選べない・変換できないときは？</summary><p>写真をファイルとして保存してから選びます。大きい写真をまとめて変換できないときは、枚数を減らして試してください。</p></details>
 </section>
-<section class="card"><h2>結果の見方・注意</h2>
-<p>ファイル名の拡張子を.jpgにして、変換後の容量と縦横の大きさを表示します。最大サイズは縦と横のうち長い方の上限です。比率は保ち、小さい写真は拡大しません。JPGにすると元のHEICより容量が増えることもあります。</p>
-<p>写真はこの端末の外に送りません。変換用のプログラムだけを読み込みます。写真を読み取る処理とJPGを作る処理はブラウザの中で行います。変換後は画像を描き直すため、位置情報・撮影日時・カメラの機種などの付加情報は引き継ぎません。写真に写っている文字や場所の目印はそのまま残ります。元のファイルは変更しません。</p>
-<p>HEICはiPhoneなどで使われる写真の形式です。Windowsや画像を開くソフトがHEICに対応していないと、写真を開けないことがあります。JPGに変換すると、多くの機器やソフトで扱いやすくなります。</p>
-<p>iPhoneで今後の写真をJPGにしたい場合は、「設定 → カメラ → フォーマット → 互換性優先」を選びます。表示や選べる項目は機種や設定によって違うことがあります。メールなどで送る際に、相手の機器に合わせてJPGに変わる場合もあります。詳しくは<a href="https://support.apple.com/ja-jp/116944" target="_blank" rel="noopener">Appleの写真形式の案内</a>をご覧ください。</p>
-<p class="note">1ファイルにつき代表の静止画1枚を変換します。Live Photosの動画部分や連写の全コマは対象にしていません。写真の形式や端末の空きメモリによっては変換できない場合があります。枚数を減らして試してください。色や明るさが元の表示と変わることもあるため、保存前に確認してください。変換処理には<a href="https://alexcorvi.github.io/heic2any/" target="_blank" rel="noopener">heic2any</a>も使用します。</p>
-</section>
-<section class="card"><h2>よくある質問</h2>
-<details><summary>HEICとは？</summary><p>iPhoneなどで使われる写真の形式で、拡張子が.heicのファイルです。一般的に、写真の見た目を保ちながら容量を小さくしやすい形式です。このページでは.heifのファイルも選べます。</p></details>
-<details><summary>Windowsで開けないのはなぜ？</summary><p>使っているWindowsや写真を開くソフトが、HEICの読み取りに対応していないことがあります。JPGに変換すると、多くの画像ソフトで開けるようになります。</p></details>
-<details><summary>画質は落ちる？</summary><p>JPGとして圧縮し直すため、少し変わります。画質90なら見た目はほぼ同じに感じられることが多い、という目安です。写真によって差があるのでプレビューや保存した画像で確認してください。最大サイズを小さくすると、画素数も減ります。</p></details>
-<details><summary>位置情報は残る？</summary><p>変換後のJPGには残りません。画像をcanvasに描き直して保存するので、元の写真の位置情報や撮影日時などの付加情報は引き継ぎません。元のHEICファイルには、そのまま残ります。</p></details>
-<details><summary>iPhoneで最初からJPGにするには？</summary><p>「設定 → カメラ → フォーマット → 互換性優先」を選びます。通常の写真をJPGで撮るための設定で、すでに撮ったHEICは変わりません。機種や撮影設定によって使える形式が異なることがあります。</p></details>
-<details><summary>スマホでも使える？</summary><p>スマホのブラウザでも使えます。「写真を選ぶ」からファイルを指定してください。写真の選択画面で見つからない場合は、ファイルとして保存してから選んでみてください。大きい写真や枚数の多い変換では、端末のメモリが足りなくなる場合があります。少ない枚数からお試しください。</p></details>
-</section>
-<section class="card"><h2>関連ツール</h2><ul class="howto"><li><a href="/school-years/">履歴書の学歴 年号計算</a></li><li><a href="/houyou/">法要の年 早見表</a></li></ul></section>
 <script>
 (() => {
   'use strict';
@@ -167,6 +152,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   $('maxSize').addEventListener('change', saveSettings);
   function updateControls() {
     ['files','quality','maxSize'].forEach(id => { $(id).disabled = busy || saving; });
+    $('saveAll').parentElement.hidden = outputs.length === 0 && !$('results').children.length;
     $('saveAll').disabled = busy || saving || outputs.length === 0;
     $('clear').disabled = busy || saving || !$('results').children.length;
     $('resultArea').setAttribute('aria-busy', String(busy));
@@ -282,19 +268,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   // 枠の外へのドロップで、表示中のページが写真に置き換わるのを防ぐ。
   window.addEventListener('dragover', event => event.preventDefault());
   window.addEventListener('drop', event => event.preventDefault());
-  $('clear').addEventListener('click', () => { if (busy || saving) return; clearResults(); $('progress').textContent = '写真を選ぶと変換を始めます。'; updateControls(); });
+  $('clear').addEventListener('click', () => { if (busy || saving) return; clearResults(); $('progress').textContent = ''; updateControls(); });
   $('saveAll').addEventListener('click', async () => {
     if (busy || saving || !outputs.length) return;
     saving = true; updateControls();
     try {
       for (let i = 0; i < outputs.length; i++) {
         outputs[i].link.click();
-        $('progress').textContent = (i + 1) + '/' + outputs.length + '枚の保存をブラウザに依頼しました。';
+        $('progress').textContent = (i + 1) + '/' + outputs.length + '枚の保存を開始しました。';
         await new Promise(resolve => setTimeout(resolve, 600));
       }
-      $('progress').textContent = '保存をブラウザに依頼しました。保存先を確認してください。保存されない写真は各写真の「保存」を押してください。';
+      $('progress').textContent = 'ダウンロードのフォルダを見てください。保存が始まらないときは、各写真の「保存」を押してください。';
     } finally { saving = false; updateControls(); }
   });
+  updateControls();
   window.addEventListener('pagehide', event => { if (!event.persisted) outputs.forEach(item => URL.revokeObjectURL(item.url)); });
 })();
 </script>

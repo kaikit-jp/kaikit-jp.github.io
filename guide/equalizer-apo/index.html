@@ -6,9 +6,9 @@
 <title>Equalizer APOの使い方｜インストール・設定・元に戻す手順 | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="Windowsの音を全部まとめて調整したいならEqualizer APO。インストールから、設定の入れ方、元に戻し方、効かないときの確認までをまとめました。">
+<meta name="description" content="Equalizer APOでWindowsのスピーカーやヘッドホンの音を調整する方法。スピーカーEQの設定を入れる手順と、元に戻す方法を紹介します。">
 <meta property="og:title" content="Equalizer APOの使い方">
-<meta property="og:description" content="Windowsの音を全部まとめて調整したいならEqualizer APO。インストールから、設定の入れ方、元に戻し方、効かないときの確認までをまとめました。">
+<meta property="og:description" content="Equalizer APOでWindowsのスピーカーやヘッドホンの音を調整する方法。スピーカーEQの設定を入れる手順と、元に戻す方法を紹介します。">
 <meta property="og:type" content="article">
 <link rel="canonical" href="https://kaikit.net/guide/equalizer-apo/">
 <meta property="og:url" content="https://kaikit.net/guide/equalizer-apo/">
@@ -68,48 +68,47 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em
 </head>
 <body>
 <header class="wrap">
-  <a class="logo" href="/"><img src="/img/logo/logo-128.png" alt="" width="32" height="32">KAIKIT</a>
-  <nav><a href="/#tools">ツール</a><a href="/#guide">記事</a></nav>
+  <a class="logo" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="32" height="32">ツール一覧</a>
+  <nav><a href="/#guide">記事</a></nav>
 </header>
 
 <main class="wrap">
 <article class="post">
   <h1>Equalizer APOの使い方</h1>
   <p class="by"><time datetime="2026-12-06">公開日 2026年12月6日</time>　KAIKIT</p>
-  <p class="lead">Windowsのパソコンで、いつものスピーカーやヘッドホンの音をまとめて調整したいならEqualizer APOです。無料で使えます。設定がテキストファイルなので最初はちょっと戸惑いますが、順番にやれば大丈夫です。</p>
-  <p>もう入れてある人は、<a href="#apply">設定を入れる</a>から読んでください。</p>
+  <p class="lead">Equalizer APOは、Windowsのスピーカーやヘッドホンの音をまとめて調整できます。スピーカーEQの結果を設定ファイルに貼り付けて使います。</p>
+  <p><b>以下はインストール直後の設定を使っている人向けです。</b>すでに自分で設定を書いている人は、前のEQと重ならないようにしてください。インストール済みなら<a href="#apply">設定を入れる</a>へ進めます。</p>
 
   <h2>インストール</h2>
   <ol class="steps">
     <li><a href="https://sourceforge.net/projects/equalizerapo/" target="_blank" rel="noopener">公式の配布ページ</a>から、インストーラーをダウンロード</li>
-    <li>開いて進める。インストール先はそのままでOKです（この記事は <code>C:\Program Files\EqualizerAPO</code> の前提で書いています）</li>
+    <li>インストーラーを開いて進める。この記事では、標準のインストール先 <code>C:\Program Files\EqualizerAPO</code> を使います</li>
     <li>途中で「Device Selector」が開くので、音を出したい機器（スピーカーやヘッドホン）を選ぶ</li>
     <li>再起動してと言われたら、再起動</li>
   </ol>
   <p>あとで出力先を変えたときは、Device Selectorで選び直せます。古いバージョンだと「Configurator」という名前です。</p>
 
   <h2 id="apply">設定を入れる</h2>
-  <p>まだ設定を決めていない人は、先に<a href="/eq/">スピーカーEQ</a>で作っておいてください。あと、保存すると音が変わるので、音量は小さめに。</p>
+  <p>まだ設定を決めていない人は、先に<a href="/eq/">スピーカーEQ</a>で作ってください。保存すると音が変わるので、音量を小さめにします。</p>
   <ol class="steps">
-    <li><code>C:\Program Files\EqualizerAPO\config\config.txt</code> を、念のため別の場所にコピーしておく（バックアップ）</li>
+    <li><code>C:\Program Files\EqualizerAPO\config\config.txt</code> を、元に戻せるよう別の場所にコピーしておく（バックアップ）</li>
     <li>スピーカーEQの「結果」で「Equalizer APO用をコピー」を押す</li>
     <li>メモ帳を右クリックして「管理者として実行」で開く（普通に開くと保存できないことがあります）</li>
     <li>「ファイル」→「開く」でconfig.txtを開く。見つからなければ、ファイルの種類を「すべてのファイル」に</li>
     <li>最初から入っている「Preamp:」と「Include: example.txt」の行の頭に「#」を付ける（#が付いた行は無視されます）</li>
     <li>その下に、コピーした2行を貼って上書き保存</li>
   </ol>
-  <p>この手順は、入れたばかりの人向けです。もう自分で設定を書いている人は、前のEQと重ならないように気をつけてください。</p>
   <p>貼った「Preamp:」がマイナスなのは、音割れしないように全体を少し下げているからです。</p>
 
   <h2>元に戻したいとき</h2>
-  <p><b>ちょっと止めたいだけ</b><br>貼った2行の頭に#を付けて保存すればOKです。</p>
+  <p><b>一時的に無効にする</b><br>貼った2行の頭に#を付けて保存します。</p>
   <p><b>完全に元通りにしたい</b><br>バックアップしたconfig.txtで上書きしてください。</p>
   <p><b>その機器ではもう使わない</b><br>Device Selectorで選択を外します。</p>
 
   <h2>効かないとき</h2>
-  <p><b>いま音が出ている機器を選んでる？</b><br>Device Selectorで、実際に鳴っている機器が選ばれているか見てみてください。</p>
-  <p><b>ちゃんと保存できてる？</b><br>config.txtを開き直して、2行が残っているか確認。保存できていないことが多いです。ファイル名が「config.txt.txt」になっていないかも見てください。</p>
-  <p><b>ほかのEQと重なってない？</b><br>Spotifyやイヤホンのアプリでも EQ を使っていると分かりにくいので、一度オフにして比べてみてください。</p>
+  <p><b>出力先の機器を確認</b><br>Device Selectorで、実際に音が出ている機器が選ばれているか確認します。</p>
+  <p><b>保存した内容を確認</b><br>config.txtを開き直し、貼った2行が残っているか、ファイル名が「config.txt.txt」になっていないか確認します。</p>
+  <p><b>ほかのEQをオフにして比較</b><br>SpotifyやイヤホンのアプリでもEQを使っているなら、一度オフにして比べます。</p>
   <p class="more"><a href="/guide/eq-settings/">イコライザー（EQ）の決め方</a></p>
   <p class="more"><a href="/guide/spotify-eq/">Spotifyのイコライザー設定</a></p>
 </article>

@@ -62,6 +62,10 @@
   .flow span { color: var(--sub); font-size: 15px; }
 
   footer { text-align: center; padding: 40px 16px; font-size: 14px; color: var(--sub); }
+  .hero { padding: 32px 0 24px; }
+  section { padding: 32px 0; }
+  .card h4 { margin: 20px 0 8px; }
+  .card .samples { padding: 0; list-style: none; }
 </style>
 </head>
 <body>
@@ -69,8 +73,7 @@
     <div class="wrap">
       <div class="name">KAIKIT</div>
       <h1>お店の紹介ページも、<br>毎日の手作業のご相談も。</h1>
-      <p>ページに何を書けばいいか分からない。毎日の集計が面倒。そんなときは、やりたいことから聞かせてください。</p>
-      <p>原稿がなくても大丈夫。文章づくりや自動化からお手伝いします。</p>
+      <p>原稿がなくても、作りたいページや減らしたい手作業からご相談いただけます。</p>
       <ul class="chips">
         <li><a href="#services">できること・料金を見る</a></li><li><a href="#samples">サンプルを試す</a></li><li><a href="#contact">制作の相談方法を見る</a></li>
       </ul>
@@ -79,112 +82,35 @@
   </header>
 
   <section id="services">
-    <div class="wrap">
-      <h2>こんなことを頼めます</h2>
+    <div class="wrap" id="samples">
+      <h2>頼める内容・料金・見本</h2>
       <div class="services">
         <div class="card">
           <h3>お店やサービスを紹介するページ制作</h3>
           <p class="price">15,000円〜</p>
-          <ul>
-            <li>LP（1枚のWebページ）の文章から作ります</li>
-            <li>スマホでの見やすさも整えます</li>
-            <li>修正3回まで込み</li>
-            <li>公開の手順もお渡しします</li>
+          <ul><li>1枚のWebページの文章づくりと制作</li><li>スマホ表示の調整・修正3回・公開手順を含みます</li></ul>
+          <h4>制作サンプル（すべて架空）</h4>
+          <ul class="samples">
+            <li><a href="sample-lp.html">サロン</a><span>コース選択と料金の確認</span></li>
+            <li><a href="lp-cafe.html">カフェ</a><span>席予約・取り置き</span></li>
+            <li><a href="lp-tax.html">税理士事務所</a><span>サービスと料金表</span></li>
+            <li><a href="lp-recruit.html">採用</a><span>募集要項と応募フォーム</span></li>
+            <li><a href="lp-coaching.html">ゲーム指導</a><span>プランと相談フォーム</span></li>
           </ul>
         </div>
         <div class="card">
           <h3>集計や転記など、手作業の自動化</h3>
           <p class="price">3,000円〜</p>
-          <ul>
-            <li>フォームの自動返信・通知</li>
-            <li>スプレッドシートの集計・転記</li>
-            <li>Excelの面倒な手作業をボタン1つに</li>
-            <li>使い方のメモ付き</li>
+          <ul><li>集計・転記・フォームの返信や通知など</li><li>1つの処理と使い方メモが基本の範囲です</li></ul>
+          <h4>動くサンプル（データは架空）</h4>
+          <ul class="samples">
+            <li><a href="auto-sum.html">売上の集計</a><span>店舗別・月別の表</span></li>
+            <li><a href="auto-invoice.html">請求書の作成</a><span>プレビューとCSV</span></li>
+            <li><a href="auto-csv.html">注文CSVの整形</a><span>発送先ごとの一覧</span></li>
           </ul>
         </div>
       </div>
-      <p class="note">内容を伺って、制作範囲・費用・納期をお伝えします。</p>
-    </div>
-  </section>
-
-  <section id="samples">
-    <div class="wrap">
-      <h2>試せるサンプルと自主制作</h2>
-      <p>作りたいものに近いサンプルを試してみてください。</p>
-      <div class="works">
-
-        <article class="work">
-          <div class="meta"><span class="kind">Webサイト</span><span class="status">自主制作</span></div>
-          <h3><a href="/">KAIKITの音のツールと記事</a></h3>
-          <p>スピーカーやマイクのチェック、聴き比べでのEQ調整をブラウザで試せます。</p>
-          <div class="tech">HTML / CSS ・ JavaScript</div>
-        </article>
-
-        <article class="work">
-          <div class="meta"><span class="kind">自動化</span><span class="status">動くサンプル（データはすべて架空）</span></div>
-          <h3>業務の自動化サンプル</h3>
-          <p>集計や整形をブラウザで試せます。納品時は、スプレッドシートに組み込みます。</p>
-          <ul class="samples">
-            <li><a href="auto-sum.html">売上の集計</a><span>店舗別・月別の売上をまとめた表を確認できます</span></li>
-            <li><a href="auto-invoice.html">請求書の作成</a><span>取引先ごとの請求書プレビューを作れます</span></li>
-            <li><a href="auto-csv.html">注文CSVの整形</a><span>注文データを発送用の一覧にまとめられます</span></li>
-          </ul>
-          <div class="tech">Google Apps Script ・ JavaScript ・ 外部ライブラリなし</div>
-        </article>
-
-        <article class="work">
-          <div class="meta"><span class="kind">LP</span><span class="status">制作サンプル（5業種・すべて架空）</span></div>
-          <h3>業種別のLPサンプル</h3>
-          <p>予約や応募など、目的に合わせて案内や入力欄を変えています。</p>
-          <ul class="samples">
-            <li><a href="sample-lp.html">リラクゼーションサロン</a><span>コースを選んで税込合計を確認</span></li>
-            <li><a href="lp-cafe.html">カフェ</a><span>席予約や取り置きの入力をお試し</span></li>
-            <li><a href="lp-tax.html">税理士事務所</a><span>サービスと料金を比較</span></li>
-            <li><a href="lp-recruit.html">リフォーム会社の採用</a><span>勤務条件と見学・応募フォーム</span></li>
-            <li><a href="lp-coaching.html">ゲームのオンライン指導</a><span>料金プランと相談フォーム</span></li>
-          </ul>
-          <div class="tech">HTML / CSS ・ スマホ対応 ・ 外部ライブラリなし</div>
-        </article>
-        <article class="work">
-          <div class="meta"><span class="kind">自動化</span><span class="status">サンプルコード</span></div>
-          <h3>問い合わせフォームの自動返信と担当者への通知</h3>
-          <p>フォームの回答を表にまとめ、お客様への自動返信と担当者への通知も送ります。</p>
-          <details><summary>自動返信のサンプルコードを見る</summary>
-          <pre><code>// フォーム送信時に動く（スプレッドシートのトリガーに設定）
-const NOTIFY_TO = 'owner@example.com'; // 担当者のアドレス
-
-function onFormSubmit(e) {
-  const v = e.namedValues; // { 質問: [回答] }
-  const name = (v['お名前'] || ['お客様'])[0];
-  const to = (v['メールアドレス'] || [''])[0].trim();
-  const body = Object.keys(v).map(k =&gt; `${k}：${v[k][0]}`).join('\n');
-
-  if (/^[^@\s]+@[^@\s]+$/.test(to)) {
-    MailApp.sendEmail(to, '【受付完了】お問い合わせありがとうございます',
-      `${name} 様\n\n以下の内容で受け付けました。\n\n${body}\n\n2営業日以内にご連絡します。`);
-  }
-  MailApp.sendEmail(NOTIFY_TO, `新しい問い合わせ：${name} 様`, body);
-}</code></pre>
-          </details>
-          <p class="note">返信文や通知先は調整できます。「2営業日以内」は文面の見本です。</p>
-        </article>
-
-        <article class="work">
-          <div class="meta"><span class="kind">Webサイト</span><span class="status">自主制作・公開準備中</span></div>
-          <h3>業務ソフトの比較サイト（英語）</h3>
-          <p>清掃業者向けのソフト比較サイトです。料金の出典や確認日が抜けた記事は、公開を自動で止めます。</p>
-          <div class="tech">Eleventy ・ GitHub ・ 公開前の自動チェック</div>
-        </article>
-
-
-        <article class="work">
-          <div class="meta"><span class="kind">アプリ</span><span class="status">公開前テスト中</span></div>
-          <h3>手書きメモアプリ「Kakimo」（Android）</h3>
-          <p>手書きや文字入力のメモをホーム画面に表示できます。日本語・英語に対応。</p>
-          <div class="tech">Flutter ・ Android ウィジェット</div>
-        </article>
-
-      </div>
+      <p class="note">内容により費用は変わります。制作範囲・費用・納期をお見積もりでお伝えします。</p>
     </div>
   </section>
 
@@ -192,9 +118,9 @@ function onFormSubmit(e) {
     <div class="wrap">
       <h2>ご依頼の流れ</h2>
       <ol class="flow">
-        <li><div><strong>ご相談</strong><span>「こんなページがほしい」「この作業が面倒」からでOKです。</span></div></li>
+        <li><div><strong>ご相談</strong><span>目的と、ご希望の予算・時期をうかがいます。</span></div></li>
         <li><div><strong>お見積もり</strong><span>制作範囲・費用・納期をお伝えしてから、制作に進みます。</span></div></li>
-        <li><div><strong>制作</strong><span>途中でたたき台をお見せします。文章や動きを一緒に確かめましょう。</span></div></li>
+        <li><div><strong>制作</strong><span>途中のページや動きを見ていただき、修正します。</span></div></li>
         <li><div><strong>納品と使い方の説明</strong><span>公開や設定の手順も一緒にお渡しします。</span></div></li>
       </ol>
     </div>

@@ -6,11 +6,11 @@
 <title>法要の年 早見表・自動計算｜一周忌・三回忌・七回忌はいつ？ | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="亡くなった日から、初七日・四十九日・百か日と、一周忌から五十回忌までの法要の日付を自動計算。西暦・和暦・曜日、あと何日かを一覧にし、次の法要を強調します。地域による数え方の切り替えにも対応。2026年・2027年の年忌法要の早見表も確認できます。">
+<meta name="description" content="亡くなった日から、四十九日や年忌法要の日付と、あと何日かを調べられます。2026年・2027年の早見表も掲載しています。">
 <link rel="canonical" href="https://kaikit.net/houyou/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="法要の年 早見表・自動計算｜一周忌・三回忌・七回忌はいつ？ | KAIKIT">
-<meta property="og:description" content="亡くなった日から初七日・四十九日・百か日と年忌法要の日付を計算。西暦・和暦・曜日、あと何日かと、2026年・2027年の早見表を確認できます。">
+<meta property="og:description" content="亡くなった日から、四十九日や年忌法要の日付と、あと何日かを調べられます。2026年・2027年の早見表も掲載しています。">
 <meta property="og:url" content="https://kaikit.net/houyou/">
 <meta property="og:image" content="https://kaikit.net/img/houyou.jpg">
 <meta property="og:site_name" content="KAIKIT">
@@ -78,23 +78,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 [hidden]{display:none!important}
 @media (max-width:480px){select{font-size:.85rem;padding-left:6px;padding-right:6px}}
 @media (min-width:900px){body>.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}.top h1{font-size:20px}.foot{max-width:720px}}
+.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
 </style>
 </head>
 <body>
-<header class="top"><h1>法要の年 計算</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<header class="top"><h1>法要の年 計算</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
 <section class="card" aria-labelledby="tool-title">
   <h2 id="tool-title">亡くなった日から法要を調べる</h2>
   <div class="row">
     <div><label for="death">亡くなった日</label><input id="death" type="date" aria-describedby="input-note"></div>
-    <div class="count-field"><label for="count">数え方</label><select id="count">
-      <option value="same">亡くなった日を1日目として数える（一般的）</option>
-      <option value="previous">亡くなった前日から数える（関西の一部）</option>
-    </select></div>
+
   </div>
-  <p class="note" id="input-note">日付を入れると自動で計算します。数え方の変更は初七日から百か日までに反映し、年忌の日付は変わりません。</p>
+  <p class="note" id="input-note">入力はこの端末のブラウザに保存されます。</p>
+  <details class="more"><summary>詳しい設定</summary>    <div class="count-field"><label for="count">数え方</label><select id="count">
+      <option value="same">亡くなった日を1日目として数える</option>
+      <option value="previous">亡くなった前日から数える（関西の一部）</option>
+    </select></div><p class="note">数え方の変更は初七日から百か日までに反映します。</p></details>
   <div class="btns"><button class="sub" id="reset" type="button">入力を消す</button></div>
-  <div class="msg" id="message" role="status" aria-live="polite">亡くなった日を入れてください。</div>
+  <div class="msg" id="message" role="status" aria-live="polite">亡くなった日を入れると、ここに法要の日付が出ます。</div>
   <div id="output" hidden>
     <div class="stats"><div class="stat"><div class="k">次の法要（当日を含む）</div><div class="v" id="next-name">—</div></div><div class="stat"><div class="k">その日まで</div><div class="v" id="next-days">—</div></div></div>
     <p class="note" id="today-note"></p>
@@ -106,21 +108,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
   <noscript><p class="msg">自動計算にはJavaScriptを有効にしてください。下の早見表はそのまま確認できます。</p></noscript>
 </section>
 
-<section class="card"><h2>使い方</h2>
-  <ul class="howto">
-    <li>「亡くなった日」に故人の命日を入れます。</li>
-    <li>お住まいの地域やお寺の慣習に合わせて、数え方を選びます。</li>
-    <li>一覧で法要の日付と、今日からあと何日かを確認します。「次の法要」の行が強調されます。</li>
-    <li>実際の日取りは、お寺やご家族と相談して決めてください。</li>
-  </ul>
-</section>
-<section class="card"><h2>結果の見方・注意</h2>
-  <p>表示するのは暦の上の法要日です。一般的に、年忌法要は命日より前の土日など、集まりやすい日に行うことが多いとされています。地域や宗派によって数え方や行う回忌が違うことがあります。</p>
-  <p>亡くなった日を1日目とする場合、初七日は命日の6日後、四十九日は48日後、百か日は99日後です。前日から数える場合は、それぞれさらに1日前になります。</p>
-  <p>一周忌は満1年後、三回忌は満2年後です。それ以降も「回忌の数から1を引いた年数」後の同じ月日を表示します。2月29日の命日は、その年に2月29日がなければ2月28日として計算します。実際の扱いはお寺にご確認ください。</p>
-  <p>和暦は日付に合わせて昭和・平成・令和を表示します。昭和より前の日付は西暦のみ、将来の日付は現在の元号が続くものとして表示します。「あと何日」は端末の今日の日付から数えます。</p>
-  <p class="note">入力内容はこの端末のブラウザーに保存します。共用の端末では、使い終わったら「入力を消す」を押してください。</p>
-  <p class="note">慣習の参考：<a href="https://www.icho.gr.jp/yomu/faq/q_a_019" target="_blank" rel="noopener">真宗大谷派大阪教区「法事の心得」</a>、<a href="https://kurokamizan.com/nenki/" target="_blank" rel="noopener">黒髪山大智院「年忌早見」</a></p>
+<section class="card"><h2>四十九日と三回忌の数え方</h2>
+<p>四十九日は、亡くなった日を1日目として48日後です。前日から数える慣習では47日後になります。</p>
+<p>回忌は亡くなったときを1回目と数えるため、三回忌は満2年後です。一周忌は満1年後、それ以降は回忌の数から1を引いた年数後の命日です。</p>
+<p>2月29日の命日は、その日がない年には2月28日で表示します。実際の日取りや行う回忌は、お寺やご家族と相談して決めてください。</p>
 </section>
 <section class="card"><h2>2026年・2027年の年忌法要 早見表</h2>
   <p>それぞれの年に年忌を迎える方の、亡くなった年をまとめました。例えば、2026年の三回忌は2024年（令和6年）に亡くなった方に当たります。</p>
@@ -138,17 +129,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
       <tr><th scope="row">五十回忌</th><td>1977年（昭和52年）</td><td>1978年（昭和53年）</td></tr>
     </tbody></table>
   </div>
-  <p class="note">年忌の日付は、その年の命日が目安です。地域や宗派によって、ここにない回忌を行うことや、一部の回忌を行わないことがあります。</p>
-</section>
-<section class="card"><h2>よくある質問</h2>
-  <details><summary>三回忌はなぜ2年後なのですか？</summary><p>回忌は、亡くなったときを1回目として数えるためです。満2年後の命日が三回忌に当たります。一周忌は「亡くなってから1年」という数え方なので、満1年後です。</p></details>
-  <details><summary>四十九日はどのように数えますか？</summary><p>一般的には亡くなった日を1日目として数え、48日後が四十九日です。関西の一部など、前日から数えて47日後とする地域もあります。地域や宗派によって違うことがあるため、お寺に確認して数え方を選んでください。</p></details>
-  <details><summary>法要は命日の前と後、どちらにしますか？</summary><p>一般的には命日当日、または命日より前の土日などに行うことが多いとされています。都合が合わない場合の扱いも地域や宗派によって違うことがありますので、お寺やご家族と相談して決めてください。</p></details>
-  <details><summary>何回忌まで行うものですか？</summary><p>地域や宗派によって違うことがあります。一般的には三十三回忌や五十回忌で、個別の年忌法要の区切りとなる「弔い上げ」にすることが多いとされていますが、その後も法要を続ける宗派やご家庭もあります。お寺にご確認ください。</p></details>
-  <details><summary>家族の年忌が重なったら、まとめて行えますか？</summary><p>複数の方の年忌法要を合わせて行う「併修（へいしゅう）」という方法があります。まとめられる回忌や日取りの考え方は地域や宗派によって違うことがあるため、お寺やご家族と相談してください。</p></details>
-</section>
-<section class="card"><h2>関連ツール</h2>
-  <ul class="howto"><li><a href="/school-years/">履歴書の学歴 年号計算</a></li><li><a href="/hannyu/">家具・家電の搬入チェック</a></li></ul>
+
 </section>
 <script>
 (function(){
@@ -187,7 +168,7 @@ function calculate(){
   const today=todayUTC();$('death').max=iso(today);
   const death=parseDate($('death').value);
   $('output').hidden=true;$('result-body').replaceChildren();
-  if(!death){$('message').textContent='亡くなった日を入れてください。';return;}
+  if(!death){$('message').textContent='亡くなった日を入れると、ここに法要の日付が出ます。';return;}
   if(death>today){$('message').textContent='亡くなった日は、今日以前の日付を入れてください。';return;}
   const rows=schedule(death,$('count').value==='previous');
   const next=rows.find(row=>row.date>=today);

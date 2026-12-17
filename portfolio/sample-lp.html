@@ -240,6 +240,13 @@
     html { scroll-behavior: auto; }
     .btn:hover { transform: none; }
   }
+  .hero .inner { min-height: 380px; padding-top: 112px; padding-bottom: 32px; }
+  @media (min-width: 900px) {
+    .hero { min-height: 420px; height: auto; max-height: none; }
+    .hero .inner { height: auto; min-height: 420px; flex-direction: column; align-items: flex-start; justify-content: center; padding-top: 112px; padding-bottom: 32px; }
+    .hero h1 { writing-mode: horizontal-tb; white-space: normal; font-size: clamp(36px, 4.2vw, 48px); letter-spacing: .08em; order: 0; margin: 0; }
+    .hero .copy { order: 1; align-self: auto; padding-bottom: 0; max-width: 640px; }
+  }
 </style>
 </head>
 <body>
@@ -259,52 +266,34 @@
       <div class="wrap inner">
         <h1>木もれ日の中で、<br>ほどける六十分。</h1>
         <div class="copy">
-          <p>着衣で受ける、<span class="nw">オイル不使用の</span><span class="nw">ボディケア。</span>椎の木台駅から歩いて3分。毎回同じ担当がお迎えします。</p>
-          <div class="actions"><a class="btn" href="#reserve">予約デモを見る</a><a class="to-menu" href="#menu">メニューと料金</a></div>
+          <p>椎の木台駅から歩いて3分。静かに休むためのボディケアサロンです。</p>
+          <div class="actions"><a class="btn" href="#menu">メニューと料金</a><a class="to-menu" href="#reserve">予約デモを見る</a></div>
         </div>
       </div>
     </div>
 
-    <section class="overview" aria-labelledby="overview-title">
-      <div class="wrap">
-        <h2 id="overview-title">手をそっと添える、<span class="nw">休息の時間。</span></h2>
-        <dl>
-          <div><dt>受け方</dt><dd>服の上から手のひらをそっと添えるケア。ベッドで仰向け、または横向きで受けます。</dd></div>
-          <div><dt>代表コース</dt><dd>定番 <span class="nw">60分</span>・<span class="nw">6,600円</span>（税込）。肩まわり・腕・手・脚・足を順にケアします。</dd></div>
-          <div><dt>滞在目安</dt><dd>定番コースは<span class="nw">約80分</span>。ケアの時間に、着替え・確認・会計の約20分を加えた目安です。</dd></div>
-        </dl>
-        <nav class="page-links" aria-label="ページ内のご案内"><a href="#menu">料金</a><a href="#features">お店の特徴</a><a href="#faq">よくある質問</a><a href="#access">アクセス</a></nav>
-      </div>
-    </section>
+
 
     <section class="menu" id="menu">
       <div class="wrap">
         <div class="heading reveal"><h2>メニューと料金</h2><p>料金はすべて税込です。</p></div>
-        <dl class="facts reveal">
-          <div><dt>受け方</dt><dd>お店の上下の着替えを着て、ベッドで仰向け、または横向きに。衣服の上から手のひらをそっと添えます。</dd></div>
-          <div><dt>ケアの範囲</dt><dd>休息を目的とした軽いタッチケアです。オイルや機器は使いません。揉む・強く押す・関節を動かす行為は行いません。</dd></div>
-          <div><dt>ご滞在</dt><dd>表の時間はケアの時間です。着替え・確認・会計に約20分を見込み、滞在目安は30分コースで約50分、60分で約80分、90分で約110分です。</dd></div>
-        </dl>
+
         <ul class="prices reveal">
           <li><div class="name"><h3>ショートコース</h3><p>「腕・手」または「脚・足」から選び、手を添える位置を変えながらケアします。</p></div><span class="time">30分</span><span class="price">3,850<small>円</small></span></li>
           <li><div class="name"><h3>定番コース</h3><span class="tag">迷ったらこれ</span><p>肩まわり・腕・手・脚・足に、順に手を添える基本のコース。触れてほしくない所は省けます。</p></div><span class="time">60分</span><span class="price">6,600<small>円</small></span></li>
           <li><div class="name"><h3>ゆったりコース</h3><p>定番の内容に、ご希望の場所で静かに手を添える30分を加えます。</p></div><span class="time">90分</span><span class="price">9,350<small>円</small></span></li>
         </ul>
+        <dl class="facts reveal">
+          <div><dt>受け方</dt><dd>お店の上下の着替えを着て、ベッドで仰向け、または横向きに。衣服の上から手のひらをそっと添えます。</dd></div>
+          <div><dt>ケアの範囲</dt><dd>休息を目的とした軽いタッチケアです。オイルや機器は使いません。揉む・強く押す・関節を動かす行為は行いません。</dd></div>
+          <div><dt>ご滞在</dt><dd>ケアに着替え・確認・会計の約20分を加えた時間です（30分コース：約50分、60分：約80分、90分：約110分）。</dd></div>
+        </dl>
         <div class="first reveal">初回は、どのコースも<span class="nw"><b>1,000円</b>引き</span><small>例）<span class="nw">60分</span> <span class="nw">6,600円</span> → 初回 <span class="nw">5,600円</span>（税込）<br>はじめてご来店の方が対象です（お一人さま1回）。</small></div>
         <p class="more reveal"><a class="btn" href="#reserve">予約デモを見る</a></p>
       </div>
     </section>
 
-    <section class="concept">
-      <div class="wrap grid">
-        <div class="photo reveal"><img src="https://images.unsplash.com/photo-1613578519724-22fdb5d06388?w=1000&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1613578519724-22fdb5d06388?w=600&q=70&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1613578519724-22fdb5d06388?w=1000&q=70&auto=format&fit=crop 1000w" sizes="(min-width: 900px) 460px, 100vw" alt="日差しの入る窓辺" loading="lazy"></div>
-        <div class="reveal">
-          <span class="eyebrow">CONCEPT</span>
-          <h2>話しかけすぎず、<br>放っておきすぎず。</h2>
-          <p>仕事帰りや用事の合間に、静かに休むための小さなサロンです。会話は、あなたが話したいときだけ。こちらからは、最初の確認と途中の触れ方の確認、終わりの合図に声をおかけします。</p>
-        </div>
-      </div>
-    </section>
+
 
     <section id="features">
       <div class="wrap">
@@ -314,13 +303,9 @@
           <div><div class="num">01 —</div><h3>お迎えは1日5名まで</h3><p>ほかのお客様と顔を合わせないよう、ご予約の間を30分あけています。お部屋はひとつだけです。</p></div>
         </div>
         <div class="feature reveal">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1769146108350-8e99eea80bc1?w=1000&q=70&auto=format&fit=crop&rect=0,0.25,0.75,0.375" srcset="https://images.unsplash.com/photo-1769146108350-8e99eea80bc1?w=600&q=70&auto=format&fit=crop&rect=0,0.25,0.75,0.375 600w, https://images.unsplash.com/photo-1769146108350-8e99eea80bc1?w=1000&q=70&auto=format&fit=crop&rect=0,0.25,0.75,0.375 1000w" sizes="(min-width: 900px) 560px, 100vw" alt="夜の壁をやわらかく照らす、布のシェードのランプ" loading="lazy"></div>
-          <div><div class="num">02 —</div><h3>平日の最終受付は<span class="nw">21:00</span></h3><p>定休日の水曜を除き、仕事帰りに寄れる時間まで受け付けています。夜は部屋の明かりを落とし、小さな灯りだけにしています。</p></div>
-        </div>
-        <div class="feature reveal">
           <figure><div class="photo"><img src="https://images.unsplash.com/photo-1642437832852-4f6192df4548?w=1000&q=70&auto=format&fit=crop&rect=0,0.42,1,0.5" srcset="https://images.unsplash.com/photo-1642437832852-4f6192df4548?w=600&q=70&auto=format&fit=crop&rect=0,0.42,1,0.5 600w, https://images.unsplash.com/photo-1642437832852-4f6192df4548?w=1000&q=70&auto=format&fit=crop&rect=0,0.42,1,0.5 1000w" sizes="(min-width: 900px) 560px, 100vw" alt="木の机で、紙に書きとめる手元（記録のイメージ）" loading="lazy"></div><figcaption>記録のイメージ。店主本人の写真ではありません。</figcaption></figure>
           <div>
-            <div class="num">03 —</div><h3>担当はずっと同じ人</h3>
+            <div class="num">02 —</div><h3>担当はずっと同じ人</h3>
             <p>こもれびは、店主の浅井がひとりで営んでいます。触れ方の好み、時間をかけた所、会話をしたいかどうかを書きとめ、次回も確認してから始めます。</p>
             <div class="staff"><span class="initial" aria-hidden="true">浅</span><p><b>店主　浅井（架空の人物）</b>予約のやりとりからお見送りまで、自分で見届けたいと思い、ひとりで営む形にしました。静かに休みたい気持ちを大切に、触れ方や姿勢の希望を言いやすい時間をつくります。</p></div>
           </div>
@@ -328,27 +313,9 @@
       </div>
     </section>
 
-    <section class="occasions">
-      <div class="wrap">
-        <div class="heading center reveal"><h2>予定に合わせた過ごし方</h2></div>
-        <div class="cards reveal">
-          <div class="occasion"><h3>用事の合間に</h3><p>腕・手か脚・足に絞るショートコース。ケアは<span class="nw">30分</span>、着替えから会計までの滞在目安は<span class="nw">約50分</span>です。</p></div>
-          <div class="occasion"><h3>仕事帰りに</h3><p>定番コースはケア<span class="nw">60分</span>、滞在目安は<span class="nw">約80分</span>。会話を控えて過ごしたいときは、最初の確認でお伝えください。</p></div>
-        </div>
-      </div>
-    </section>
 
-    <section class="flow">
-      <div class="wrap">
-        <div class="heading reveal"><h2>ご予約からの流れ</h2></div>
-        <ol class="reveal">
-          <li><h3>コースと日時を選ぶ</h3><p>このページでは、予約デモで選択内容と税込合計を確認できます。</p></li>
-          <li><h3>お着替えと確認</h3><p>着替えたあと、触れ方の好みとケアする場所を約5分で確認します。</p></li>
-          <li><h3>ボディケア</h3><p>触れ方や姿勢は途中でも相談できます。終わる5分前に、ひと声おかけします。</p></li>
-          <li><h3>お会計</h3><p>現金・カード・QR決済に対応しています。</p></li>
-        </ol>
-      </div>
-    </section>
+
+
 
     <section class="faq" id="faq">
       <div class="wrap grid">
@@ -408,8 +375,7 @@
     <section class="cta" id="reserve">
       <div class="wrap">
         <div class="head reveal">
-          <h2>仕事帰りの六十分を、<br>ここで。</h2>
-          <p>キャンセルは前日まで無料です。</p>
+          <h2>コースと日時を選ぶ</h2>
         </div>
         <div class="demo" id="demo" role="group" aria-labelledby="demo-title" aria-describedby="demo-note">
           <p class="label"><b id="demo-title">予約デモ</b><span>送信されません</span></p>
@@ -461,7 +427,7 @@
     <a class="logo" href="#">こもれび<small>RELAXATION SALON</small></a>
     <div>このページは制作サンプルです</div>
     <div class="credit">写真：<a href="https://unsplash.com/">Unsplash</a></div>
-    <!-- 写真の出典（Unsplash License・無料写真、確認日 2026-10-24）
+    <!-- 写真の出典（Unsplash License・追加料金なし写真、確認日 2026-10-24）
       ヒーロー https://unsplash.com/photos/8oW6gov8-7c
       コンセプト https://unsplash.com/photos/2vKgG0pSKkM
       特徴01 https://unsplash.com/photos/JnsuyfJrxQw （洗面台のロゴが入らないよう rect で切り出し）

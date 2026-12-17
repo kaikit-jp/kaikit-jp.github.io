@@ -6,9 +6,9 @@
 <title>モスキート音テスト｜高い音がどこまで聞こえるか試す | KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="高い音、どこまで聞こえますか？モスキート音テストで8,000 Hzから順に試せます。聞こえた高さと耳年齢の目安が出ます。スピーカーやイヤホン、音量でも変わる目安で、病院の聴力検査ではありません。">
+<meta name="description" content="8,000 Hzから高い音を順に試し、聞こえた一番高い音を確認できます。結果は端末やイヤホン、音量でも変わります。">
 <meta property="og:title" content="モスキート音テスト">
-<meta property="og:description" content="高い音、どこまで聞こえますか？モスキート音テストで8,000 Hzから順に試せます。聞こえた高さと耳年齢の目安が出ます。スピーカーやイヤホン、音量でも変わる目安で、病院の聴力検査ではありません。">
+<meta property="og:description" content="8,000 Hzから高い音を順に試し、聞こえた一番高い音を確認できます。結果は端末やイヤホン、音量でも変わります。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit.net/mosquito/">
 <meta property="og:url" content="https://kaikit.net/mosquito/">
@@ -92,43 +92,43 @@ input[type=range]{flex:1;width:100%;min-width:0;accent-color:var(--ink)}
 .info details p{color:var(--sub)}
 .info .rel{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .info .rel a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--fg);text-decoration:none;font-size:14px}
+.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
+.more{grid-column:1/-1}.more .seg{margin-top:12px}.age{font-size:13px;color:var(--sub)}.pads button.sub{height:48px;font-size:15px;grid-column:1/-1}.meter h2{margin:0;font-size:15px;font-weight:500}
 </style>
 </head>
 <body>
 
 <div class="app">
-  <header class="top"><h1>モスキート音テスト</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+  <header class="top"><h1>モスキート音テスト</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
   <main class="main">
     <div class="bar">
-      <div class="seg" id="ear" role="group" aria-label="音を鳴らす耳">
-        <button aria-pressed="true" data-ear="both">両耳</button>
-        <button aria-pressed="false" data-ear="L">左耳</button>
-        <button aria-pressed="false" data-ear="R">右耳</button>
-      </div>
       <label class="vol">音量<input id="vol" type="range" min="0" max="100" value="30"></label>
     </div>
     <div class="meter" aria-live="polite">
-      <p class="num"><b id="hz">8,000</b>Hz</p>
-      <p class="age" id="age" hidden>耳年齢の目安：<b id="age-value"></b></p>
-      <p class="age-note" id="age-note" hidden>よく言われる目安です。スピーカーやイヤホンの性能、音量でかなり変わります。</p>
-      <p class="note" id="note">まだ試していません</p>
+      <h2 id="result-label">聞こえた一番高い音</h2>
+      <p class="num"><b id="hz">—</b>Hz</p>
+      <p class="age" id="age" hidden>年代の目安：<span id="age-value"></span><span id="age-note" hidden>。端末・イヤホン・音量で変わり、年齢を判定するものではありません。</span></p>
+      <p class="note" id="note">試すと、ここに結果が出ます</p>
       <div class="scale" aria-hidden="true"><i id="fill"></i></div>
     </div>
     <div class="pads">
-      <button id="start">テストを始める</button>
+      <button id="start">再生</button>
       <button id="yes" hidden>聞こえる</button>
       <button id="no" hidden>聞こえない</button>
+      <button class="sub" id="stop" hidden>停止</button>
     </div>
+    <details class="more"><summary>詳しい設定（片耳ずつ試す）</summary>
+      <div class="seg" id="ear" role="group" aria-label="再生する耳">
+        <button class="sub" aria-pressed="true" data-ear="both">両耳</button>
+        <button class="sub" aria-pressed="false" data-ear="L">左耳</button>
+        <button class="sub" aria-pressed="false" data-ear="R">右耳</button>
+      </div>
+    </details>
   </main>
 </div>
 <section class="info">
-  <h2>使い方</h2>
-  <ol>
-    <li>イヤホンかヘッドホンをつけて、音量を小さめにして「テストを始める」。8,000 Hzから始まります。</li>
-    <li>聞こえたら「聞こえる」、聞こえなかったら「聞こえない」。「聞こえる」を押すたびに音が高くなります。</li>
-    <li>最後に聞こえた音の高さ（周波数）と、耳年齢の目安が出ます。スピーカーやイヤホンの性能、音量でも変わるので、目安として見てください。</li>
-  </ol>
-  <p>左右を別々に試すときは、「左耳」「右耳」を切り替えてから「最初から試す」を押してください。病院の聴力検査ではないので、気軽に試してみてください。聞こえないからといって、音量は上げないでください。</p>
+  <h2>高い音を試すとき</h2>
+  <p>小さな音量で試し、聞こえなくても音量を上げないでください。医療機関の聴力検査の代わりにはなりません。</p>
   <h2>低い音も試したいときは</h2>
   <ul class="rel"><li><a href="/sweep/">スピーカー周波数テストで試す</a></li></ul>
 </section>
@@ -185,14 +185,16 @@ function play(f) {
 
 function show() {
   const done = i < 0, f = done ? heard || steps[0] : steps[i];
-  $('hz').textContent = f.toLocaleString('en-US');
+  $('hz').textContent = done && !heard ? '—' : f.toLocaleString('en-US');
+  $('result-label').textContent = done ? '聞こえた一番高い音' : '再生中の音';
   $('age').hidden = $('age-note').hidden = !(done && ran && heard > 0);
   $('age-value').textContent = heard >= 18000 ? '10代くらい' : heard >= 17000 ? '20代前半くらい' : heard >= 16000 ? '20代後半くらい' : heard >= 15000 ? '30代くらい' : heard >= 14000 ? '40代くらい' : heard >= 12000 ? '50代くらい' : heard >= 10000 ? '50〜60代くらい' : heard >= 8000 ? '60代以上くらい' : '';
-  $('note').textContent = done && ran ? (heard ? (heard === steps[steps.length - 1] ? 'テストした上限まで聞こえました' : 'ここまで「聞こえる」と答えました') : '最初の8,000 Hzで「聞こえる」の回答がありませんでした。上限は未判定です') : done ? 'まだ試していません' : '今の音は聞こえますか？';
+  $('note').textContent = done && ran ? (heard ? (heard === steps[steps.length - 1] ? '試した上限まで聞こえました' : 'ここまで「聞こえる」と答えました') : '「聞こえる」の回答がないため、結果は出ていません') : done ? '試すと、ここに結果が出ます' : '今の音は聞こえますか？';
   const k = done ? steps.indexOf(heard) : i;
   $('fill').style.width = (k < 0 ? 0 : (k + 1) / steps.length * 100) + '%';
   $('start').hidden = !done; $('yes').hidden = $('no').hidden = done;
-  $('start').textContent = ran ? '最初から試す' : 'テストを始める';
+  $('start').textContent = ran ? '再生（最初から）' : '再生';
+  $('stop').hidden = done;
 }
 
 // 次の高さへ。続けて押しても1段ずつしか進まないよう、鳴り始めて0.7秒は「聞こえる」を受けつけない
@@ -202,6 +204,7 @@ function finish() { i = -1; ran = true; play(0); show(); $('start').focus(); }
 $('start').addEventListener('click', () => { init(); heard = 0; step(0); $('yes').focus(); });
 $('yes').addEventListener('click', () => { if (performance.now() < ready) return; heard = steps[i]; i + 1 < steps.length ? step(i + 1) : finish(); });
 $('no').addEventListener('click', finish);
+$('stop').addEventListener('click', finish);
 $('ear').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   ear = b.dataset.ear;

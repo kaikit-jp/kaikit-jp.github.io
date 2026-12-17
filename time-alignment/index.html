@@ -6,11 +6,11 @@
 <title>タイムアライメント計算（車のスピーカー遅延ms）｜KAIKIT</title>
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="運転席から各スピーカーまでの距離を入れるだけで、DSPやナビに入れる遅延時間（ms）と距離補正値を計算。気温による音速の違いも反映します。">
+<meta name="description" content="各スピーカーまでの距離から、DSPやナビに設定する遅延時間を計算します。スピーカーごとにmsと補正距離を表示します。">
 <link rel="canonical" href="https://kaikit.net/time-alignment/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="タイムアライメント計算（車のスピーカー遅延ms）｜KAIKIT">
-<meta property="og:description" content="運転席から各スピーカーまでの距離を入れるだけで、DSPやナビに入れる遅延時間（ms）と距離補正値を計算。気温による音速の違いも反映します。">
+<meta property="og:description" content="各スピーカーまでの距離から、DSPやナビに設定する遅延時間を計算します。スピーカーごとにmsと補正距離を表示します。">
 <meta property="og:url" content="https://kaikit.net/time-alignment/">
 <meta property="og:site_name" content="KAIKIT">
 <link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
@@ -81,6 +81,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .foot{max-width:720px}
 }
 
+.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.more summary{cursor:pointer;color:var(--sub);font-size:.9rem;padding:6px 0}
+#rows b{font-size:1.35rem}#rows .note{font-size:.75rem}
 .table-scroll{max-width:100%;overflow-x:auto}
 .table-scroll table{min-width:0}
 #rows input{min-width:0;padding:8px 6px}
@@ -88,64 +90,61 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #rows td:first-child input{width:6em}
 #rows td:nth-child(2) input{width:3.8em}
 @media (max-width:400px){.table-scroll th,.table-scroll td{padding:8px 3px}#rows td:first-child input{width:4.6em}#rows td:nth-child(2) input{width:3.4em}.table-scroll th{font-size:.75rem}}
+@media (max-width:560px){
+  .table-scroll thead{display:none}
+  #rows tr{display:grid;grid-template-columns:minmax(0,1fr) 5.5em 32px;align-items:end;padding:8px 0;border-bottom:1px solid var(--line)}
+  #rows td{border:0;padding:4px}
+  #rows td:first-child input,#rows td:nth-child(2) input{width:100%}
+  #rows td:nth-child(2)::before{content:'距離（cm）';font-size:.75rem;color:var(--sub)}
+  #rows td:nth-child(3){grid-column:1/-1;grid-row:2;text-align:left}
+  #rows td:last-child{grid-column:3;grid-row:1}
+}
 </style>
 </head>
 <body>
-<header class="top"><h1>タイムアライメント計算</h1><a class="home" href="/"><img src="/img/logo/logo-128.png" alt="" width="24" height="24">KAIKIT</a></header>
+<header class="top"><h1>タイムアライメント計算</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
 <main>
-<p class="lead">聴く位置から各スピーカーまでの距離を入れると、DSPやナビに入れる遅延時間（ms）と距離の補正値を出します。</p>
-
-<section class="card">
-  <h2>測り方</h2>
-  <ul class="howto">
-    <li>運転席に座ったときの頭の位置（だいたい両耳の真ん中）から、各スピーカーの中心までをメジャーで測ります。</li>
-    <li>ヘッドレストの前あたりにメジャーの端を固定すると測りやすいです。</li>
-    <li>一番遠いスピーカーを基準にして、近いスピーカーほど音を遅らせます。</li>
-  </ul>
-</section>
+<p class="lead">両耳の真ん中から、各スピーカーの中心までの距離を測ります。</p>
 
 <section class="card">
   <h2>距離を入れる</h2>
-  <div class="row">
-    <div><label for="temp">車内の気温（℃）</label><input id="temp" type="number" inputmode="decimal" step="any" value="20"></div>
-    <div><label for="fs">サンプリング周波数</label>
-      <select id="fs"><option value="48000">48kHz</option><option value="44100">44.1kHz</option><option value="96000">96kHz</option></select></div>
-    <div><label>音速</label><input id="c" type="text" readonly></div>
-  </div>
   <div class="table-scroll" style="margin-top:14px">
   <table>
-    <thead><tr><th>スピーカー</th><th class="num">距離（cm）</th><th class="num">遅延</th><th class="num">補正距離</th><th></th></tr></thead>
+    <thead><tr><th>スピーカー</th><th class="num">距離（cm）</th><th class="num">ナビの遅延欄へ（ms）</th><th></th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
   </div>
   <div class="btns">
+    <button id="calculate" type="button">計算する</button>
     <button id="add" class="sub" type="button">スピーカーを追加</button>
     <button id="reset" class="sub" type="button">最初の状態に戻す</button>
   </div>
   <div class="msg" id="msg"></div>
+  <details class="more"><summary>詳しい設定</summary><div class="row">
+    <div><label for="temp">車内の気温（℃）</label><input id="temp" type="number" inputmode="decimal" step="any" value="20"></div>
+    <div><label for="fs">サンプリング周波数</label>
+      <select id="fs"><option value="48000">48kHz</option><option value="44100">44.1kHz</option><option value="96000">96kHz</option></select></div>
+    <div><label for="c">音速</label><input id="c" type="text" readonly></div>
+  </div></details>
 </section>
 
 <section class="card">
-  <h2>入れ方のメモ</h2>
-  <ul class="howto">
-    <li><b>遅延（ms）を入れる機種：</b>表の「遅延」の数字をそのまま入れます。</li>
-    <li><b>距離（cm）を入れる機種：</b>測った距離をそのまま入れる機種と、「補正距離」を入れる機種があります。説明書で確認してください。</li>
-    <li><b>サンプル数で入れる機種：</b>遅延の下に出ている「◯smp」を使います。</li>
-    <li>計算値はスタート地点です。最後は耳で聴いて、ボーカルが真ん中に来るよう少しずつ調整してください。</li>
-  </ul>
+  <h2>距離を設定するナビなら</h2>
+  <p>「実測距離」の欄には測った距離を、「補正距離」の欄には結果の補正距離を入れます。欄の意味は機種の説明書で確認してください。</p>
+  <p class="note">ヘッドレストの前にメジャーを固定すると測りやすくなります。設定後は、ボーカルの位置を聴きながら少しずつ調整します。</p>
 </section>
 
 <script>
 (function(){
 const $=id=>document.getElementById(id);
 const KEY='kaikit_ta';
-const DEF=[['左ツイーター',95],['右ツイーター',125],['左ドア',85],['右ドア',130],['サブウーファー',160]];
+const DEF=[['左ツイーター',''],['右ツイーター',''],['左ドア',''],['右ドア',''],['サブウーファー','']];
 let list=load();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(s)&&s.length)return s}catch(e){}return DEF.map(r=>r.slice())}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function build(){
-  $('rows').innerHTML=list.map((r,i)=>'<tr><td><input data-i="'+i+'" data-k="0" value="'+esc(r[0])+'" aria-label="スピーカー名"></td><td class="num"><input data-i="'+i+'" data-k="1" type="number" inputmode="decimal" step="any" value="'+r[1]+'" style="text-align:right" aria-label="距離"></td><td class="num" id="ms'+i+'"></td><td class="num" id="cm'+i+'"></td><td><button type="button" class="sub" data-del="'+i+'" style="padding:6px 10px" aria-label="削除">×</button></td></tr>').join('');
+  $('rows').innerHTML=list.map((r,i)=>'<tr><td><input data-i="'+i+'" data-k="0" value="'+esc(r[0])+'" aria-label="スピーカー名"></td><td class="num"><input data-i="'+i+'" data-k="1" type="number" inputmode="decimal" step="any" value="'+esc(r[1])+'" placeholder="例 95" style="text-align:right" aria-label="距離 cm"></td><td class="num"><span id="ms'+i+'"></span><br><span class="note" id="cm'+i+'"></span></td><td><button type="button" class="sub" data-del="'+i+'" style="padding:6px 10px" aria-label="削除">×</button></td></tr>').join('');
   calc();
 }
 function calc(){
@@ -153,21 +152,22 @@ function calc(){
   const fs=+$('fs').value;
   $('c').value=c.toFixed(1)+' m/s';
   const ds=list.map(r=>parseFloat(r[1])).filter(Number.isFinite);
-  if(!ds.length){$('msg').textContent='距離を入れてください。';return}
+  if(!ds.length){list.forEach((r,i)=>{$('ms'+i).textContent='';$('cm'+i).textContent=''});$('msg').textContent='距離を入れると、ここに出ます';save();return}
   const max=Math.max(...ds);
   list.forEach((r,i)=>{const d=parseFloat(r[1]);const ms=$('ms'+i),cm=$('cm'+i);if(!ms)return;
     if(!Number.isFinite(d)){ms.textContent='—';cm.textContent='—';return}
     const t=(max-d)/100/c*1000;
-    ms.innerHTML='<b>'+t.toFixed(2)+' ms</b><br><span class="note">'+Math.round(t/1000*fs)+'smp</span>';
-    cm.textContent=(max-d).toFixed(1)+' cm';
+    ms.innerHTML='<span class="note">遅らせる</span> <b>'+t.toFixed(2)+' ms</b><br><span class="note">サンプル数 '+Math.round(t/1000*fs)+'</span>';
+    cm.textContent='補正距離 '+(max-d).toFixed(1)+' cm';
   });
   const far=list.find(r=>parseFloat(r[1])===max);
-  $('msg').textContent='一番遠いのは「'+(far?far[0]:'')+'」（'+max+'cm）なので、ここを0msにして、ほかを遅らせています。';
+  $('msg').textContent='基準：'+(far?far[0]:'')+'（'+max+' cm・0 ms）';
   save();
 }
 $('rows').addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)return;list[+t.dataset.i][+t.dataset.k]=t.value;calc()});
 $('rows').addEventListener('click',e=>{const i=e.target.dataset.del;if(i==null)return;list.splice(+i,1);save();build()});
-$('add').onclick=()=>{list.push(['スピーカー'+(list.length+1),100]);save();build()};
+$('add').onclick=()=>{list.push(['スピーカー'+(list.length+1),'']);save();build()};
+$('calculate').onclick=calc;
 $('reset').onclick=()=>{list=DEF.map(r=>r.slice());save();build()};
 $('temp').addEventListener('input',calc);$('fs').addEventListener('change',calc);
 build();

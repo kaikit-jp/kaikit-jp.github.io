@@ -7,9 +7,9 @@
 <meta name="google-site-verification" content="ddIZw0xUoaVP42bwTRsCycWLhEmYzuO-ioGzGFmyR_w">
 <meta name="google-adsense-account" content="ca-pub-7810187821133921">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
-<meta name="description" content="あったら便利だな、を形にしたツールやアプリを置いています。今はスピーカーEQやマイクテストなど、音のツールがそろっています。">
+<meta name="description" content="音・スピーカー、現場の計算、暮らしの手続きなど、ちょっと困ったときの道具を置いています。">
 <meta property="og:title" content="KAIKIT | あったら便利を形に。">
-<meta property="og:description" content="あったら便利だな、を形にしたツールやアプリを置いています。今はスピーカーEQやマイクテストなど、音のツールがそろっています。">
+<meta property="og:description" content="音・スピーカー、現場の計算、暮らしの手続きなど、ちょっと困ったときの道具を置いています。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://kaikit.net/">
 <meta property="og:url" content="https://kaikit.net/">
@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"KAIKIT","url":"https://kaikit.net/"}</script>
 <style>
-:root{--bg:#fafaf9;--fg:#161615;--sub:#6f6f6c;--line:#e4e4e2;--fill:#efefed;--accent:#aaf80e;--ink:#3b7300;--on-accent:#161615}
+:root{--bg:#fafaf9;--fg:#161615;--sub:#6f6f6c;--line:#e4e4e2;--fill:#efefed;--accent:#aaf80e;--ink:#3b7300}
 @media (prefers-color-scheme:dark){:root{--bg:#181817;--fg:#fbf9f5;--sub:#a3a39e;--line:#2f2f2c;--fill:#222220;--ink:#aaf80e;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%;border-top:4px solid var(--accent)}
@@ -31,98 +31,34 @@ a{color:inherit;text-decoration:none}
 header.wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
 .logo img{width:32px;height:32px;display:block}
-nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
-nav a{padding-block:10px;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 4px)/0 3px no-repeat;transition:background-size .2s,color .2s}
-nav a:hover{color:var(--fg);background-size:100% 3px}
+header nav{display:flex;gap:20px;font-size:14px;color:var(--sub)}
+header nav a{padding-block:10px}
+header nav a:hover{color:var(--fg)}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--sub)}
 footer a:hover{color:var(--fg)}
 footer .tip{color:var(--ink);font-weight:600}
 footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* ヒーロー：ロゴの六角形を蜂の巣に並べる */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;min-height:clamp(220px,40vw,460px)}
-.hero h1{font-size:clamp(40px,8vw,88px);line-height:1;letter-spacing:.04em;margin:0 0 16px;font-weight:800}
-.hero h1::after{content:"";display:block;width:clamp(48px,7vw,84px);height:clamp(8px,1.1vw,12px);margin-top:clamp(14px,2vw,22px);background:var(--accent);clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
-.hero p{margin:0;color:var(--sub);font-size:clamp(14px,1.6vw,16px)}
-.hero .wrap>div:first-child{position:relative;z-index:1;padding-block:28px}
-.hero .tag{color:var(--fg);font-weight:700;font-size:clamp(19px,2.4vw,26px);margin-bottom:10px}
-.hero .lead{max-width:30em;line-height:1.8;margin-bottom:20px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-.hero .cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
-.hero .cta .pri{background:var(--accent);color:var(--on-accent)}
-.hero .cta .sec{border:1px solid var(--line);color:var(--fg)}
-.art{width:clamp(170px,46vw,470px);margin-right:clamp(-40px,-3vw,0px);color:var(--line)}
-@media (max-width:600px){.hero .wrap{grid-template-columns:1fr}.art{position:absolute;top:10px;right:-34px;width:150px;margin:0}.hero .lead{max-width:none}}
-.art svg{display:block;width:100%;height:auto;overflow:visible}
-.art .lime{fill:var(--accent)}
-.art .ring{fill:none;stroke:var(--fg);stroke-width:3}
-.art .dot{fill:var(--fg)}
-.art .lime,.art .dot{animation:fade 7s ease-in-out infinite}
-.art .lime+.lime{animation-delay:-2.3s}
-.art .dot{animation-delay:-4.6s}
-.art image{animation:float 6s ease-in-out infinite}
-@keyframes fade{50%{opacity:.45}}
-@keyframes float{50%{transform:translateY(-6px)}}
-
-/* セクション見出し */
-.sec{padding-block:clamp(36px,6vw,72px)}
+.intro{padding-top:12px}
+.intro h1{margin:0 0 4px;font-size:16px;letter-spacing:.08em}
+.intro p{margin:0;color:var(--sub);font-size:14px}
+.sec{padding-block:28px 40px}
 .sec+.sec{border-top:1px solid var(--line)}
-.sec h2{display:flex;align-items:center;gap:10px;margin:0 0 24px;font-size:13px;letter-spacing:.14em;color:var(--sub);font-weight:700}
-.sec h2::before{content:"";width:14px;height:16px;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.hx{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-
-/* ツール */
-.sec h3{margin:0 0 20px;font-size:17px}
-.grid+h3{margin-top:clamp(44px,6vw,64px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:36px 28px}
-.card{display:flex;flex-direction:column;gap:14px}
-.shot{position:relative;aspect-ratio:16/10;border-radius:14px;background:var(--fill);border:1px solid var(--line);transition:transform .25s,box-shadow .25s,border-color .25s}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;border-radius:13px}
-.go{position:absolute;right:14px;bottom:-18px;width:46px;height:52px;display:grid;place-items:center;background:var(--fg);transition:transform .25s}
-.go::before{content:"";position:absolute;inset:3px;background:var(--accent);clip-path:inherit}
-.go svg{position:relative;width:18px;height:18px;stroke:var(--on-accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
-.card:hover .shot{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--accent);border-color:var(--fg)}
-.card:hover .go svg{transform:translateX(3px)}
-.meta{display:flex;align-items:baseline;gap:12px;padding-right:64px}
-.meta b{font-size:18px;line-height:1.4;transition:color .2s}
-.meta span{font:600 12px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--sub);letter-spacing:.08em;order:-1}
-.card p{margin:-8px 0 0;color:var(--sub);font-size:14px}
-.card:hover b,.list a:hover b{color:var(--ink)}
-/* スマホ：画像を小さくした横長の行 */
-@media (max-width:600px){
-  .grid{gap:22px}
-  .card{display:grid;grid-template-columns:128px 1fr;align-content:center;gap:2px 18px}
-  .shot{grid-row:1/3;border-radius:10px}
-  .shot img{border-radius:9px}
-  .go{right:-9px;bottom:-9px;width:30px;height:34px}
-  .go::before{inset:2px}
-  .go svg{width:13px;height:13px;stroke-width:3}
-  .card:hover .shot{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--accent)}
-  .meta{flex-direction:column;align-items:flex-start;gap:6px;padding-right:0;align-self:end}
-  .meta b{font-size:16px}
-  .card p{margin:0;font-size:13px;align-self:start}
-}
-
-/* 記事 */
+.sec h2{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:14px;color:var(--sub)}
+.sec h2::before{content:"";width:4px;height:12px;background:var(--accent)}
+.categories{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.categories a{padding:6px 9px;border:1px solid var(--line);border-radius:6px;font-size:12px;white-space:nowrap}
+.categories a:hover{background:var(--fill)}
+.sec h3{margin:0 0 8px;font-size:17px;scroll-margin-top:16px}
+.grid+h3,.list+h3{margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.card{display:block;padding:14px 10px;border-bottom:1px solid var(--line)}
+.card b,.list b{display:block;font-size:16px}
+.card p,.list p{margin:4px 0 0;color:var(--sub);font-size:13px}
+.card:hover,.list a:hover{background:var(--fill)}
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.list a{display:grid;grid-template-columns:40px 1fr auto 20px;align-items:center;gap:4px 20px;padding:16px 12px 16px 4px;border-bottom:1px solid var(--line);transition:background-color .2s}
-.list .n{width:34px;height:38px;display:grid;place-items:center;background:var(--fill);font:700 12px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--sub);transition:background-color .2s,color .2s}
-.list b{font-size:17px;transition:color .2s}
-.list time{font-size:13px;color:var(--sub);white-space:nowrap}
-.list svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;color:var(--sub);transition:transform .2s,color .2s}
-.list a:hover{background:var(--fill)}
-.list a:hover .n{background:var(--accent);color:var(--on-accent)}
-.list a:hover svg{transform:translateX(3px);color:var(--fg)}
-@media (max-width:600px){
-  .list a{grid-template-columns:34px 1fr 18px;column-gap:14px;padding-right:4px}
-  .list .n{grid-row:span 2}
-  .list b{font-size:16px;line-height:1.5}
-  .list time{grid-column:2;grid-row:2}
-  .list svg{grid-column:3;grid-row:1/3}
-}
+.list a{display:block;padding:14px 10px;border-bottom:1px solid var(--line)}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.sec{padding-block:24px 32px}.card{padding-inline:4px}.list a{padding-inline:4px}}
 </style>
 </head>
 <body>
@@ -132,136 +68,52 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <h1>KAIKIT</h1>
-        <p class="tag">あったら便利を形に。</p>
-        <p class="lead">ちょっと困ったときに使える道具を作っています。音の調整から、現場の計算、暮らしの手続きまで、少しずつ増やしています。</p>
-        <p class="cta"><a class="pri" href="#tools">ツールを見る</a><a class="sec" href="#guide">記事を読む</a></p>
-      </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 440 440">
-          <defs>
-            <radialGradient id="fadeG"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-            <mask id="fadeM"><rect width="440" height="440" fill="url(#fadeG)"/></mask>
-          </defs>
-          <path d="M161.1,-18L190.6,-1L190.6,33L161.1,50L131.7,33L131.7,-1ZM220,-18L249.4,-1L249.4,33L220,50L190.6,33L190.6,-1ZM278.9,-18L308.3,-1L308.3,33L278.9,50L249.4,33L249.4,-1ZM72.8,33L102.2,50L102.2,84L72.8,101L43.3,84L43.3,50ZM131.7,33L161.1,50L161.1,84L131.7,101L102.2,84L102.2,50ZM190.6,33L220,50L220,84L190.6,101L161.1,84L161.1,50ZM249.4,33L278.9,50L278.9,84L249.4,101L220,84L220,50ZM308.3,33L337.8,50L337.8,84L308.3,101L278.9,84L278.9,50ZM367.2,33L396.7,50L396.7,84L367.2,101L337.8,84L337.8,50ZM43.3,84L72.8,101L72.8,135L43.3,152L13.9,135L13.9,101ZM102.2,84L131.7,101L131.7,135L102.2,152L72.8,135L72.8,101ZM161.1,84L190.6,101L190.6,135L161.1,152L131.7,135L131.7,101ZM220,84L249.4,101L249.4,135L220,152L190.6,135L190.6,101ZM278.9,84L308.3,101L308.3,135L278.9,152L249.4,135L249.4,101ZM337.8,84L367.2,101L367.2,135L337.8,152L308.3,135L308.3,101ZM396.7,84L426.1,101L426.1,135L396.7,152L367.2,135L367.2,101ZM13.9,135L43.3,152L43.3,186L13.9,203L-15.6,186L-15.6,152ZM72.8,135L102.2,152L102.2,186L72.8,203L43.3,186L43.3,152ZM131.7,135L161.1,152L161.1,186L131.7,203L102.2,186L102.2,152ZM190.6,135L220,152L220,186L190.6,203L161.1,186L161.1,152ZM249.4,135L278.9,152L278.9,186L249.4,203L220,186L220,152ZM308.3,135L337.8,152L337.8,186L308.3,203L278.9,186L278.9,152ZM367.2,135L396.7,152L396.7,186L367.2,203L337.8,186L337.8,152ZM426.1,135L455.6,152L455.6,186L426.1,203L396.7,186L396.7,152ZM43.3,186L72.8,203L72.8,237L43.3,254L13.9,237L13.9,203ZM102.2,186L131.7,203L131.7,237L102.2,254L72.8,237L72.8,203ZM161.1,186L190.6,203L190.6,237L161.1,254L131.7,237L131.7,203ZM220,186L249.4,203L249.4,237L220,254L190.6,237L190.6,203ZM278.9,186L308.3,203L308.3,237L278.9,254L249.4,237L249.4,203ZM337.8,186L367.2,203L367.2,237L337.8,254L308.3,237L308.3,203ZM396.7,186L426.1,203L426.1,237L396.7,254L367.2,237L367.2,203ZM13.9,237L43.3,254L43.3,288L13.9,305L-15.6,288L-15.6,254ZM72.8,237L102.2,254L102.2,288L72.8,305L43.3,288L43.3,254ZM131.7,237L161.1,254L161.1,288L131.7,305L102.2,288L102.2,254ZM190.6,237L220,254L220,288L190.6,305L161.1,288L161.1,254ZM249.4,237L278.9,254L278.9,288L249.4,305L220,288L220,254ZM308.3,237L337.8,254L337.8,288L308.3,305L278.9,288L278.9,254ZM367.2,237L396.7,254L396.7,288L367.2,305L337.8,288L337.8,254ZM426.1,237L455.6,254L455.6,288L426.1,305L396.7,288L396.7,254ZM43.3,288L72.8,305L72.8,339L43.3,356L13.9,339L13.9,305ZM102.2,288L131.7,305L131.7,339L102.2,356L72.8,339L72.8,305ZM161.1,288L190.6,305L190.6,339L161.1,356L131.7,339L131.7,305ZM220,288L249.4,305L249.4,339L220,356L190.6,339L190.6,305ZM278.9,288L308.3,305L308.3,339L278.9,356L249.4,339L249.4,305ZM337.8,288L367.2,305L367.2,339L337.8,356L308.3,339L308.3,305ZM396.7,288L426.1,305L426.1,339L396.7,356L367.2,339L367.2,305ZM72.8,339L102.2,356L102.2,390L72.8,407L43.3,390L43.3,356ZM131.7,339L161.1,356L161.1,390L131.7,407L102.2,390L102.2,356ZM190.6,339L220,356L220,390L190.6,407L161.1,390L161.1,356ZM249.4,339L278.9,356L278.9,390L249.4,407L220,390L220,356ZM308.3,339L337.8,356L337.8,390L308.3,407L278.9,390L278.9,356ZM367.2,339L396.7,356L396.7,390L367.2,407L337.8,390L337.8,356ZM161.1,390L190.6,407L190.6,441L161.1,458L131.7,441L131.7,407ZM220,390L249.4,407L249.4,441L220,458L190.6,441L190.6,407ZM278.9,390L308.3,407L308.3,441L278.9,458L249.4,441L249.4,407Z" fill="none" stroke="currentColor" stroke-width="1.5" mask="url(#fadeM)"/>
-          <path class="lime" d="M337.8,88L363.8,103L363.8,133L337.8,148L311.8,133L311.8,103Z"/>
-          <path class="lime" d="M190.6,343L216.5,358L216.5,388L190.6,403L164.6,388L164.6,358Z"/>
-          <path class="ring" d="M43.3,190L69.3,205L69.3,235L43.3,250L17.4,235L17.4,205Z"/>
-          <path class="dot" d="M396.7,197L416.6,208.5L416.6,231.5L396.7,243L376.8,231.5L376.8,208.5Z"/>
-          <image href="/img/logo/logo-256.png" x="108" y="108" width="224" height="224"/>
-        </svg>
-      </div>
-    </div>
-  </section>
+  <div class="intro wrap">
+    <h1>KAIKIT</h1>
+    <p>ちょっと困ったときに使える道具を置いています。</p>
+  </div>
 
   <section class="sec" id="tools">
     <div class="wrap">
       <h2>ツール</h2>
-      <h3>音を調整する</h3>
+      <nav class="categories" aria-label="ツールの分類">
+        <a href="#sound">音・スピーカー</a>
+        <a href="#microphone">マイクで測る</a>
+        <a href="#diy">現場・DIY</a>
+        <a href="#life">暮らし</a>
+        <a href="#image">画像</a>
+      </nav>
+      <h3 id="sound">音・スピーカー</h3>
       <div class="grid">
-        <a class="card" href="/eq/">
-          <div class="meta"><b>スピーカーEQ</b></div>
-          <p>数字より、耳で選ぶ音の設定</p>
-          <div class="shot"><img src="/img/eq.jpg" alt="" width="960" height="600"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
-        <a class="card" href="/time-alignment/">
-          <div class="meta"><b>タイムアライメント計算</b></div>
-          <p>車のスピーカーの遅延を距離から計算</p>
-          <div class="shot"><img src="/img/time-alignment.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
+        <a class="card" href="/eq/"><b>スピーカーEQ</b><p>AとBを聴き比べて、好きな音の設定を作る</p></a>
+        <a class="card" href="/time-alignment/"><b>タイムアライメント計算</b><p>スピーカーまでの距離から、音を遅らせる時間を計算</p></a>
+        <a class="card" href="/check/"><b>スピーカーチェック</b><p>左右のスピーカーから音が出るか確かめる</p></a>
+        <a class="card" href="/sweep/"><b>スピーカー周波数テスト</b><p>低い音から高い音まで、順に鳴らして聴く</p></a>
+        <a class="card" href="/rattle/"><b>ビビり音チェック</b><p>音の高さを変えて、ビビり音が出るところを探す</p></a>
+        <a class="card" href="/latency/"><b>Bluetooth遅延テスト</b><p>有線とBluetoothの音の遅れを比べる</p></a>
+        <a class="card" href="/mosquito/"><b>モスキート音テスト</b><p>高い音がどこまで聞こえるか試す</p></a>
       </div>
-      <h3>音の出方・聞こえ方を調べる</h3>
+      <h3 id="microphone">マイクで測る</h3>
       <div class="grid">
-        <a class="card" href="/check/">
-          <div class="meta"><b>スピーカーチェック</b></div>
-          <p>左右から正しく音が出るかチェック</p>
-          <div class="shot"><img src="/img/check.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
-        <a class="card" href="/sweep/">
-          <div class="meta"><b>スピーカー周波数テスト</b></div>
-          <p>低音と高音、スピーカー性能をチェック</p>
-          <div class="shot"><img src="/img/sweep.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
-        <a class="card" href="/rattle/">
-          <div class="meta"><b>ビビり音チェック</b></div>
-          <p>ビリビリ鳴る音の高さをチェック</p>
-          <div class="shot"><img src="/img/rattle.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
-        <a class="card" href="/latency/">
-          <div class="meta"><b>Bluetooth遅延テスト</b></div>
-          <p>タップで音の遅れをチェック</p>
-          <div class="shot"><img src="/img/latency.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
-        <a class="card" href="/mosquito/">
-          <div class="meta"><b>モスキート音テスト</b></div>
-          <p>モスキート音で聴力をチェック</p>
-          <div class="shot"><img src="/img/mosquito.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
+        <a class="card" href="/mic/"><b>マイクテスト</b><p>マイクに声が入るか確かめ、録音して聴き返す</p></a>
+        <a class="card" href="/spectrum/"><b>異音の見える化</b><p>異音の高さを見て、対策の前後を比べる</p></a>
+        <a class="card" href="/noise/"><b>騒音の目安</b><p>マイクで周りの音の大きさを調べる</p></a>
       </div>
-      <h3>マイクで確かめる・測る</h3>
+      <h3 id="diy">現場・DIY</h3>
       <div class="grid">
-        <a class="card" href="/mic/">
-          <div class="meta"><b>マイクテスト</b></div>
-          <p>端末やイヤホンなどのマイクチェック</p>
-          <div class="shot"><img src="/img/mic.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
-        <a class="card" href="/spectrum/">
-          <div class="meta"><b>異音の見える化</b></div>
-          <p>ビビり音の周波数を見て、対策の前後を比べる</p>
-          <div class="shot"><img src="/img/spectrum.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
-        <a class="card" href="/noise/">
-          <div class="meta"><b>騒音の目安</b></div>
-          <p>今の音の大きさをdBの目安でチェック</p>
-          <div class="shot"><img src="/img/noise.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
+        <a class="card" href="/slope/"><b>寸勾配の水平器</b><p>スマホで傾きを測り、角度と寸勾配を換算</p></a>
+        <a class="card" href="/material/"><b>内装材料の拾い出し</b><p>部屋の寸法から、クロス・ボード・床材の量を計算</p></a>
+        <a class="card" href="/concrete/"><b>モルタル・コンクリートの量計算</b><p>広さと厚みから、必要な袋数や体積を計算</p></a>
       </div>
-      <h3>DIY・現場で使う</h3>
+      <h3 id="life">暮らし</h3>
       <div class="grid">
-        <a class="card" href="/slope/">
-          <div class="meta"><b>寸勾配の水平器</b></div>
-          <p>スマホを当てて、角度と寸勾配を測る</p>
-          <div class="shot"><img src="/img/slope.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
-        <a class="card" href="/material/">
-          <div class="meta"><b>内装材料の拾い出し</b></div>
-          <p>クロス・ボード・床材の量をロス込みで</p>
-          <div class="shot"><img src="/img/material.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
-        <a class="card" href="/concrete/">
-          <div class="meta"><b>モルタル・コンクリートの量計算</b></div>
-          <p>何袋いるか、生コンなら何㎥か</p>
-          <div class="shot"><img src="/img/concrete.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
+        <a class="card" href="/hannyu/"><b>家具・家電の搬入チェック</b><p>家具や家電がドア・廊下・階段を通るか調べる</p></a>
+        <a class="card" href="/school-years/"><b>履歴書の学歴 年号計算</b><p>生年月日から、入学・卒業の年を調べる</p></a>
+        <a class="card" href="/houyou/"><b>法要の年 計算</b><p>一周忌・三回忌・七回忌などの日付を一覧に</p></a>
       </div>
-      <h3>暮らし・手続き</h3>
+      <h3 id="image">画像</h3>
       <div class="grid">
-        <a class="card" href="/hannyu/">
-          <div class="meta"><b>家具・家電の搬入チェック</b></div>
-          <p>ソファや冷蔵庫が、ドア・廊下・階段を通るか</p>
-          <div class="shot"><img src="/img/hannyu.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
-        <a class="card" href="/school-years/">
-          <div class="meta"><b>履歴書の学歴 年号計算</b></div>
-          <p>生年月日から入学・卒業の年を和暦・西暦で</p>
-          <div class="shot"><img src="/img/school-years.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
-        <a class="card" href="/houyou/">
-          <div class="meta"><b>法要の年 計算</b></div>
-          <p>一周忌・三回忌・七回忌がいつかを一覧に</p>
-          <div class="shot"><img src="/img/houyou.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
-      </div>
-      <h3>画像・ファイル</h3>
-      <div class="grid">
-        <a class="card" href="/heic-to-jpg/">
-          <div class="meta"><b>HEIC→JPG 変換</b></div>
-          <p>iPhoneの写真を、アップロードせずにJPGへ</p>
-          <div class="shot"><img src="/img/heic-to-jpg.jpg" alt="" width="960" height="600" loading="lazy"><span class="go hx"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        </a>
+        <a class="card" href="/heic-to-jpg/"><b>HEIC→JPG 変換</b><p>iPhoneのHEIC写真をJPGに変換</p></a>
       </div>
     </div>
   </section>
@@ -271,13 +123,13 @@ footer .c{margin-left:auto;display:flex;gap:16px;font-size:12px}
       <h2>記事</h2>
       <h3>EQの決め方と、アプリへの設定方法</h3>
       <ul class="list">
-        <li><a href="/guide/eq-settings/"><span class="n hx">01</span><b>イコライザー（EQ）の決め方</b><time datetime="2026-12-05">2026年12月5日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="/guide/spotify-eq/"><span class="n hx">02</span><b>Spotifyのイコライザー設定</b><time datetime="2026-12-06">2026年12月6日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="/guide/equalizer-apo/"><span class="n hx">03</span><b>Equalizer APOの使い方</b><time datetime="2026-12-06">2026年12月6日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/guide/eq-settings/"><b>イコライザー（EQ）の決め方</b><p>聴き比べながら、低音・中音・高音を調整する</p></a></li>
+        <li><a href="/guide/spotify-eq/"><b>Spotifyのイコライザー設定</b><p>端末別に、EQの設定画面を開く手順を紹介</p></a></li>
+        <li><a href="/guide/equalizer-apo/"><b>Equalizer APOの使い方</b><p>Windowsでの導入と音の調整方法</p></a></li>
       </ul>
       <h3>音がこもって聞こえるときに</h3>
       <ul class="list">
-        <li><a href="/guide/speaker-muffled/"><span class="n hx">04</span><b>スピーカーの音がこもるときの直し方</b><time datetime="2026-12-05">2026年12月5日</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="/guide/speaker-muffled/"><b>スピーカーの音がこもるときの直し方</b><p>置き場所や接続、音の設定を見直す</p></a></li>
       </ul>
     </div>
   </section>
