@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>厄年チェック・早見表2027年（令和9年）｜生まれ年で本厄・前厄・後厄が分かる | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="2027年（令和9年）・2026年の厄年早見表を男女別に掲載。生まれ年と性別から、今年・来年の本厄・大厄・前厄・後厄を数え年で確認できます。昭和・平成・令和の入力にも対応。次の厄年と自分の厄年一覧、数え年の数え方や地域による違いも分かります。">
+<link rel="canonical" href="https://kaikit.net/yakudoshi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="厄年チェック・早見表2027年（令和9年）｜生まれ年で本厄・前厄・後厄が分かる | KAIKIT">
+<meta property="og:description" content="2027年（令和9年）・2026年の厄年早見表を男女別に掲載。生まれ年と性別から、今年・来年の本厄・大厄・前厄・後厄を数え年で確認できます。昭和・平成・令和の入力にも対応。次の厄年と自分の厄年一覧、数え年の数え方や地域による違いも分かります。">
+<meta property="og:url" content="https://kaikit.net/yakudoshi/">
+<meta property="og:image" content="https://kaikit.net/img/yakudoshi.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
+<style>
+:root{
+ --bg:#fafaf9;--fg:#161615;--sub:#6f6f6c;--line:#e4e4e2;--fill:#eeeeec;--accent:#aaf80e;--ink:#3b7300;--on-accent:#161615;--ring:#161615;
+ --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root{--bg:#181817;--fg:#fbf9f5;--sub:#a3a39e;--line:#2f2f2c;--fill:#222220;--accent:#aaf80e;--ink:#aaf80e;--on-accent:#161615;--ring:transparent;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{border-top:4px solid var(--accent);margin:0;font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:15px;margin:0;font-weight:700;min-width:0}
+.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:.12em}
+.top a img{display:block;width:24px;height:24px}
+body>.top{max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px));gap:12px}
+.top .home{flex-shrink:0}
+main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+.lead{margin:0 0 16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+.card h2{font-size:1.1rem;margin:0 0 .6em}
+h3{font-size:1rem;margin:20px 0 8px}
+label,legend{display:block;font-size:.9rem;margin:0 0 6px;font-weight:600}
+input,select{width:100%;min-width:0;max-width:100%;min-height:44px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg)}
+.field{margin:16px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row>*{min-width:0}
+fieldset{border:0;padding:0;margin:16px 0}
+legend{padding:0}
+.sex{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sex .btn{min-height:52px}
+.sex .sex-mark{visibility:hidden}
+.sex [aria-pressed="true"] .sex-mark{visibility:visible}
+.sex [aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--fg)}
+.note{font-size:.85rem;color:var(--sub);margin:8px 0}
+.result{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.result-title{margin:0;color:var(--sub)}
+.status{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:700;margin:4px 0;color:var(--ink)}
+.age{font-weight:700;font-size:1.1rem;margin:4px 0}
+.error{color:var(--fg);font-weight:600;font-size:.9rem}
+.error:empty{display:none}
+.empty{padding:18px 0 0}
+.table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.table-wrap:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+table{min-width:560px;width:100%;border-collapse:collapse;table-layout:fixed;font-size:.9rem}
+caption{text-align:left;margin:0 0 8px;color:var(--sub);font-size:.85rem}
+th,td{padding:10px 5px;border:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top;text-align:left;font-variant-numeric:tabular-nums}
+thead,tbody th{background:var(--fill)}
+.selected-year{box-shadow:inset 0 0 0 2px var(--ink)}
+.current-mark{display:block;color:var(--ink);font-weight:700}
+.card p{overflow-wrap:anywhere}
+.card a{color:var(--ink)}
+details{border-top:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}
+details p{margin:4px 0 12px}
+.related{padding-left:1.2em;margin:0}
+.related a{display:inline-flex;align-items:center;min-height:44px}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--fg)}
+.foot .tip{color:var(--ink);font-weight:600}
+.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media(min-width:900px){body>.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}.top h1{font-size:20px}.foot{max-width:720px}}
+@media(max-width:400px){.foot .c{white-space:normal;flex-wrap:wrap}}
+</style>
+<script src="./calc.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header class="top"><h1>厄年チェック</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+<main>
+<p class="lead">2027年（令和9年）の厄年が気になるときは、生まれ年と性別を選んで調べてみてください。本厄は厄年の中心の年、前厄はその前年、後厄はその翌年です。</p>
+<section class="card" aria-labelledby="toolTitle">
+<h2 id="toolTitle">生まれ年から調べる</h2>
+<p class="note">数え年は、生まれた年を1歳として、元日ごとに1つ増える年齢の数え方です。</p>
+<form id="form" novalidate>
+<div class="field"><label for="birth">生まれ年（西暦）</label><input id="birth" name="birth" type="number" min="1926" step="1" inputmode="numeric" placeholder="例：1985" aria-describedby="birthNote error">
+<p class="note" id="birthNote">西暦か和暦、どちらかで入れてください。昭和元年（1926年）から今年まで対応しています。</p></div>
+<div class="row">
+<div><label for="era">和暦の元号</label><select id="era"><option value="">元号を選ぶ</option><option value="showa">昭和</option><option value="heisei">平成</option><option value="reiwa">令和</option></select></div>
+<div><label for="eraYear">和暦の年</label><select id="eraYear"><option value="">年を選ぶ</option><option value="1">元年</option><option value="2">2年</option><option value="3">3年</option><option value="4">4年</option><option value="5">5年</option><option value="6">6年</option><option value="7">7年</option><option value="8">8年</option><option value="9">9年</option><option value="10">10年</option><option value="11">11年</option><option value="12">12年</option><option value="13">13年</option><option value="14">14年</option><option value="15">15年</option><option value="16">16年</option><option value="17">17年</option><option value="18">18年</option><option value="19">19年</option><option value="20">20年</option><option value="21">21年</option><option value="22">22年</option><option value="23">23年</option><option value="24">24年</option><option value="25">25年</option><option value="26">26年</option><option value="27">27年</option><option value="28">28年</option><option value="29">29年</option><option value="30">30年</option><option value="31">31年</option><option value="32">32年</option><option value="33">33年</option><option value="34">34年</option><option value="35">35年</option><option value="36">36年</option><option value="37">37年</option><option value="38">38年</option><option value="39">39年</option><option value="40">40年</option><option value="41">41年</option><option value="42">42年</option><option value="43">43年</option><option value="44">44年</option><option value="45">45年</option><option value="46">46年</option><option value="47">47年</option><option value="48">48年</option><option value="49">49年</option><option value="50">50年</option><option value="51">51年</option><option value="52">52年</option><option value="53">53年</option><option value="54">54年</option><option value="55">55年</option><option value="56">56年</option><option value="57">57年</option><option value="58">58年</option><option value="59">59年</option><option value="60">60年</option><option value="61">61年</option><option value="62">62年</option><option value="63">63年</option><option value="64">64年</option></select></div>
+</div>
+<p class="note">1989年は昭和64年・平成元年、2019年は平成31年・令和元年です。どちらで選んでも同じ西暦になります。</p>
+<fieldset><legend>性別</legend><div class="sex"><button type="button" class="btn btn-secondary" data-sex="male" aria-pressed="true"><span class="sex-mark" aria-hidden="true">✓</span>男性</button><button type="button" class="btn btn-secondary" data-sex="female" aria-pressed="false"><span class="sex-mark" aria-hidden="true">✓</span>女性</button></div></fieldset>
+<label id="yearLabel">調べる年</label>
+<div class="tabbar" role="tablist" aria-labelledby="yearLabel"><button id="thisYear" type="button" role="tab" aria-selected="true" aria-controls="yearPanel">今年</button><button id="nextYear" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="yearPanel">来年</button></div>
+<div class="field"><button class="btn btn-primary btn-wide" type="submit">厄年を調べる</button></div>
+<p class="error" id="error" role="alert"></p>
+</form>
+<div id="yearPanel" role="tabpanel" aria-labelledby="thisYear">
+<p class="empty" id="empty">生まれ年を入れると、ここに厄年の結果と一覧が出ます。</p>
+<div class="result" id="result" aria-live="polite" hidden>
+<p id="resultYear" class="result-title"></p><p class="status" id="status"></p><p class="age" id="age"></p><p id="next"></p>
+<h3>あなたの厄年一覧</h3>
+<p class="note">狭い画面では、表を横に動かして読めます。</p>
+<div class="table-wrap table-scroll" tabindex="0" role="region" aria-label="厄年の表（横にスクロールできます）"><table><caption>前厄・本厄・後厄を迎える年</caption><thead><tr><th scope="col">本厄の数え年</th><th scope="col">前厄</th><th scope="col">本厄</th><th scope="col">後厄</th></tr></thead><tbody id="personalBody"></tbody></table></div>
+<p id="regionalNote" class="note" hidden>※女性の61歳は、地域によって厄年とします。前厄・後厄も含め、お参りする神社やお寺に確かめてみてください。</p>
+</div></div>
+<noscript><p>生まれ年から調べるにはJavaScriptを有効にしてください。下の早見表はそのまま読めます。</p></noscript>
+</section>
+<section class="card"><h2>使い方</h2><ol class="steps">
+<li>生まれ年を西暦で入れるか、和暦で選びます。</li>
+<li>男性・女性を選びます。</li>
+<li>今年・来年を選び、「厄年を調べる」を押します。</li>
+<li>結果と、あなたの厄年一覧を確認してください。入力や選択を変えると結果も変わります。</li>
+</ol></section>
+<section class="card"><h2>結果の見方・注意</h2>
+<p>数え年は「調べる年 − 生まれ年 ＋ 1」で計算します。誕生日を迎えたかどうかは使いません。</p>
+<p>一般的に本厄とされる数え年は、男性が25・42・61歳、女性が19・33・37・61歳です。本厄の前年が前厄、翌年が後厄です。男性の42歳と女性の33歳は、大厄と呼ばれます。女性の61歳は、地域によって厄年とします。</p>
+<p>年の区切りを元日ではなく立春（2月4日ごろ）にする神社もあります。1月1日〜2月3日生まれの人は、お参りする神社に確かめると安心です。</p>
+<p>厄年の年齢や考え方は、地域・神社・お寺によって違うことがあります。結果は一般的な数え方による目安です。占いや運勢、これから起こる出来事を決めるものではありません。</p>
+<p>1989年は「平成元年」、2019年は「令和元年」と表示します。年だけで調べるため、改元前に生まれた人の元号とは違うことがあります。</p>
+</section>
+<section class="card"><h2>2027年（令和9年）の厄年早見表</h2><p class="note">表の中は生まれ年です。数え年から逆算しています。狭い画面では、表を横に動かして読めます。</p><h3>男性</h3>
+<div class="table-wrap table-scroll" tabindex="0" role="region" aria-label="厄年の表（横にスクロールできます）"><table class="quick-table" data-year="2027" data-sex="male"><caption>2027年・男性の厄年にあたる生まれ年</caption><thead><tr><th scope="col">本厄の数え年</th><th scope="col">前厄の生まれ年</th><th scope="col">本厄の生まれ年</th><th scope="col">後厄の生まれ年</th></tr></thead><tbody>
+<tr data-age="25"><th scope="row">25歳</th><td data-birth="2004">2004年（平成16年）</td><td data-birth="2003">2003年（平成15年）</td><td data-birth="2002">2002年（平成14年）</td></tr>
+<tr data-age="42"><th scope="row">42歳（大厄）</th><td data-birth="1987">1987年（昭和62年）</td><td data-birth="1986">1986年（昭和61年）</td><td data-birth="1985">1985年（昭和60年）</td></tr>
+<tr data-age="61"><th scope="row">61歳</th><td data-birth="1968">1968年（昭和43年）</td><td data-birth="1967">1967年（昭和42年）</td><td data-birth="1966">1966年（昭和41年）</td></tr>
+</tbody></table></div><h3>女性</h3>
+<div class="table-wrap table-scroll" tabindex="0" role="region" aria-label="厄年の表（横にスクロールできます）"><table class="quick-table" data-year="2027" data-sex="female"><caption>2027年・女性の厄年にあたる生まれ年</caption><thead><tr><th scope="col">本厄の数え年</th><th scope="col">前厄の生まれ年</th><th scope="col">本厄の生まれ年</th><th scope="col">後厄の生まれ年</th></tr></thead><tbody>
+<tr data-age="19"><th scope="row">19歳</th><td data-birth="2010">2010年（平成22年）</td><td data-birth="2009">2009年（平成21年）</td><td data-birth="2008">2008年（平成20年）</td></tr>
+<tr data-age="33"><th scope="row">33歳（大厄）</th><td data-birth="1996">1996年（平成8年）</td><td data-birth="1995">1995年（平成7年）</td><td data-birth="1994">1994年（平成6年）</td></tr>
+<tr data-age="37"><th scope="row">37歳</th><td data-birth="1992">1992年（平成4年）</td><td data-birth="1991">1991年（平成3年）</td><td data-birth="1990">1990年（平成2年）</td></tr>
+<tr data-age="61"><th scope="row">61歳※</th><td data-birth="1968">1968年（昭和43年）</td><td data-birth="1967">1967年（昭和42年）</td><td data-birth="1966">1966年（昭和41年）</td></tr>
+</tbody></table></div><p class="note">※女性の61歳は、地域によって厄年とします。</p></section>
+<section class="card"><h2>2026年の厄年早見表</h2><p class="note">表の中は生まれ年です。数え年から逆算しています。狭い画面では、表を横に動かして読めます。</p><h3>男性</h3>
+<div class="table-wrap table-scroll" tabindex="0" role="region" aria-label="厄年の表（横にスクロールできます）"><table class="quick-table" data-year="2026" data-sex="male"><caption>2026年・男性の厄年にあたる生まれ年</caption><thead><tr><th scope="col">本厄の数え年</th><th scope="col">前厄の生まれ年</th><th scope="col">本厄の生まれ年</th><th scope="col">後厄の生まれ年</th></tr></thead><tbody>
+<tr data-age="25"><th scope="row">25歳</th><td data-birth="2003">2003年（平成15年）</td><td data-birth="2002">2002年（平成14年）</td><td data-birth="2001">2001年（平成13年）</td></tr>
+<tr data-age="42"><th scope="row">42歳（大厄）</th><td data-birth="1986">1986年（昭和61年）</td><td data-birth="1985">1985年（昭和60年）</td><td data-birth="1984">1984年（昭和59年）</td></tr>
+<tr data-age="61"><th scope="row">61歳</th><td data-birth="1967">1967年（昭和42年）</td><td data-birth="1966">1966年（昭和41年）</td><td data-birth="1965">1965年（昭和40年）</td></tr>
+</tbody></table></div><h3>女性</h3>
+<div class="table-wrap table-scroll" tabindex="0" role="region" aria-label="厄年の表（横にスクロールできます）"><table class="quick-table" data-year="2026" data-sex="female"><caption>2026年・女性の厄年にあたる生まれ年</caption><thead><tr><th scope="col">本厄の数え年</th><th scope="col">前厄の生まれ年</th><th scope="col">本厄の生まれ年</th><th scope="col">後厄の生まれ年</th></tr></thead><tbody>
+<tr data-age="19"><th scope="row">19歳</th><td data-birth="2009">2009年（平成21年）</td><td data-birth="2008">2008年（平成20年）</td><td data-birth="2007">2007年（平成19年）</td></tr>
+<tr data-age="33"><th scope="row">33歳（大厄）</th><td data-birth="1995">1995年（平成7年）</td><td data-birth="1994">1994年（平成6年）</td><td data-birth="1993">1993年（平成5年）</td></tr>
+<tr data-age="37"><th scope="row">37歳</th><td data-birth="1991">1991年（平成3年）</td><td data-birth="1990">1990年（平成2年）</td><td data-birth="1989">1989年（平成元年）</td></tr>
+<tr data-age="61"><th scope="row">61歳※</th><td data-birth="1967">1967年（昭和42年）</td><td data-birth="1966">1966年（昭和41年）</td><td data-birth="1965">1965年（昭和40年）</td></tr>
+</tbody></table></div><p class="note">※女性の61歳は、地域によって厄年とします。</p></section>
+<section class="card"><h2>よくある質問</h2>
+<details><summary>厄年は何歳？</summary><p>一般的に本厄とされるのは、男性が25・42・61歳、女性が19・33・37歳です。いずれも数え年です。女性の61歳も、地域によって厄年とします。年齢や考え方は、地域・神社・お寺によって違うことがあります。</p></details>
+<details><summary>数え年はどう数えますか？</summary><p>生まれた年を1歳とし、元日ごとに1つ増やします。「調べる年 − 生まれ年 ＋ 1」で計算できます。</p></details>
+<details><summary>厄払いはいつまでに行けばいいですか？</summary><p>受付時期や考え方は、地域・神社・お寺によって違うことがあります。行く時期や予約が必要かは、お参り先に確かめてみてください。</p></details>
+<details><summary>前厄・後厄もお参りしますか？</summary><p>前厄・後厄もお参りするかは人によります。地域や家族の習慣、お参りする神社・お寺の考え方に合わせて決めて大丈夫です。</p></details>
+<details><summary>満年齢とは何が違いますか？</summary><p>満年齢は、生まれたときを0歳とし、誕生日ごとに1つ増やす数え方です。数え年では生まれた年を1歳とするため、満年齢とは違います。</p></details>
+</section>
+<section class="card"><h2>関連ツール</h2><ul class="related"><li><a href="/houyou/">法要の年 自動計算</a></li><li><a href="/school-years/">履歴書の学歴年号</a></li></ul></section>
+</main>
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>写真の位置情報を削除｜撮影場所が残っているか確認して消す | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="写真に撮影場所が残っているか確認し、位置情報を消して保存できます。JPG・PNG・HEICを複数選べます。緯度・経度、撮影日時、機種名を表示し、JPGとPNGは画像データをそのまま保存。HEICはJPGに変換し、削除後にも位置情報を確認します。">
+<link rel="canonical" href="https://kaikit.net/photo-gps/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="写真の位置情報を削除｜撮影場所が残っているか確認して消す | KAIKIT">
+<meta property="og:description" content="写真に撮影場所が残っているか確認し、位置情報を消して保存できます。JPG・PNG・HEICを複数選べます。緯度・経度、撮影日時、機種名を表示し、JPGとPNGは画像データをそのまま保存。HEICはJPGに変換し、削除後にも位置情報を確認します。">
+<meta property="og:url" content="https://kaikit.net/photo-gps/">
+<meta property="og:image" content="https://kaikit.net/img/photo-gps.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
+<style>
+:root{--bg:#fafaf9;--fg:#161615;--sub:#6f6f6c;--line:#e4e4e2;--fill:#eeeeec;--accent:#aaf80e;--ink:#3b7300;--on-accent:#161615;--ring:#161615;--warn:#a02b12;--warn-bg:#fff1e9;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#181817;--fg:#fbf9f5;--sub:#a3a39e;--line:#2f2f2c;--fill:#222220;--ink:#aaf80e;--ring:transparent;--warn:#ffb49d;--warn-bg:#38231d;color-scheme:dark}}
+*{box-sizing:border-box}html,body{background:var(--bg);color:var(--fg)}
+body{border-top:4px solid var(--accent);margin:0;font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px))}
+.top h1{font-size:15px;margin:0;font-weight:700;min-width:0}.top .home{flex-shrink:0;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none}.top img{display:block;width:24px;height:24px}
+main{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+.lead{margin-bottom:16px}.card{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}.card h2{font-size:1.1rem;margin:0 0 .6em}.card h3{font-size:1rem;margin:0 0 8px;overflow-wrap:anywhere}.card p{overflow-wrap:anywhere}.card a:not(.btn){color:var(--ink)}
+.choose{border:1px solid var(--line);border-radius:12px;padding:24px 16px;text-align:center}.choose p{margin-top:0}.choose .btn-note{margin-top:6px}.note{font-size:.85rem;color:var(--sub)}
+.results{list-style:none;padding:0;margin:16px 0 0}.result{border-top:1px solid var(--line);padding:18px 0}.result:last-child{padding-bottom:0}
+.preview{display:block;width:64px;height:64px;object-fit:contain;border-radius:8px;background:var(--fill);margin-bottom:8px}.comparison{overflow-wrap:anywhere}
+.location{padding:10px 12px;background:var(--fill);border-radius:10px;font-weight:700;overflow-wrap:anywhere}.location.present,.error{color:var(--warn);background:var(--warn-bg)}.coordinates{display:block;font-size:.9rem;font-variant-numeric:tabular-nums}.place-note{font-weight:400;font-size:.85rem;display:block}
+dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:6px 12px;margin:12px 0;font-size:.9rem}dt{color:var(--sub)}dd{margin:0;overflow-wrap:anywhere}.verified{font-size:.85rem;color:var(--ink)}
+.result .btn{max-width:100%}.save-area{border-top:1px solid var(--line);padding-top:18px;margin-top:16px}.save-area h2{margin-bottom:10px}.btn-row{margin-top:12px}.status{background:var(--fill);border-radius:10px;padding:10px 12px;font-size:.9rem;overflow-wrap:anywhere}.status:empty{display:none}
+.error{padding:10px 12px;border-radius:10px}.empty{margin-top:16px}details{border-top:1px solid var(--line);padding:8px 0}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}summary::before{content:'＋';margin-right:8px;color:var(--sub)}details[open] summary::before{content:'－'}details p{margin:8px 0}.related{display:flex;flex-direction:column;gap:8px}.related a{display:flex;align-items:center;min-height:44px}
+.foot{max-width:460px;margin:0 auto;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}.foot a:hover{color:var(--fg)}.foot .tip{color:var(--ink);font-weight:600}.foot .c{margin-left:auto;display:flex;flex-wrap:wrap;gap:16px;font-size:12px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}[hidden]{display:none!important}
+@media(min-width:900px){.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}.top h1{font-size:20px}.foot{max-width:720px}}
+</style>
+<script src="./photo-gps.js" defer></script>
+<script src="./ui.js" defer></script>
+</head>
+<body>
+<header class="top"><h1>写真の位置情報を消す</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+<main>
+<p class="lead">送る写真に撮影場所が残っていたら、気になりますよね。まず写真を選ぶと、位置情報があるか確認して消せます。</p>
+<section class="card" aria-labelledby="toolTitle">
+  <h2 id="toolTitle">写真の位置情報を確認</h2>
+  <div class="choose">
+    <p>JPG・PNG・HEIC（iPhoneの写真の保存形式）の写真を選んでください。</p>
+    <button id="choose" class="btn btn-primary btn-wide" type="button" aria-describedby="heic-note replace-note choose-note">写真を選ぶ（複数OK）</button>
+    <p id="heic-note" class="btn-note">HEICは元の撮影情報を確かめられません。JPGに変換し、位置情報を消して保存します。</p>
+    <p id="replace-note" class="btn-note">選び直すと、今の結果は消えます。</p>
+    <p id="choose-note" class="btn-note" hidden>処理が終わると、次の写真を選べます。</p>
+    <input id="files" type="file" accept=".jpg,.jpeg,.png,.heic,.heif,image/jpeg,image/png,image/heic,image/heif" multiple hidden>
+  </div>
+  <p class="note">写真はこの端末の中だけで処理し、どこにも送りません。</p>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <p id="empty" class="empty">写真を選ぶと、ここに位置情報・撮影日時・機種名が出ます。</p>
+  <ul id="results" class="results" aria-label="写真ごとの確認結果" aria-busy="false"></ul>
+  <div id="save-area" class="save-area" hidden>
+    <h2>位置情報を消して保存</h2>
+    <button id="save-all" class="btn btn-primary btn-wide" type="button" aria-describedby="save-note" disabled>位置情報を消して保存</button>
+    <p id="save-note" class="btn-note">写真の確認が終わると保存できます。</p>
+    <div class="btn-row"><button id="clear" class="btn btn-secondary" type="button" aria-describedby="clear-note">結果を消す</button></div>
+    <p id="clear-note" class="btn-note" hidden>処理が終わると、結果を消せます。</p>
+  </div>
+  <noscript><p>写真の確認と保存にはJavaScriptを有効にしてください。</p></noscript>
+</section>
+<section class="card"><h2>使い方</h2>
+<ol class="steps">
+  <li>「写真を選ぶ」で、確認したい写真を選びます。複数枚をまとめて選んでもOKです。</li>
+  <li>写真ごとの位置情報・撮影日時・機種名を見ます。位置情報がある写真は、色を付けて表示します。</li>
+  <li>写真ごとの保存ボタンか、まとめて保存するボタンを押します。削除後のファイルを読み直し、位置情報がないか確認してから保存します。</li>
+  <li>「まとめて共有・保存」で共有メニューが開いたら、保存先を選んでください。iPhoneでは「画像を保存」を選ぶと写真アプリに入ります。共有メニューが開かない場合や写真ごとの保存ボタンでは、ダウンロード先を確認してください。</li>
+</ol>
+</section>
+<section class="card"><h2>結果の見方・注意</h2>
+<p>「位置情報：あり」は、撮影情報（写真に付いている日時や場所などの記録）のうち、Exifという形式の記録に撮影場所が残っている写真です。緯度・経度は場所を表す数字です。地図は表示しません。</p>
+<p>「位置情報：なし」は、Exifの記録に撮影場所が見つからなかった写真です。別の形で書かれた撮影場所は、この表示には含みません。撮影日時や機種名が記録されていないときは「記録なし」と表示します。撮影情報や写真を読み取れないときは「確認できません」と表示し、保存を止めます。日時の書き方だけが読み取れない場合は、その欄に「読み取れません」と表示します。</p>
+<p>JPGは位置情報のほか、撮影日時・機種名・写真に埋め込まれた小さな画像などの撮影情報をまとめて消します。写真の向きは保ったままです。PNGも撮影情報や写真の説明を消します。ファイル名や、写真の中に写っている文字は調べません。</p>
+<p>JPGとPNGは画像を作り直さずに情報だけ消すので、画質はそのままです。PNGは写真の向きが変わることがあるので、保存後に確認してください。HEICはJPGに変換するため、画質や色・明るさが変わることがあります。</p>
+<p>保存ボタンを押した後に、写真ごとに位置情報がどう変わったかを表示します。HEICの元の位置情報は「確認できません」と表示します。表示は保存用の写真を調べた結果です。端末への保存が終わったかは、保存先で確認してください。</p>
+<p>元の写真は変わりません。保存した写真を送ってください。まとめてダウンロードできないときは、写真ごとの保存ボタンを使ってください。</p>
+<p>カメラの設定で、これから撮る写真に位置情報を付けないようにもできます。iPhoneは「設定 → プライバシーとセキュリティ → 位置情報サービス → カメラ」で「しない」を選びます。Androidはカメラアプリの設定にある「位置情報タグ」などを確認してください。表示や手順は機種によって違います。</p>
+<p>写っている景色や看板から場所が分かることは、このツールでは防げません。</p>
+</section>
+<section class="card"><h2>よくある質問</h2>
+<details><summary>位置情報が残っているとどうなりますか？</summary><p>撮影情報を読める人は、緯度・経度から撮影場所を調べられます。自宅などで撮った写真を送る前に確認しておくと安心です。</p></details>
+<details><summary>位置情報を消すと画質は落ちますか？</summary><p>JPGとPNGは画像を作り直さずに情報だけ消すので、画質はそのままです。HEICはJPGに変換するため、画質や見た目が変わることがあります。</p></details>
+<details><summary>LINEやXに送ると位置情報は消えますか？</summary><p>サービスや送信方法によって扱いが違います。送信後に消えるかが気になるときは、先に位置情報を消した写真を使ってください。</p></details>
+<details><summary>iPhoneで最初から位置情報を付けない方法は？</summary><p>「設定 → プライバシーとセキュリティ → 位置情報サービス → カメラ」で「しない」を選びます。すでに撮った写真の位置情報は、この設定では消えません。</p></details>
+<details><summary>Androidで最初から位置情報を付けない方法は？</summary><p>カメラアプリの設定で「位置情報タグ」などをオフにしてください。設定の名前や手順は機種によって違います。すでに撮った写真の位置情報は、この設定では消えません。</p></details>
+</section>
+<section class="card"><h2>関連ツール</h2><div class="related"><a href="/heic-to-jpg/">HEICをJPGに変換</a><a href="/id-photo/">証明写真をL判で作る</a></div></section>
+</main>
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+</body>
+</html>

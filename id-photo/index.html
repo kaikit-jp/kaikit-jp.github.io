@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>証明写真をスマホで作る｜サイズに切り抜いてL判でコンビニ印刷 | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="スマホの写真を履歴書・運転免許・パスポート・マイナンバーカード用に切り抜き、L判に並べたJPGを作れます。顔の位置や明るさを調整して保存し、コンビニで写真プリント。実寸確認用の目盛り付きで、切り抜いた写真だけの保存やサイズの手入力にも対応しています。">
+<link rel="canonical" href="https://kaikit.net/id-photo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="証明写真をスマホで作る｜サイズに切り抜いてL判でコンビニ印刷 | KAIKIT">
+<meta property="og:description" content="スマホの写真を履歴書・運転免許・パスポート・マイナンバーカード用に切り抜き、L判に並べたJPGを作れます。顔の位置や明るさを調整して保存し、コンビニで写真プリント。実寸確認用の目盛り付きで、切り抜いた写真だけの保存やサイズの手入力にも対応しています。">
+<meta property="og:url" content="https://kaikit.net/id-photo/">
+<meta property="og:image" content="https://kaikit.net/img/id-photo.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<script id="heicLibrary" src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" integrity="sha384-OTofQ0MEeiSgh62havBcemCIK0gqj809wX6UA0uPISNMRnR6NZyCdGzX3SbLrgwL" crossorigin="anonymous" defer></script>
+<script src="layout.js" defer></script>
+<script src="app.js" defer></script>
+<link rel="stylesheet" href="/ui.css">
+<style>
+:root{--bg:#fafaf9;--fg:#161615;--sub:#6f6f6c;--line:#e4e4e2;--fill:#eeeeec;--accent:#aaf80e;--ink:#3b7300;--on-accent:#161615;--ring:#161615;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#181817;--fg:#fbf9f5;--sub:#a3a39e;--line:#2f2f2c;--fill:#222220;--ink:#aaf80e;--ring:transparent;color-scheme:dark}}
+*{box-sizing:border-box}html,body{background:var(--bg);color:var(--fg)}body{border-top:4px solid var(--accent);margin:0;font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:720px;margin:auto;padding:12px 16px}.top h1{font-size:17px;margin:0;min-width:0}.top a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--fg);text-decoration:none}.top img{width:24px;height:24px}.home{flex-shrink:0}
+main{max-width:720px;margin:auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px}.lead{margin-bottom:16px}.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;min-width:0}.card h2{font-size:1.1rem;margin:0 0 .6em}.card h3{font-size:1rem}.card p{overflow-wrap:anywhere}.card a{color:var(--ink)}.steps{margin-bottom:20px}
+label{display:block;margin:12px 0 4px;font-size:.9rem}select,input{width:100%;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--fill);color:var(--fg);font:inherit}input[type=range]{padding:8px 0;accent-color:var(--ink)}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.note{font-size:.85rem;color:var(--sub)}.btn-row{margin-top:12px}.empty{padding:30px 12px;text-align:center;border:1px dashed var(--line);border-radius:12px;margin-top:16px}.msg{color:var(--ink);overflow-wrap:anywhere}.msg:empty{display:none}
+.crop-wrap{position:relative;margin:16px auto 0;width:100%;max-width:320px;overflow:hidden;background:#fff;border:1px solid var(--sub);touch-action:none}.crop-wrap canvas{display:block;width:100%;height:100%}.guides{position:absolute;inset:0;pointer-events:none;color:#fff}.face-guide{position:absolute;left:22%;right:22%;top:13%;bottom:18%;border:1px solid #fff;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000;border-radius:48%}.center-guide{position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #fff;box-shadow:-1px 0 #000}.head-line{position:absolute;left:0;right:0;top:9%;border-top:1px solid #fff;box-shadow:0 -1px #000}.chin-band{position:absolute;left:0;right:0;top:80.111111%;height:8.888889%;background:#aaf80e40;border-top:1px solid #fff;border-bottom:1px solid #fff;box-shadow:0 -1px #000,0 1px #000}.guide-label{position:absolute;font-size:12px;left:5px;background:#000c;color:#fff;padding:1px 4px;border-radius:3px}.head-line .guide-label{top:2px}.chin-band .guide-label{bottom:2px}.zoom-row{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:center}.zoom-row .btn{padding:10px}.sheet{display:block;max-width:100%;width:280px;height:auto;margin:12px auto;background:white;border:1px solid var(--line)}
+.share-save{margin-top:10px}.next-print{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--fill)}.next-print h3{margin:0 0 8px}.next-print p{margin:8px 0}.next-print a{display:inline-flex;align-items:center;min-height:44px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:left;padding:10px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}summary{min-height:44px;cursor:pointer;font-weight:600;padding:10px 0}details{border-top:1px solid var(--line)}details p{margin:6px 0 12px}.links a{display:flex;align-items:center;min-height:44px}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,.crop-wrap:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.foot{max-width:460px;margin:auto;padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}.foot .tip{color:var(--ink);font-weight:600}.foot .c{margin-left:auto;display:flex;flex-wrap:wrap;gap:16px;font-size:12px}[hidden]{display:none!important}@media(min-width:900px){.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}.top h1{font-size:20px}.foot{max-width:720px}}
+</style>
+</head>
+<body>
+<header class="top"><h1>証明写真をL判で作る</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+<main>
+<p class="lead">証明写真のサイズ合わせ、迷いますよね。スマホの写真を切り抜いて、コンビニで印刷するL判の画像を作れます。まず用途を選んでください。</p>
+<p class="note">L判は、写真プリントの一般的な大きさ（89×127mm）です。</p>
+<section class="card" aria-labelledby="tool-title">
+<h2 id="tool-title">写真のサイズと位置を合わせる</h2>
+<label for="purpose">用途</label><select id="purpose"><option value="resume">履歴書（縦40×横30mm）</option><option value="license">運転免許の申請（縦30×横24mm）</option><option value="passport">パスポート（縦45×横35mm）</option><option value="myNumber">マイナンバーカード（縦45×横35mm）</option><option value="custom">自分で入力</option></select>
+<div id="custom-size" class="row" hidden><div><label for="height-mm">縦（mm）</label><input id="height-mm" type="number" inputmode="decimal" step="any" value="40"></div><div><label for="width-mm">横（mm）</label><input id="width-mm" type="number" inputmode="decimal" step="any" value="30"></div></div>
+<p id="size-note" class="note">履歴書は一般的なサイズです。応募先の指定があればそちらに合わせてください。</p>
+<button id="choose" class="btn btn-primary btn-wide" type="button">写真を選ぶ</button><p id="choose-note" class="btn-note" hidden>写真を読み込んでいます。終わるまでお待ちください。</p><input id="photo" type="file" accept="image/*" hidden>
+<p class="note">写真はこの端末の中だけで処理し、どこにも送りません。</p>
+<p id="status" class="msg" role="status" aria-live="polite"></p>
+<p id="crop-empty" class="empty">写真を選ぶと、ここに切り抜き用の枠が出ます。</p>
+<div id="editor" hidden>
+<p class="note">枠の中は指で写真を動かします。ページをスクロールするときは枠の外をなぞってください。</p>
+<div id="crop-wrap" class="crop-wrap" tabindex="0" role="group" aria-label="切り抜く範囲。ドラッグか矢印キーで写真を移動"><canvas id="crop" width="600" height="800" aria-label="切り抜きプレビュー"></canvas><div class="guides" aria-hidden="true"><div class="center-guide"></div><div id="face-guide" class="face-guide"></div><div id="passport-guide" hidden><div class="head-line"><span class="guide-label">頭のてっぺん</span></div><div class="chin-band"><span class="guide-label">あご：32〜36mm</span></div></div></div></div>
+<p class="note">指で動かして、顔を枠に合わせてください。指を広げる・つまむ操作でも拡大縮小できます。キーボードでは枠を選んで矢印キーで移動できます。</p>
+<p id="passport-note" class="note" hidden>頭のてっぺんを上の線に、あごを帯の中に合わせてください。頭の長さの目安は34mm±2mm（32〜36mm）です。この線だけで決まりに合っているかは判定できません。</p>
+<label for="zoom">拡大・縮小</label><div class="zoom-row"><button id="minus" class="btn btn-secondary" type="button" aria-label="縮小">−</button><input id="zoom" type="range" min="1" max="5" step="0.01" value="1"><button id="plus" class="btn btn-secondary" type="button" aria-label="拡大">＋</button></div><p id="zoom-note" class="btn-note" hidden></p>
+<div class="btn-row"><button id="rotate" class="btn btn-secondary" type="button">90°回転</button><button id="reset" class="btn btn-secondary" type="button">最初の状態に戻す</button></div>
+<details class="more"><summary>明るさを調整する（任意）</summary><label for="brightness">暗くする ← 明るさ → 明るくする</label><input id="brightness" type="range" min="0.5" max="1.5" step="0.01" value="1"><p class="note">顔の見え方を変えすぎないようにしてください。</p></details>
+</div>
+</section>
+<section class="card" aria-labelledby="output-title"><h2 id="output-title">L判の仕上がり</h2><p id="sheet-empty" class="empty">写真を選んでサイズを合わせると、ここにL判の仕上がりが出ます。</p><div id="sheet-result" hidden><p id="count" role="status"></p><canvas id="sheet" class="sheet" width="1051" height="1500" aria-label="L判の印刷用画像"></canvas><p class="note">白地に並べた画像です。灰色の線に沿って切って使ってください。顔の目安線は保存画像に入りません。</p></div>
+<p class="note">画像の下の余白にある「10mm」の線（定規がわり）が目盛りです。</p>
+<button id="save-sheet" class="btn btn-secondary btn-wide" type="button" disabled aria-describedby="save-note">L判の画像を保存</button><p id="save-note" class="btn-note">写真を選び、L判に入るサイズにすると保存できます。</p>
+<button id="share" class="btn btn-secondary btn-wide share-save" type="button" hidden>写真アプリに保存（共有）</button>
+<div class="next-print" aria-labelledby="next-print-title"><h3 id="next-print-title">次にコンビニで印刷</h3><p>保存した画像を登録し、L判の写真プリントを選んでください。</p><p>セブン‐イレブン：<a href="https://www.printing.ne.jp/" target="_blank" rel="noopener">ネットプリント（外部）</a><br>ローソン・ファミリーマートなど：<a href="https://networkprint.ne.jp/" target="_blank" rel="noopener">ネットワークプリント（外部）</a></p><p>まずは「ふちあり（余白あり）」で印刷し、目盛りが10mmか物差しで確かめてください。ずれていたら、もう一方の設定で試してください。設定の名前はサービスによって違います。</p></div>
+<div class="btn-row"><button id="save-single" class="btn btn-secondary" type="button" disabled aria-describedby="single-note">切り抜いた写真だけ保存</button></div><p id="single-note" class="btn-note">写真を選び、L判に入るサイズにすると保存できます。</p><p class="note">Web応募などで写真だけを使うときは、提出先の画像条件も確認してください。</p>
+<p class="note">保存するL判画像は1051×1500pxの縦向きJPGです。300dpi（印刷の細かさを表す値）で作ります。</p><noscript><p>写真の切り抜きにはJavaScriptを有効にしてください。</p></noscript></section>
+<section class="card"><h2>使い方</h2><ol class="steps"><li>用途を選びます。指定サイズが違うときは「自分で入力」で縦と横を入れてください。</li><li>明るい無地の壁の前で、正面から肩まで入れて撮った写真を選びます。顔や背景に影が出ないようにしましょう。</li><li>写真を動かして顔を枠に合わせ、拡大縮小や回転で調整します。</li><li>L判の画像を保存してコンビニで写真プリントし、目盛りを確かめてから切り取ります。</li></ol></section>
+<section class="card"><h2>結果の見方・注意</h2><p>写真同士は2mm以上、紙の端からは4mm以上あけて、縦向きにそろえて中央へ並べます。下の余白にある「10mm」の目盛りで、印刷後の大きさを確かめてください。</p><p>背景・表情・撮影時期などの決まりは、提出先の案内を確認してください。パスポート用は周りに白い縁がない写真が必要です。切り取り線を残さず切ってください。</p><p><a href="https://www.pref.osaka.lg.jp/o070140/passport/top/shashin.html" target="_blank" rel="noopener">大阪府の旅券窓口の案内</a>では、スマートフォンで撮った写真は不適当になる場合があると案内しています。サイズだけを合わせても、受け付けられるとは限りません。</p><p>元の写真が小さいと、拡大したときにぼやけることがあります。保存前に仕上がりを見てください。</p></section>
+<section class="card"><h2>用途と写真サイズ</h2><p class="note">サイズは縦×横です。提出先の指定があればそちらに合わせてください。</p><table><thead><tr><th scope="col">用途</th><th scope="col">サイズ</th><th scope="col">出典</th></tr></thead><tbody><tr><th scope="row">履歴書</th><td>40×30mm<br>一般的なサイズ</td><td><a href="https://www.hellowork.mhlw.go.jp/doc/oubosyorui_pamphlet.pdf" target="_blank" rel="noopener">厚生労働省<br>応募書類の作り方</a></td></tr><tr><th scope="row">運転免許の申請</th><td>30×24mm</td><td><a href="https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin02_2.html" target="_blank" rel="noopener">警視庁</a></td></tr><tr><th scope="row">パスポート</th><td>45×35mm<br>頭：34mm±2mm<br>周りに白い縁がない写真</td><td><a href="https://www.mofa.go.jp/mofaj/toko/passport/ic_photo.html" target="_blank" rel="noopener">外務省</a></td></tr><tr><th scope="row">マイナンバーカード</th><td>45×35mm<br>郵送・窓口申請</td><td><a href="https://www.kojinbango-card.go.jp/faq_photo7/" target="_blank" rel="noopener">地方公共団体情報システム機構</a></td></tr></tbody></table></section>
+<section class="card"><h2>コンビニでの印刷</h2><p>登録先は保存ボタンの下の「次にコンビニで印刷」から開けます。「ふちなし印刷（紙いっぱいに印刷）」と「ふちあり（余白あり）」では、仕上がりの大きさが変わることがあります。</p><p>印刷設定は保存ボタン下の案内に沿って試し、目盛りと写真の縦横を物差しで確かめてから切ってください。料金・対応形式は、利用するサービスで確認してください。</p></section>
+<section class="card"><h2>よくある質問</h2><details><summary>コンビニで印刷するとサイズがずれます</summary><p>L判の写真プリントを選び、保存ボタン下の案内に沿って印刷設定を試してください。目盛りが10mmか、写真の縦横が指定サイズかを物差しで確かめてから使ってください。</p></details><details><summary>L判から何枚取れますか？</summary><p>縦向きにそろえた場合の枚数です。</p><ul id="faq-counts"><li data-purpose="resume">履歴書：4枚</li><li data-purpose="license">運転免許の申請：9枚</li><li data-purpose="passport">パスポート：4枚</li><li data-purpose="myNumber">マイナンバーカード：4枚</li></ul><p>「自分で入力」はサイズによって変わります。枚数は「L判の仕上がり」に表示します。</p></details><details><summary>パスポートに使えますか？</summary><p>このページでは、提出先の決まりに合っているかは判定できません。頭の長さの目安線に加え、背景・表情・撮影方法なども旅券窓口の案内と照らし合わせてください。</p></details><details><summary>背景を白くできますか？</summary><p>背景の加工はしません。明るい無地の壁の前で、影が出ないように撮った写真を使ってください。</p></details></section>
+<section class="card links"><h2>関連ツール</h2><a href="/school-years/">履歴書の学歴年号 自動計算</a><a href="/heic-to-jpg/">HEICをJPGに変換</a><a href="/photo-gps/">写真の位置情報を消す</a></section>
+</main>
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>タイヤ外径計算・インチアップ｜サイズ比較とスピードメーターの誤差 | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="今のタイヤと変えたいタイヤのサイズから、外径の差・車高の変化の目安・スピードメーターの誤差を計算。側面の195/65R15のような表記でも入力でき、図でサイズを見比べられます。同じくらいの外径になるインチアップ候補も、差が小さい順に探せます。">
+<link rel="canonical" href="https://kaikit.net/tire-size/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="タイヤ外径計算・インチアップ｜サイズ比較とスピードメーターの誤差 | KAIKIT">
+<meta property="og:description" content="今のタイヤと変えたいタイヤのサイズから、外径の差・車高の変化の目安・スピードメーターの誤差を計算。側面の195/65R15のような表記でも入力でき、図でサイズを見比べられます。同じくらいの外径になるインチアップ候補も、差が小さい順に探せます。">
+<meta property="og:url" content="https://kaikit.net/tire-size/">
+<meta property="og:image" content="https://kaikit.net/img/tire-size.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
+<style>
+:root{--bg:#fafaf9;--fg:#161615;--sub:#6f6f6c;--line:#e4e4e2;--fill:#eeeeec;--accent:#aaf80e;--ink:#3b7300;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#181817;--fg:#fbf9f5;--sub:#a3a39e;--line:#2f2f2c;--fill:#222220;--ink:#aaf80e;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;border-top:4px solid var(--accent);background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+body>.top,main{max-width:760px;margin:auto;padding:16px max(16px,env(safe-area-inset-left,0px))}main{padding-bottom:40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.top h1{font-size:20px;margin:0}.home{flex-shrink:0;gap:8px;color:var(--fg);font-size:13px;font-weight:700;text-decoration:none}.home img{width:24px;height:24px}.lead{margin:0 0 16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}.card h2{font-size:1.1rem;margin:0 0 12px}.card h3{font-size:1rem;margin:20px 0 8px}.card p{overflow-wrap:anywhere}.card a{color:var(--ink)}
+fieldset{min-width:0;border:0;margin:0;padding:0 0 16px}fieldset+fieldset{padding-top:16px;border-top:1px solid var(--line)}legend{font-weight:700;padding:0}label{display:block;font-size:14px;margin:8px 0 4px}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}input,select{width:100%;min-width:0;min-height:44px;padding:10px 8px;background:var(--fill);color:var(--fg);border:1px solid var(--line);border-radius:10px;font:inherit}
+.note{color:var(--sub);font-size:13px;margin:8px 0}.input-msg{font-size:13px;color:var(--ink);margin:4px 0;min-height:1.6em}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--fill);border-radius:12px;padding:12px}.stat dt{font-size:13px;color:var(--sub)}.stat dd{margin:4px 0 0;font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}.stats dl{margin:0}.height{padding:12px;border-left:4px solid var(--ink);background:var(--fill)}
+.diagram{display:block;width:100%;height:auto}.diagram text{fill:var(--fg);font-family:var(--sans);font-size:15px}.diagram .tire{fill:var(--fg)}.diagram .rim{fill:var(--fill)}.diagram .hub{fill:var(--sub)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:14px}.candidates{list-style:none;margin:0;padding:0}.candidates li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.candidates .btn{font-size:14px;padding:10px;flex-shrink:0}.candidate-size{font-weight:700}.candidate-detail{font-size:13px;color:var(--sub)}.tabbar{margin:12px 0}.tabbar button:disabled{color:var(--sub);cursor:default}.tabbar button{min-width:0;flex:1 1 0;white-space:normal;padding:10px 6px;font-size:14px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}details{border-top:1px solid var(--line);padding:6px 0}details p{margin:8px 0}.related{display:flex;align-items:center;min-height:44px}.foot{max-width:760px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}.foot a{color:var(--sub);text-decoration:none}.foot .tip{color:var(--ink);font-weight:600}.foot .c{margin-left:auto;display:flex;flex-wrap:wrap;gap:16px;font-size:12px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}[hidden]{display:none!important}
+.fields{align-items:end}.fields label{white-space:nowrap}.diagram text{font-size:24px}#result-title{scroll-margin-top:16px}#selection-msg:empty{display:none}
+@media(max-width:480px){.top{align-items:flex-start;flex-direction:column}.top h1{font-size:19px}.stat dd{font-size:1.12rem}}
+</style>
+</head>
+<body>
+<header class="top"><h1>タイヤの外径・インチアップ計算</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+<main>
+<p class="lead">タイヤを変えると、大きさやスピードメーターの表示がどれくらい変わるか気になりますよね。まず今のサイズと変えたいサイズを入れると、外径（タイヤ全体の直径）の差を見比べられます。</p>
+<section class="card" aria-labelledby="input-title">
+<h2 id="input-title">タイヤサイズを入れる</h2>
+<p class="note">タイヤの側面にある「195/65R15」の形の数字を見てください。下の欄にそのまま入れるか、数字を選べばOKです。</p>
+<p class="note">扁平率は、幅に対するタイヤ側面の高さの割合です。リム径はホイールの直径で、これを大きくすることをインチアップといいます。</p>
+<form id="size-form">
+<fieldset><legend>今のタイヤ</legend>
+<label for="current-text">側面の表記から入力</label><input id="current-text" value="195/65R15" placeholder="例：195/65 R15 91H" autocomplete="off" spellcheck="false" aria-describedby="current-msg"><p id="current-msg" class="input-msg" role="status"></p>
+<div class="fields"><div><label for="current-width">幅（mm）</label><select id="current-width"></select></div><div><label for="current-aspect">扁平率（%）</label><select id="current-aspect"></select></div><div><label for="current-rim">リム径</label><select id="current-rim"></select></div></div>
+</fieldset>
+<fieldset><legend>変えたいタイヤ</legend>
+<label for="target-text">側面の表記から入力</label><input id="target-text" value="205/55R16" placeholder="例：205/55R16" autocomplete="off" spellcheck="false" aria-describedby="target-msg"><p id="target-msg" class="input-msg" role="status"></p>
+<div class="fields"><div><label for="target-width">幅（mm）</label><select id="target-width"></select></div><div><label for="target-aspect">扁平率（%）</label><select id="target-aspect"></select></div><div><label for="target-rim">リム径</label><select id="target-rim"></select></div></div>
+</fieldset>
+<p><button id="swap-sizes" class="btn btn-secondary btn-wide" type="button">今のタイヤと変えたいタイヤを入れ替える</button></p>
+<button class="btn btn-primary btn-wide" type="submit">サイズを比較する</button>
+<p class="btn-note">数字を選ぶと結果も変わります。</p>
+</form>
+<noscript><p>計算するにはJavaScriptを有効にしてください。</p></noscript>
+</section>
+<section class="card" aria-labelledby="result-title">
+<h2 id="result-title" tabindex="-1">サイズの比較結果</h2>
+<p id="selection-msg" role="status"></p>
+<div id="result-empty" class="empty">サイズを入力すると、ここに外径と速度の比較が出ます。</div>
+<div id="result" hidden>
+<p id="comparison" role="status" aria-live="polite"></p>
+<div class="stats"><dl class="stat"><dt>今の外径</dt><dd id="before"></dd></dl><dl class="stat"><dt>変えたい外径</dt><dd id="after"></dd></dl><dl class="stat"><dt>外径の差</dt><dd id="diff"></dd></dl><dl class="stat"><dt>外径の差の割合</dt><dd id="percent"></dd></dl></div>
+<p class="height" id="height"></p>
+<svg id="diagram" class="diagram" viewBox="0 0 600 310" role="img" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title">タイヤとホイールの大きさ比較</title><desc id="diagram-desc">同じ縮尺で今のタイヤと変えたいタイヤを横から見た図です。</desc><g id="current-drawing"></g><g id="target-drawing"></g></svg>
+<p class="note">図は同じ縮尺です。タイヤ全体とホイールの直径の比率を表しています。</p>
+<h3>スピードメーターの誤差の目安</h3>
+<table><thead><tr><th scope="col">メーター表示</th><th scope="col">変更後の実際の速度</th></tr></thead><tbody id="speeds"></tbody></table>
+<p class="note">今のタイヤで表示と実際の速度が同じと仮定した計算です。外径が大きくなると、同じ表示でも実際の速度は速くなります。元からあるメーターの誤差は含みません。</p>
+</div></section>
+<section class="card" aria-labelledby="candidate-title"><h2 id="candidate-title">インチアップの候補（外径が近いサイズ）</h2>
+<p>ホイールを大きくするときに、外径を近づけるための候補です。今と同じリム径でも探せます。</p>
+<p>このページでは外径の差が2%以内のものを並べています（法律や車検の基準ではありません）。</p>
+<p class="note">幅は今の幅の±30mm以内かつ155〜285mm、扁平率は30〜80%で探し、今のタイヤ自身は除きます。差が小さい順に最大10件表示します。「このサイズにする」を押すと「変えたいタイヤ」に入ります。</p>
+<div id="rim-tabs" class="tabbar" role="tablist" aria-label="候補のリム径"></div>
+<p id="rim-note" class="btn-note"></p>
+<div id="candidate-panel" role="tabpanel" tabindex="0"><ul id="candidates" class="candidates"></ul><p id="candidate-empty" class="empty" hidden>このリム径では、幅・扁平率の範囲内で外径の差が2%以内になる候補はありません。</p></div>
+<p class="note">計算上の組み合わせです。販売されているサイズや、車に付くサイズとは限りません。</p>
+</section>
+<section class="card"><h2>使い方</h2><ol class="steps"><li>タイヤの側面でサイズを確認します。</li><li>「今のタイヤ」と「変えたいタイヤ」の表記を入れるか、幅・扁平率・リム径を選びます。</li><li>外径の差、車高の変化の目安、速度の表を見比べます。</li><li>インチアップの候補は、リム径のタブを選んで探してみてください。</li></ol></section>
+<section class="card"><h2>結果の見方・注意</h2>
+<p>外径は「リム径 × 25.4 ＋ 幅 × 扁平率 ÷ 100 × 2」で計算しています。差は「変えたいタイヤ − 今のタイヤ」、差の割合は今の外径を基準にしています。</p>
+<p>車高の変化は外径差の半分、つまり半径の差です。タイヤのたわみなどは含まない目安です。</p>
+<p>計算はカタログ上の寸法の目安です。メーカーや銘柄によって、実際の外径は少し違います。</p>
+<p>車に付くかどうか、フェンダーやサスペンションに当たらないか、荷重指数（タイヤが支えられる重さの指標）が足りるか、車検に通るかは、この計算では分かりません。お店や車の取扱説明書で確認してください。</p>
+</section>
+<section class="card"><h2>よくある質問</h2>
+<details><summary>195/65R15 はどう読みますか？</summary><p>195はタイヤの幅が195mm、65は扁平率が65%、Rはラジアル構造、15はリム径が15インチという意味です。</p></details>
+<details><summary>インチアップしても外径をそろえるのはなぜ？</summary><p>外径が変わると、スピードメーターの表示と実際の速度の関係や車高が変わるためです。ホイールを大きくした分、タイヤの側面を低くして外径を近づけます。</p></details>
+<details><summary>扁平率が同じなら、側面の高さも同じですか？</summary><p>幅によって変わります。側面の高さは「幅 × 扁平率 ÷ 100」で求めるので、同じ扁平率でも幅が広いと高くなります。</p></details>
+<details><summary>なぜスピードメーターが合わなくなりますか？</summary><p>外径が変わると、タイヤがひと回りするときに進む距離が変わるからです。同じ回転数でも、外径が大きいタイヤほど長い距離を進みます。</p></details>
+</section>
+<section class="card"><h2>関連ツール</h2><a class="related" href="/drive-cost/">ガソリン代・高速代の割り勘計算</a><a class="related" href="/time-alignment/">カーオーディオのタイムアライメント計算</a></section>
+<script src="./logic.js"></script>
+<script>
+(() => {
+  'use strict';
+  const T = TireSize, $ = id => document.getElementById(id), key = 'kaikit_tire-size';
+  let offset = 0;
+  const defaults = {current:{width:195,aspect:65,rim:15},target:{width:205,aspect:55,rim:16}};
+  function read(side) { return Object.fromEntries(['width','aspect','rim'].map(k => [k,Number($(side+'-'+k).value)])); }
+  function set(side, t) { ['width','aspect','rim'].forEach(k => { $(side+'-'+k).value = t[k]; }); $(side+'-text').value = T.name(t); $(side+'-text').removeAttribute('aria-invalid'); $(side+'-msg').textContent = ''; }
+  const signed = n => (T.fixed(n) === '0.0' ? '0.0' : (n > 0 ? '+' : '−') + T.fixed(n));
+  function drawing(side, t, x, scale) {
+    const r = T.diameter(t)*scale/2, rim = t.rim*25.4*scale/2;
+    $(side+'-drawing').innerHTML = `<text x="${x}" y="24" text-anchor="middle">${side==='current'?'今のタイヤ':'変えたいタイヤ'}</text><circle class="tire" cx="${x}" cy="158" r="${r}"/><circle class="rim" cx="${x}" cy="158" r="${rim}"/><circle class="hub" cx="${x}" cy="158" r="${rim*.17}"/><text x="${x}" y="300" text-anchor="middle">${T.name(t)}</text>`;
+  }
+  function list(current) {
+    if (current.rim + offset > 22) offset = 0;
+    $('rim-tabs').replaceChildren();
+    for (let i=0;i<3;i++) {
+      const rim = current.rim+i, b = document.createElement('button');
+      b.type='button'; b.id='rim-tab-'+i; b.setAttribute('role','tab'); b.setAttribute('aria-controls','candidate-panel'); b.setAttribute('aria-selected',String(i===offset)); b.tabIndex=i===offset?0:-1;
+      b.textContent=`${rim}インチ（${i===0?'今と同じ':`${i}インチ上げる`}）`; b.disabled=rim>22;
+      b.addEventListener('click',()=>{offset=i;list(read('current'));$('rim-tab-'+i).focus();});
+      b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const max=Math.min(2,22-current.rim);offset=e.key==='Home'?0:e.key==='End'?max:(offset+(e.key==='ArrowRight'?1:max))%(max+1);list(read('current'));$('rim-tab-'+offset).focus();});
+      $('rim-tabs').append(b);
+    }
+    $('rim-note').textContent=current.rim>20?'22インチを超える候補は、このページでは選べません。':'';
+    $('candidate-panel').setAttribute('aria-labelledby','rim-tab-'+offset);
+    const items=T.candidates(current,current.rim+offset); $('candidates').replaceChildren(); $('candidate-empty').hidden=items.length>0;
+    items.forEach(t=>{const li=document.createElement('li'), info=document.createElement('div'), name=document.createElement('div'), detail=document.createElement('div'), b=document.createElement('button');name.className='candidate-size';name.textContent=T.name(t);detail.className='candidate-detail';detail.textContent=`外径 ${t.size.toFixed(1)} mm ／ ${signed(t.percent)}%`;info.append(name,detail);b.type='button';b.className='btn btn-secondary';b.textContent='このサイズにする';b.setAttribute('aria-label',T.name(t)+'を変えたいタイヤに入れる');b.addEventListener('click',()=>{set('target',t);update();$('selection-msg').textContent=T.name(t)+'を変えたいタイヤに入れました';showResult();});li.append(info,b);$('candidates').append(li);});
+  }
+  function update() {
+    $('selection-msg').textContent='';
+    const current=read('current'), target=read('target'), invalid=['current','target'].some(side=>$(side+'-text').getAttribute('aria-invalid')==='true');
+    $('result').hidden=invalid; $('result-empty').hidden=!invalid;
+    $('result-empty').textContent='サイズの表記を確認するか、上の数字を選び直すと、ここに比較結果が出ます。';
+    list(current);
+    if(invalid)return;
+    const r=T.compare(current,target);
+    $('comparison').textContent=T.name(current)+' → '+T.name(target);
+    $('before').textContent=r.before.toFixed(1)+' mm';$('after').textContent=r.after.toFixed(1)+' mm';$('diff').textContent=signed(r.diff)+' mm';$('percent').textContent=signed(r.percent)+'%';
+    $('height').textContent=T.fixed(r.height)==='0.0'?'車高の変化の目安：変わりません':`車高の変化の目安：約${T.fixed(r.height)}mm${r.height>0?'上がる':'下がる'}`;
+    const scale=240/Math.max(r.before,r.after);drawing('current',current,150,scale);drawing('target',target,450,scale);
+    $('speeds').innerHTML=r.speeds.map(s=>`<tr><th scope="row">${s.display} km/h</th><td>${s.actual.toFixed(1)} km/h</td></tr>`).join('');
+    try{localStorage.setItem(key,JSON.stringify({current,target}));}catch(_){}
+  }
+  let saved;try{saved=JSON.parse(localStorage.getItem(key));}catch(_){}
+  function validate(side) {
+    const input=$(side+'-text'), t=T.parse(input.value);
+    if(t){['width','aspect','rim'].forEach(k=>{$(side+'-'+k).value=t[k];});input.removeAttribute('aria-invalid');$(side+'-msg').textContent=T.name(t)+' を読み取りました。';}
+    else{input.setAttribute('aria-invalid','true');$(side+'-msg').textContent='195/65R15や225/45ZR17の形で入れるか、すぐ下の幅・扁平率・リム径を選んでください。幅135〜335・扁平率25〜85（ともに5刻み）・12〜22インチに対応しています。';}
+  }
+  function showResult() { $('result-title').focus({preventScroll:true}); $('result-title').scrollIntoView({block:'start'}); }
+  ['current','target'].forEach(side=>{
+    [['width',T.widths],['aspect',T.aspects],['rim',T.rims]].forEach(([k,values])=>{values.forEach(v=>$(side+'-'+k).add(new Option(k==='rim'?v+'インチ':v,v)));$(side+'-'+k).addEventListener('change',()=>{set(side,read(side));update();});});
+    set(side,T.valid(saved?.[side])?saved[side]:defaults[side]);
+    $(side+'-text').addEventListener('input',()=>{$(side+'-text').removeAttribute('aria-invalid');$(side+'-msg').textContent='';$('selection-msg').textContent='';});
+    $(side+'-text').addEventListener('blur',()=>{validate(side);update();});
+  });
+  $('swap-sizes').addEventListener('click',()=>{['current','target'].forEach(validate);if(['current','target'].some(s=>$(s+'-text').getAttribute('aria-invalid')==='true')){update();return;}const current=read('current'),target=read('target');set('current',target);set('target',current);offset=0;update();});
+  $('size-form').addEventListener('submit',e=>{e.preventDefault();['current','target'].forEach(validate);update();const side=['current','target'].find(s=>$(s+'-text').getAttribute('aria-invalid')==='true');if(side)$(side+'-text').focus();else showResult();});
+  update();
+})();
+</script>
+</main>
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+</body>
+</html>

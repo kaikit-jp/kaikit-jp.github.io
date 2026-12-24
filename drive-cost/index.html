@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ガソリン代・高速代 割り勘計算｜調べた高速料金を足して計算 | KAIKIT</title>
+<meta name="google-adsense-account" content="ca-pub-7810187821133921">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7810187821133921" crossorigin="anonymous"></script>
+<meta name="description" content="ドライブ・旅行・帰省のガソリン代と高速料金をまとめて、1人あたりの金額を計算。距離・燃費・ガソリン単価と人数を入れ、出発IC・到着ICから公式サイトで調べた高速料金を足せます。往復や複数区間、駐車場代、端数の切り上げに対応。結果はLINE用にコピーできます。">
+<link rel="canonical" href="https://kaikit.net/drive-cost/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ガソリン代・高速代 割り勘計算｜調べた高速料金を足して計算 | KAIKIT">
+<meta property="og:description" content="ドライブ・旅行・帰省のガソリン代と高速料金をまとめて、1人あたりの金額を計算。距離・燃費・ガソリン単価と人数を入れ、出発IC・到着ICから公式サイトで調べた高速料金を足せます。往復や複数区間、駐車場代、端数の切り上げに対応。結果はLINE用にコピーできます。">
+<meta property="og:url" content="https://kaikit.net/drive-cost/">
+<meta property="og:image" content="https://kaikit.net/img/drive-cost.jpg">
+<meta property="og:site_name" content="KAIKIT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ui.css">
+<style>
+:root{--bg:#fafaf9;--fg:#161615;--sub:#6f6f6c;--line:#e4e4e2;--fill:#eeeeec;--accent:#aaf80e;--ink:#3b7300;--ring:#161615;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#181817;--fg:#fbf9f5;--sub:#a3a39e;--line:#2f2f2c;--fill:#222220;--ink:#aaf80e;--ring:transparent;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;border-top:4px solid var(--accent);background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:auto;padding:12px 16px;gap:12px}.top h1{font-size:18px;margin:0;min-width:0}.top .home{flex-shrink:0;font-size:13px;font-weight:700;gap:8px;color:var(--fg);text-decoration:none}.home img{width:24px;height:24px}
+main{max-width:720px;margin:auto;padding:16px max(16px,env(safe-area-inset-left)) 40px max(16px,env(safe-area-inset-right))}.lead{margin:0 0 16px}.card{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}.card h2{font-size:1.1rem;margin:0 0 12px}h3{font-size:1rem;margin:0}p{overflow-wrap:anywhere}a{color:var(--ink)}
+label{display:block;font-size:14px;margin:8px 0 4px}input,select,textarea{width:100%;min-width:0;max-width:100%;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--fill);color:var(--fg);font:inherit}input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--ink)}.check{display:flex;align-items:center;gap:10px;min-height:44px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row>*{min-width:0}.note,.btn-note{font-size:13px;color:var(--sub);margin:6px 0 12px}.map-link{display:inline-flex;align-items:center;min-height:44px}.section-gap{margin-top:24px}.segment{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}.segment-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.segment .btn-row{margin:12px 0 0}.segment .btn{font-size:14px;padding:10px}.search{width:100%;margin-top:12px}.people{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}.people .btn{padding:8px}.people input{text-align:center}.tabbar{max-width:240px;margin-top:8px}
+.result{background:var(--fill);border-radius:12px;padding:16px;margin-top:24px}.result dl{margin:0}.result dl>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.result dt,.result dd{margin:0;overflow-wrap:anywhere}.total{border-top:1px solid var(--line);font-weight:700}.per-person{font-size:1.8rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin:12px 0 0;overflow-wrap:anywhere}.result .btn{margin-top:12px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}details{border-top:1px solid var(--line);padding:6px 0}details p{margin:8px 0}.related a{display:flex;align-items:center;min-height:44px}.foot{max-width:460px;margin:0 auto;padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}.foot a{color:var(--sub);text-decoration:none;white-space:nowrap}.foot .tip{color:var(--ink);font-weight:600}.foot .c{margin-left:auto;display:flex;gap:16px;font-size:12px;white-space:nowrap}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}[hidden]{display:none!important}@media(min-width:900px){.top{padding-top:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}.top h1{font-size:20px}.foot{max-width:720px}}@media(max-width:420px){.top{flex-wrap:wrap}.row{gap:8px}.segment .row{grid-template-columns:1fr}.foot .c{flex-wrap:wrap;white-space:normal}}
+.row>div>label{min-height:3.2em;display:flex;align-items:flex-end}.field-error{font-size:13px;color:var(--fg);margin:4px 0 8px}.field-error:empty{display:none}[aria-invalid="true"]{border:2px solid var(--fg)}.per-person{margin:0 0 8px;font-size:2rem}.result dd{text-align:right}
+@media(max-width:420px){.segment .row>div>label{min-height:0}}
+</style>
+<script src="./drive-cost.js" defer></script>
+</head>
+<body>
+<header class="top"><h1>ガソリン代・高速代の割り勘計算</h1><a class="home" href="/#tools"><img src="/img/logo/logo-128.png" alt="KAIKIT" width="24" height="24">ツール一覧</a></header>
+<main>
+<p class="lead">ガソリン代と高速代をまとめて、1人いくらか計算できます。まず走る距離を入れ、高速代は公式サイトで調べた金額をここに入力してください。</p>
+<section class="card" aria-labelledby="input-title">
+<h2 id="input-title">ドライブの費用を入れる</h2>
+<form id="cost-form" novalidate>
+<label for="distance">走る距離（km・片道分）</label><input id="distance" type="number" min="0" step="any" inputmode="decimal" placeholder="例：200">
+<div class="tabbar" role="tablist" aria-label="片道か往復か"><button type="button" role="tab" id="oneway" aria-selected="true">片道</button><button type="button" role="tab" id="roundtrip" aria-selected="false" tabindex="-1">往復</button></div>
+<p class="note"><a class="map-link" href="https://www.google.com/maps/dir/" target="_blank" rel="noopener noreferrer">距離はGoogleマップのルート検索で分かります（外部）</a><br>往復を選ぶと、行きと帰りの分で計算します。</p>
+<div class="row"><div><label for="efficiency">燃費（km/L）</label><input id="efficiency" type="number" min="0" step="any" value="15" inputmode="decimal"></div><div><label for="price">ガソリン単価（円/L）</label><input id="price" type="number" min="0" step="any" value="170" inputmode="decimal"></div></div>
+<p class="note">燃費はガソリン1Lで走れる距離です。燃費15・単価170は例です。車の燃費と、給油所の値段に変えてください。<a href="https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl007/results.html" target="_blank" rel="noopener noreferrer">全国の平均は資源エネルギー庁の石油製品価格調査で見られます（外部）</a></p>
+<h3 class="section-gap">高速道路</h3><p class="note">乗るIC（高速道路の出入口）から降りるICまでが1区間です。ICを入れて公式検索を開き、調べた料金を入力してください。乗り降りする区間を足すなら「区間を追加」を押します。高速を使わないときは空欄でOKです。</p>
+<p class="note">公式検索には、高速道路会社のNEXCO東日本が運営するドラぷらを使います。</p>
+<div id="segments"></div><button type="button" id="add-segment" class="btn btn-secondary">区間を追加</button>
+<label class="section-gap" for="other">その他（駐車場・フェリーなど。任意。円）</label><input id="other" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+<label class="section-gap" for="people">人数（運転した人を含む・1〜20人）</label><div class="people"><button class="btn btn-secondary" id="minus" type="button" aria-label="人数を1人減らす" aria-describedby="people-note" disabled>−</button><input id="people" type="number" min="1" max="20" step="1" value="1" inputmode="numeric"><button class="btn btn-secondary" id="plus" type="button" aria-label="人数を1人増やす" aria-describedby="people-note">＋</button></div><p class="btn-note" id="people-note">人数は1〜20人で入れてください。</p>
+<label class="check" for="exclude-driver"><input id="exclude-driver" type="checkbox" disabled aria-describedby="driver-note">運転した人は払わない</label><p class="btn-note" id="driver-note">人数が2人以上になると選べます。</p>
+<label for="unit">1人分の金額のそろえ方（切り上げ）</label><select id="unit"><option value="1">1円まで</option><option value="10">10円単位</option><option value="100">100円単位</option></select><p class="note">1人分を選んだ単位まで切り上げます。多めに集まる分も結果に出ます。</p>
+</form>
+<div class="result" aria-live="polite" aria-atomic="true"><h2>割り勘の結果</h2><p class="empty" id="empty">距離と人数を入れると、ここに1人分が出ます。</p><div id="result-values" hidden><p class="per-person" id="person-result"></p><p class="note" id="surplus-result"></p><p class="note" id="settings-result"></p><dl><div><dt>ガソリン代</dt><dd id="fuel-result"></dd></div><div><dt>高速代の合計</dt><dd id="toll-result"></dd></div><div><dt>その他</dt><dd id="other-result"></dd></div><div class="total"><dt>合計</dt><dd id="total-result"></dd></div></dl><p class="note" id="liters-result"></p></div>
+<button type="button" id="copy" class="btn btn-primary btn-wide" disabled aria-describedby="copy-note">結果をコピー</button><p id="copy-note" class="btn-note">距離と人数を入れて結果が出ると押せます。</p><p id="copy-status" role="status"></p><div id="manual-copy" hidden><label for="copy-text">コピーできないときは、下の文を選んでコピーしてください</label><textarea id="copy-text" rows="7" readonly></textarea></div></div>
+<noscript><p>計算するにはJavaScriptを有効にしてください。</p></noscript>
+</section>
+<section class="card"><h2>使い方</h2><ol class="steps"><li>片道の距離を入れ、片道か往復かを選びます。</li><li>車の燃費とガソリン単価を入れます。</li><li>高速を使うときはICと日時を入れて「公式サイトで料金を調べる」を押し、調べた料金を入れます。区間は追加できます。</li><li>その他の費用と全員の人数を入れ、1人分の金額のそろえ方を選びます。運転した人を除くなら「運転した人は払わない」を選びます。</li><li>1人あたりの金額を確認し、「結果をコピー」でLINEなどに貼ってください。</li></ol></section>
+<section class="card"><h2>結果の見方・注意</h2><p>高速料金はこのページでは計算しません。ETCの割引や時間帯で変わるので、<a href="https://www.driveplaza.com/" target="_blank" rel="noopener noreferrer">ドラぷら（外部）</a>で調べた金額を入れてください。</p><p>往復では、高速代も「帰りも同じ料金」がオンなら、行きと同じ料金を帰りにも足します。帰りの料金が違うときはチェックを外して入れてください。往復で別の道を使うときは、帰り専用の区間の行き料金を0円にし、帰りの料金を入れられます。</p><p>ガソリン代は「走る距離 ÷ 燃費 × 単価」で出した目安です。渋滞やエアコンの使い方で変わります。ガソリン代の1円未満は四捨五入します。</p><p>1人分は選んだ単位まで切り上げます。その分、集まるお金が少し多くなることがあります。結果の「多めに集まる分」で確認してください。「運転した人は払わない」を選ぶと、全員の人数から1人引いて割ります。</p><p>高速代とその他の空欄は0円として計算します。高速料金の入れ忘れがないか、結果で確かめてください。</p></section>
+<section class="card"><h2>よくある質問</h2>
+<details><summary>高速料金はなぜ自動で出ないの？</summary><p>通る道や車種、日時、ETC割引で料金が変わるためです。公式検索で条件を確認し、表示された金額を入れてください。</p></details>
+<details><summary>ETCの割引はどうなる？</summary><p>公式検索で利用する日時を入れ、ETCの利用条件や結果の注意書きも確認して、割引後の料金を入れてください。帰りが別の日時なら、「ICを入れ替え」で出発と到着を入れ替えて、帰りの日時で調べ直してください。</p></details>
+<details><summary>高速を使わないときは？</summary><p>高速道路の料金は空欄でOKです。ガソリン代とその他の費用だけで割り勘を計算します。</p></details>
+<details><summary>燃費が分からないときは？</summary><p>車の取扱説明書やメーターの燃費表示を確認してみてください。実際の燃費に近い値を入れると、費用の目安を出しやすくなります。</p></details>
+<details><summary>レンタカーの場合はどう入れる？</summary><p>満タン返しで実際に払った給油代を使うなら、その金額を「その他」に入れ、ガソリン単価を0円にしてください。ガソリン代の目安と給油代を両方足さないようにします。レンタカー代も一緒に割るなら「その他」に足してください。</p></details>
+</section>
+<section class="card related"><h2>関連ツール</h2><a href="/tire-size/">タイヤ外径・インチアップ計算</a><a href="/time-alignment/">カーオーディオのタイムアライメント計算</a></section>
+</main>
+<div class="ad-bottom" style="margin:48px auto 0;max-width:960px;padding:0 16px">
+<!-- ツール下 -->
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7810187821133921" data-ad-slot="6021691164" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="foot">
+  <a href="/#tools">ツール一覧に戻る</a><a href="/about.html">運営者について</a><a href="/privacy.html">プライバシーポリシー</a><a class="tip" href="https://ofuse.me/38f8ce38" target="_blank" rel="noopener">OFUSEで運営を応援（外部）</a>
+  <span class="c"><span>© 2026 KAIKIT</span><a href="/portfolio/">Web制作・業務自動化の実績</a></span>
+</footer>
+</body>
+</html>
