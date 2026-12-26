@@ -34,11 +34,13 @@
     const params = new URLSearchParams({encode:'utf8', startPlaceKana:start, arrivePlaceKana:end, carType:String(segment.carType), priority:'2', routeNum:'3', viwsapa:'0', searchYear:String(+year), searchMonth:String(+month), searchDay:String(+day), searchHour:String(+hour), searchMinute:String(+minute)});
     return 'https://www.driveplaza.com/SearchQuickOutside/?' + params.toString();
   }
+  // 地図で高速代が分からず、まだ手でも入れていない
+  const tollMissing = data => !!data.tollUnknown && (!data.segments.length || data.segments.some(s => s.fare === '' || (data.roundtrip && !s.same && s.back === '')));
   const fmt = value => value.toLocaleString('ja-JP');
   function copyText(data, result) {
     const routes = (data.segments || []).filter(s => s.start.trim() && s.end.trim());
-    const route = routes.length ? '（' + routes[0].start.trim() + '→' + routes[0].end.trim() + (routes.length > 1 ? ' ほか' : '') + '）' : '';
-    const lines = ['ドライブ代の割り勘', `1人 ${fmt(result.perPerson)}円`, `ガソリン代 ${fmt(result.fuel)}円（${fmt(result.km)}km・${data.efficiency}km/L・${data.price}円/L${data.roundtrip ? '・往復' : ''}）`, `高速代 ${fmt(result.toll)}円${route}`];
+    const route = data.place ? '（' + data.place + '）' : routes.length ? '（' + routes[0].start.trim() + '→' + routes[0].end.trim() + (routes.length > 1 ? ' ほか' : '') + '）' : '';
+    const lines = ['ドライブ代の割り勘', `1人 ${fmt(result.perPerson)}円`, `ガソリン代 ${fmt(result.fuel)}円（${fmt(result.km)}km・${data.efficiency}km/L・${data.price}円/L${data.roundtrip ? '・往復' : ''}）`, tollMissing(data) ? `高速代 ${result.toll ? fmt(result.toll) + '円（入っていない分あり）' : 'まだ入っていません'}${route}` : `高速代 ${fmt(result.toll)}円${route}`];
     if (result.other) lines.push(`その他 ${fmt(result.other)}円`);
     if (data.excludeDriver) lines.push(`全員${data.people}人のうち、運転した人は払わない（払う人${result.people}人）`);
     lines.push(`合計 ${fmt(result.total)}円 ÷ ${result.people}人`);
@@ -60,7 +62,7 @@
     note.textContent = show ? message : '';
     el.setAttribute('aria-invalid', String(!!show));
   }
-  let roundtrip = false, nextId = 0, latest = null;
+  let roundtrip = false, nextId = 0, latest = null, place = '', tollUnknown = false;
   function newSegment() {
     const now = new Date(), pad = n => String(n).padStart(2, '0');
     return {start:'', end:'', carType:'1', date:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`, time:`${pad(now.getHours())}:${pad(now.getMinutes())}`, fare:'', same:true, back:''};
@@ -71,7 +73,7 @@
     return segment;
   }
   function read() {
-    const data = {roundtrip, excludeDriver:$('exclude-driver').checked, segments:Array.from($('segments').children, readSegment)};
+    const data = {roundtrip, place, tollUnknown, excludeDriver:$('exclude-driver').checked, segments:Array.from($('segments').children, readSegment)};
     ['distance','efficiency','price','other','people','unit'].forEach(id => { data[id] = $(id).value; });
     return data;
   }
@@ -139,15 +141,16 @@
     $('copy-status').textContent = ''; $('manual-copy').hidden = true;
     if (latest) {
       ['fuel','toll','other','total'].forEach(key => { $(key + '-result').textContent = fmt(latest[key]) + '円'; });
+      if (tollMissing(data)) $('toll-result').textContent = latest.toll ? fmt(latest.toll) + '円（入っていない分あり）' : 'まだ入っていません';
       $('liters-result').textContent = `走る距離 ${fmt(latest.km)}km・使うガソリン 約${latest.liters.toLocaleString('ja-JP', {maximumFractionDigits:2})}L`;
       $('person-result').textContent = `1人あたり ${fmt(latest.perPerson)}円`;
       $('surplus-result').textContent = `${data.excludeDriver ? `運転した人を除く${latest.people}人で割ります。` : `${latest.people}人で割ります。`}多めに集まる分（${fmt(latest.surplus)}円）`;
       $('settings-result').textContent = `燃費${data.efficiency}km/L・単価${data.price}円/Lで計算中。車の燃費と給油所の値段か確認してください。`;
     }
   }
-  function setTrip(value) { roundtrip = value; update(); }
+  function setTrip(value) { if (roundtrip === value) return; roundtrip = value; update(); document.dispatchEvent(new CustomEvent('kaikit:trip', {detail:value})); }
   $('oneway').addEventListener('click', () => setTrip(false)); $('roundtrip').addEventListener('click', () => setTrip(true));
-  document.querySelector('.tabbar').addEventListener('keydown', event => {
+  $('oneway').parentElement.addEventListener('keydown', event => {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
     event.preventDefault(); setTrip(event.key === 'Home' ? false : event.key === 'End' ? true : !roundtrip); $(roundtrip ? 'roundtrip' : 'oneway').focus();
   });
@@ -168,6 +171,14 @@
     const text = copyText(read(), latest);
     try { await navigator.clipboard.writeText(text); $('copy-status').textContent = 'コピーしました。LINEなどに貼ってください。'; }
     catch (_) { $('manual-copy').hidden = false; $('copy-text').value = text; $('copy-text').focus(); $('copy-text').select(); $('copy-status').textContent = '下の文を選んでコピーしてください。'; }
+  });
+  // 地図で調べたルートを受け取る（detailが空なら、前のルートの金額を消す）。高速代はルート全体の金額なので、区間は1つに作り直す（足し過ぎ防止）
+  document.addEventListener('kaikit:route', ({detail}) => {
+    const yen = value => value === null || value === undefined ? '' : String(value);
+    place = detail ? detail.text : ''; tollUnknown = !!detail && (detail.toll === null || detail.back === null);
+    $('distance').value = detail ? detail.km : '';
+    $('segments').replaceChildren(); addSegment(detail ? {...newSegment(), fare:yen(detail.toll), same:detail.back === undefined, back:yen(detail.back)} : newSegment());
+    update();
   });
   addSegment(); update();
 })();
