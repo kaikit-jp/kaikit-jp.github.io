@@ -62,19 +62,19 @@
     return {old, gate, refund, net: gate - refund, nightMinutes, share: nightMinutes / d.minutes, rate, capped: nightKm < drivenKm - .05, oldHit};
   }
 
-  // 実質の金額がいちばん安くなる、入口を通る時刻の範囲（10分きざみ）
+  // 変更後の金額がいちばん安くなる、入口を通る時刻の範囲（10分きざみ。last は範囲の最後の時刻）
   function cheapest(d) {
     const all = [];
     for (let start = 0; start < DAY; start += 10) {
       const r = compare({...d, start});
       if (!r || r.unsupported) return null;
-      all.push({start, net: r.net, refund: r.refund});
+      all.push({start, net: r.net});
     }
     const net = Math.min(...all.map(a => a.net));
-    if (all.every(a => a.net === net)) return null;
+    if (all.every(a => a.net === net)) return {net, same: true};
     const hit = all.map(a => a.net === net);
     const runs = [];
-    hit.forEach((ok, i) => { if (ok && !hit[(i + hit.length - 1) % hit.length]) { let n = 0; while (hit[(i + n + 1) % hit.length]) n++; runs.push({from: all[i].start, to: all[(i + n) % all.length].start}); } });
+    hit.forEach((ok, i) => { if (ok && !hit[(i + hit.length - 1) % hit.length]) { let n = 0; while (hit[(i + n + 1) % hit.length]) n++; runs.push({from: all[i].start, last: all[(i + n - 1) % all.length].start}); } });
     return {net, runs};
   }
   const api = {ROUTES, compare, cheapest, capKm, longTripToll, overlaps};
